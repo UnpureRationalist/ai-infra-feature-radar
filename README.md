@@ -1,6 +1,11 @@
 # Infra Feature Radar
 
+[![Daily Infra Feature Radar](https://github.com/UnpureRationalist/ai-infra-feature-radar/actions/workflows/daily.yml/badge.svg)](https://github.com/UnpureRationalist/ai-infra-feature-radar/actions/workflows/daily.yml)
+
 > 每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR 和新版本。
+
+- 站点：https://unpurerationalist.github.io/ai-infra-feature-radar/
+- 仓库：https://github.com/UnpureRationalist/ai-infra-feature-radar
 
 独立的每日追踪项目，覆盖：
 
