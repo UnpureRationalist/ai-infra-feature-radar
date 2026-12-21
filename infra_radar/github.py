@@ -43,7 +43,7 @@ class GitHubClient:
         self.base = (api_base or str(cfg.p("sources.github.api_base", "https://api.github.com"))).rstrip("/")
         token_env = str(cfg.p("sources.github.token_env", "GITHUB_TOKEN") or "GITHUB_TOKEN")
         self.token = (os.environ.get(token_env) or os.environ.get("GH_TOKEN") or "").strip()
-        if not self.token:
+        if not self.token and not self.offline:
             log("未设置 GITHUB_TOKEN，使用匿名 GitHub API（Search 10 次/分钟，容易限流）")
         self.timeout = int(cfg.p("sources.github.request_timeout_sec", 30) or 30)
         self.max_retry_wait = int(cfg.p("sources.github.max_retry_wait_sec", 180) or 180)
