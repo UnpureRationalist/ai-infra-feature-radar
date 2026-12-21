@@ -215,7 +215,7 @@
 
     {% if item.why_zh %}<div class="why">{{ item.why_zh }}</div>{% endif %}
     {% if item.summary_zh %}
-    <div class="summary-label">{{ 'LLM 摘要' if item.summary_source == 'llm' else '自动摘录（未启用 LLM）' }}</div>
+    <div class="summary-label">{{ 'LLM 摘要' if item.summary_source == 'llm' else '自动摘录（未进入 LLM 精评）' }}</div>
     <p class="summary">{{ item.summary_zh }}</p>
     {% endif %}
 
