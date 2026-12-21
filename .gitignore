@@ -1,0 +1,23 @@
+# runtime data (GitHub/LLM cache)
+data/
+
+# generated static site (built by `python -m infra_radar publish`)
+site/
+
+# reports: commit html / md / meta.json; keep the large full JSON local
+reports/**/brief.json
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# local config / secrets
+config.local.yaml
+.env
+
+# os
+.DS_Store
+Thumbs.db

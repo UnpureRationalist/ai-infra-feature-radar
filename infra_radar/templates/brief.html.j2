@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ day }} · {{ product }}</title>
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec;
+    --card:#ffffff;
+    --ink:#181a1f;
+    --ink-2:#3e424a;
+    --muted:#77736a;
+    --line:#e5e0d5;
+    --accent:#b45309;
+    --accent-soft:#fdf3e3;
+    --teal:#0f766e;
+    --blue:#1d4ed8;
+    --green:#047857;
+    --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.68;font-size:15.5px;
+  }
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent);border-bottom-color:rgba(180,83,9,.35)}
+  .page{max-width:1040px;margin:0 auto;padding:46px 22px 84px}
+  .topbar{margin:0 0 18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+
+  .hero{padding:18px 0 28px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:10px}
+  h1{font-size:44px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:780}
+  .tagline{color:var(--muted);margin:10px 0 0;font-size:14px}
+  .stats{display:flex;gap:22px;flex-wrap:wrap}
+  .stat b{display:block;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .stat b.hl{color:var(--accent)}
+  .window-line{margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .window-line code{background:#ebe7dc;border-radius:5px;padding:1px 6px;font-size:11.5px}
+
+  h2.section{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:40px 0 16px;font-weight:750;display:flex;align-items:center;gap:12px}
+  h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:24px 26px 22px 70px;margin-bottom:16px;position:relative}
+  .card .rank{position:absolute;left:-1px;top:-1px;width:46px;height:46px;border-radius:16px 0 16px 0;
+    background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:760;font-size:17px;font-variant-numeric:tabular-nums}
+  .card h3{margin:0 0 7px;font-size:20px;line-height:1.45;font-weight:720;letter-spacing:-.005em}
+  .card h3 a{color:var(--ink);border-bottom:none}
+  .card h3 a:hover{color:var(--accent)}
+  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .meta .dot{opacity:.45}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;background:#f2efe7;color:var(--ink-2);font-size:11.5px}
+  .event{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .event.merged{background:#e7f6ee;color:#047857}
+  .event.opened{background:#fff1df;color:#b45309}
+  .event.released{background:#e8edff;color:#3730a3}
+  .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;
+    font-weight:650;letter-spacing:.02em}
+  .topic{display:inline-block;padding:1px 8px;border-radius:999px;background:#eef7f6;color:#0f5f58;font-size:11.5px}
+
+  .scoreline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .final{font-size:28px;font-weight:780;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+  .final small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+  .subscore{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .llm-pill{font-size:11.5px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px;font-weight:650}
+
+  .dims{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
+  .dim .dim-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;gap:4px}
+  .dim .dim-top b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+  .bar{height:5px;border-radius:3px;background:#eee9dd;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#d97706,#0f766e)}
+
+  .why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:9px 13px;margin:0 0 14px;font-size:14.5px;color:#5b3a12}
+  .summary{margin:0;color:var(--ink-2);font-size:14.5px}
+  .summary-label{display:inline-block;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-bottom:3px}
+  .reasons{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}
+  .reasons span{background:#f7f5ef;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+  .foot{margin-top:13px;font-size:12.5px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot .time{color:var(--muted);font-size:11.5px}
+
+  .proposed{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .prop-item{display:flex;gap:14px;padding:13px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+  .prop-item:last-child{border-bottom:none}
+  .prop-rank{font-size:12px;color:var(--muted);width:24px;flex:none;font-variant-numeric:tabular-nums}
+  .prop-score{font-size:13px;font-weight:750;color:var(--accent);flex:none;width:42px;font-variant-numeric:tabular-nums}
+  .prop-main{flex:1;min-width:0}
+  .prop-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .prop-title a{color:var(--ink);border-bottom:none}
+  .prop-title a:hover{color:var(--accent)}
+  .prop-note{font-size:12.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+  .prop-side{font-size:11.5px;color:var(--muted);flex:none;text-align:right}
+
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .filterbar input,.filterbar select{border:1px solid var(--line);border-radius:8px;background:#fbfaf7;color:var(--ink);
+    padding:7px 10px;font:inherit;font-size:12.5px;min-height:34px}
+  .filterbar input{flex:1;min-width:180px}
+  .filterbar select{max-width:180px}
+  .filter-btn{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-2);font:inherit;
+    font-size:12px;padding:5px 10px;cursor:pointer}
+  .filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:650;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    background:#fbfaf7;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-2);white-space:nowrap}
+  td.title a{color:var(--ink);border-bottom:none;font-weight:600}
+  td.title a:hover{color:var(--accent)}
+  td .sub{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .row-event{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+  .row-event.merged{background:#e7f6ee;color:#047857}
+  .row-event.opened{background:#fff1df;color:#b45309}
+  .row-event.released{background:#e8edff;color:#3730a3}
+  .rank-num{display:inline-block;width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer p{margin:6px 0}
+  .method{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .method span{background:#efede6;border-radius:6px;padding:2px 8px}
+  @media (max-width:680px){
+    .page{padding:28px 15px 62px}
+    h1{font-size:32px}
+    .card{padding:20px 16px 18px 56px}
+    .card .rank{width:38px;height:38px;font-size:14px;border-radius:14px 0 14px 0}
+    .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero-row{align-items:flex-start}
+    .stats{gap:15px}
+    .prop-side{display:none}
+    .filterbar select{max-width:100%}
+  }
+  @media print{
+    body{background:#fff}
+    .card,.proposed,.table-wrap{box-shadow:none;break-inside:avoid}
+    .filterbar{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="backhome" href="../../../../">← 返回首页</a></div>
+
+  <header class="hero">
+    <div class="kicker">{{ product }}</div>
+    <div class="hero-row">
+      <h1>{{ day }}</h1>
+      <div class="stats">
+        <div class="stat"><b class="hl">{{ stats.landed }}</b><span>已合入 / 发布</span></div>
+        <div class="stat"><b>{{ stats.opened }}</b><span>新 PR</span></div>
+        <div class="stat"><b>{{ stats.feature_candidates }}</b><span>feature 候选</span></div>
+        <div class="stat"><b>{{ stats.prs_in_window }}</b><span>扫描 PR</span></div>
+      </div>
+    </div>
+    <p class="tagline">{{ tagline }}</p>
+    <p class="window-line">追踪窗口：{{ window.label }} · 生成于 {{ stats.generated_at }} · 模型：{{ stats.llm_model }}</p>
+  </header>
+
+  <h2 class="section">已合入 / 新发布</h2>
+  {% if focus %}
+  {% for item in focus %}
+  <article class="card">
+    <div class="rank">{{ item.rank }}</div>
+    <h3><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></h3>
+    <div class="meta">
+      <span class="repo-badge">{{ item.repo_label }}</span>
+      <span class="event {{ item.event }}">{{ item.event_label }}</span>
+      {% if item.draft %}<span class="chip">Draft</span>{% endif %}
+      {% if item.prerelease %}<span class="chip">pre-release</span>{% endif %}
+      {% if item.author %}<span>@{{ item.author }}</span>{% endif %}
+      <span class="dot">·</span>
+      <span>{{ item.comments }} 评论</span>
+      <span>·</span>
+      <span>{{ item.reactions }} reaction</span>
+      {% if item.tag_name %}<span class="chip">{{ item.tag_name }}</span>{% endif %}
+      {% for label in item.labels[:4] %}<span class="chip">{{ label }}</span>{% endfor %}
+    </div>
+
+    <div class="scoreline">
+      <div class="final">{{ '%.2f'|format(item.score.final) }}<small>/1.00</small></div>
+      <div class="subscore">规则 {{ '%.2f'|format(item.score.heuristic) }}{% if item.score.llm is not none %} · LLM {{ '%.2f'|format(item.score.llm) }}{% endif %}</div>
+      {% if item.score.importance is not none %}<span class="llm-pill">LLM 重要性 {{ '%.0f'|format(item.score.importance) }}/5</span>{% endif %}
+    </div>
+
+    <div class="dims">
+      {% for d in item.score.dims %}
+      <div class="dim">
+        <div class="dim-top"><span>{{ d.label }}</span><b>{{ '%.2f'|format(d.value) }}</b></div>
+        <div class="bar"><span style="width:{{ d.pct }}%"></span></div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if item.why_zh %}<div class="why">{{ item.why_zh }}</div>{% endif %}
+    {% if item.summary_zh %}
+    <div class="summary-label">{{ 'LLM 摘要' if item.summary_source == 'llm' else '自动摘录（未启用 LLM）' }}</div>
+    <p class="summary">{{ item.summary_zh }}</p>
+    {% endif %}
+
+    <div class="reasons">
+      {% for reason in item.score.reasons[:6] %}<span>{{ reason }}</span>{% endfor %}
+      {% for topic in item.topics[:3] %}<span class="topic">{{ topic }}</span>{% endfor %}
+    </div>
+
+    <div class="foot">
+      <a href="{{ item.url }}" target="_blank" rel="noopener">打开 GitHub</a>
+      {% if item.kind == 'pr' %}<a href="{{ item.url }}/files" target="_blank" rel="noopener">Files changed</a>{% endif %}
+      {% if item.created_short %}<span class="time">创建 {{ item.created_short }}</span>{% endif %}
+      {% if item.merged_short %}<span class="time">合入 {{ item.merged_short }}</span>{% endif %}
+      {% if item.published_short %}<span class="time">发布 {{ item.published_short }}</span>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+  {% else %}
+  <p class="empty">这个窗口没有已合入或新发布的 feature。可以看看下面的新提案。</p>
+  {% endif %}
+
+  <h2 class="section">新提案 / 进行中</h2>
+  {% if proposed %}
+  <div class="proposed">
+    {% for item in proposed %}
+    <div class="prop-item">
+      <div class="prop-rank">{{ loop.index }}</div>
+      <div class="prop-score">{{ '%.2f'|format(item.score.final) }}</div>
+      <div class="prop-main">
+        <div class="prop-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+        <div class="prop-note">
+          {{ item.repo_label }} · {{ 'Draft' if item.draft else '新 PR' }} · @{{ item.author }}{% if item.summary_zh %} — {{ item.summary_zh }}{% endif %}
+        </div>
+      </div>
+      <div class="prop-side">{{ item.comments }} 评论<br>{{ item.reactions }} reaction</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">这个窗口没有新的 feature PR 提案。</p>
+  {% endif %}
+
+  <h2 class="section">全部追踪</h2>
+  <div class="table-wrap">
+    <div class="filterbar">
+      <input id="tableSearch" type="search" placeholder="搜索 PR / Release 标题…" aria-label="搜索标题">
+      <select id="repoSelect" aria-label="按项目筛选">
+        <option value="">全部项目</option>
+        {% for repo in repos %}
+        {% if repo.feature_candidates %}
+        <option value="{{ repo.label }}">{{ repo.label }}（{{ repo.feature_candidates }}）</option>
+        {% endif %}
+        {% endfor %}
+      </select>
+      <button class="filter-btn active" type="button" data-event-filter="all">全部</button>
+      <button class="filter-btn" type="button" data-event-filter="merged">已合入</button>
+      <button class="filter-btn" type="button" data-event-filter="opened">新 PR</button>
+      <button class="filter-btn" type="button" data-event-filter="released">Release</button>
+    </div>
+    <div class="table-scroll">
+      <table id="trackingTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>项目</th>
+            <th>事件</th>
+            <th>标题</th>
+            <th>综合</th>
+            <th>LLM</th>
+            <th>评论</th>
+            <th>改动</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in table %}
+          <tr data-repo="{{ item.repo_label }}" data-event="{{ item.event }}" data-title="{{ item.title|lower }}">
+            <td class="num"><span class="rank-num">{{ item.rank }}</span></td>
+            <td><span class="repo-badge">{{ item.repo_label }}</span></td>
+            <td><span class="row-event {{ item.event }}">{{ item.event_label }}</span></td>
+            <td class="title">
+              <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+              {% if item.summary_zh %}<span class="sub">{{ item.summary_zh }}</span>{% endif %}
+            </td>
+            <td class="num"><b>{{ '%.2f'|format(item.score.final) }}</b></td>
+            <td class="num">{% if item.score.llm is not none %}{{ '%.2f'|format(item.score.llm) }}{% else %}—{% endif %}</td>
+            <td class="num">{{ item.comments }}</td>
+            <td class="num">{% if item.details_loaded %}{{ item.changed_files }} files<br>+{{ item.additions }}/-{{ item.deletions }}{% else %}—{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>{{ product }}</b>：每天盯住 {{ repos|length }} 个 AI Infra 开源项目的 PR 与 Release，用规则筛出 feature，再用 LLM 做中文摘要和重要性精评。</p>
+    <div class="method">
+      <span>Feature 信号</span><span>阶段</span><span>社区热度</span><span>项目优先级</span><span>改动范围</span>
+    </div>
+    <p>本次 LLM 用量：{{ stats.llm_calls }} 次调用 · 输入 {{ stats.llm_prompt_tokens }} tokens · 输出 {{ stats.llm_completion_tokens }} tokens · 缓存命中 {{ stats.llm_cache_hits }} 次。</p>
+    <p>规则 + LLM 混合排序；未配置 <code>DEEPSEEK_API_KEY</code> 时自动降级为规则排序和描述摘录。</p>
+    <p><a href="{{ repo_url }}" target="_blank" rel="noopener">{{ repo_url }}</a></p>
+  </footer>
+</div>
+<script src="../../../../backtotop.js" defer></script>
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#trackingTable tbody tr'));
+  var search = document.getElementById('tableSearch');
+  var repoSelect = document.getElementById('repoSelect');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-event-filter]'));
+  var eventFilter = 'all';
+  function apply() {
+    var query = (search && search.value || '').trim().toLowerCase();
+    var repo = repoSelect && repoSelect.value || '';
+    rows.forEach(function (row) {
+      var ok = (eventFilter === 'all' || row.getAttribute('data-event') === eventFilter);
+      if (ok && repo) ok = row.getAttribute('data-repo') === repo;
+      if (ok && query) ok = (row.getAttribute('data-title') || '').indexOf(query) >= 0;
+      row.style.display = ok ? '' : 'none';
+    });
+  }
+  if (search) search.addEventListener('input', apply);
+  if (repoSelect) repoSelect.addEventListener('change', apply);
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      eventFilter = button.getAttribute('data-event-filter') || 'all';
+      buttons.forEach(function (b) { b.classList.toggle('active', b === button); });
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>

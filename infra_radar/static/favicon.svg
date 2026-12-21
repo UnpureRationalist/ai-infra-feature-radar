@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Infra Feature Radar">
+  <rect width="64" height="64" rx="14" fill="#181a1f"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity=".10"/>
+  <g fill="none" stroke="#f7f4ec" stroke-width="3.2" stroke-linecap="round">
+    <path d="M20 22h24"/>
+    <path d="M20 22l12 21"/>
+    <path d="M44 22L32 43"/>
+  </g>
+  <circle cx="20" cy="22" r="6" fill="#f59e0b"/>
+  <circle cx="44" cy="22" r="6" fill="#14b8a6"/>
+  <circle cx="32" cy="43" r="6" fill="#f7f4ec"/>
+</svg>

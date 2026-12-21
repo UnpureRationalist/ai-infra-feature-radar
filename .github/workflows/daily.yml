@@ -1,0 +1,120 @@
+name: Daily Infra Feature Radar
+
+on:
+  schedule:
+    # 10:00 Asia/Shanghai. 报告日期 D 覆盖 D-1 的完整自然日。
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "回溯天数：1 = 只更新最新一期；7 = 最近一周"
+        required: false
+        default: "1"
+      force:
+        description: "强制重新生成已有日报（忽略“已有则跳过”）"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily.yml"
+      - "infra_radar/**"
+      - "config.yaml"
+      - "requirements.txt"
+      - "tests/**"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Cache GitHub/LLM responses
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: infra-radar-cache-${{ github.run_id }}
+          restore-keys: |
+            infra-radar-cache-
+
+      # 重要：GITHUB_TOKEN 是当前仓库的 Actions token，不能保证读取其他公开仓库。
+      # 请在仓库 Secrets 里添加 INFRA_RADAR_GH_TOKEN（fine-grained PAT，可读取公开仓库）。
+      - name: Run digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.INFRA_RADAR_GH_TOKEN }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ -z "$GITHUB_TOKEN" ]; then
+            echo "::warning::INFRA_RADAR_GH_TOKEN 未配置，将使用匿名 GitHub API，可能限流失败。"
+          fi
+          DAYS="${{ github.event.inputs.days || '1' }}"
+          FORCE="${{ github.event.inputs.force || 'false' }}"
+          if [ "$FORCE" = "true" ]; then FORCE_FLAG="--force"; else FORCE_FLAG=""; fi
+          echo "days: $DAYS | force: $FORCE"
+          for attempt in 1 2 3; do
+            if [ "$DAYS" -le 1 ]; then
+              python -m infra_radar digest --lag 0 $FORCE_FLAG && exit 0
+            else
+              python -m infra_radar backfill --days "$DAYS" $FORCE_FLAG && exit 0
+            fi
+            echo "digest attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then sleep 60; fi
+          done
+          exit 1
+
+      - name: Build static site
+        run: |
+          python -m infra_radar publish \
+            --out site \
+            --prune-days 180 \
+            --repo-url "https://github.com/${{ github.repository }}"
+
+      - name: Commit reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reports
+          if git diff --cached --quiet; then
+            echo "No report changes"
+          else
+            git commit -m "chore: daily infra feature radar [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

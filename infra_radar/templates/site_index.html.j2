@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site_name }}{% if page > 1 %} · 第 {{ page }} 页{% endif %}</title>
+<meta name="description" content="{{ tagline }}">
+<link rel="icon" type="image/svg+xml" href="{{ root_prefix }}favicon.svg">
+<link rel="icon" type="image/x-icon" href="{{ root_prefix }}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ root_prefix }}favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ root_prefix }}favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ root_prefix }}apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --teal:#0f766e; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.68;font-size:15.5px}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{color:var(--accent)}
+  .page{max-width:960px;margin:0 auto;padding:52px 22px 84px}
+  .hero{padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:42px;line-height:1.15;margin:12px 0 8px;letter-spacing:-.02em;font-weight:780}
+  .tagline{color:var(--muted);margin:0 0 20px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font-size:14px;font-weight:650}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meta{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+  h2.section{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:34px 0 14px;font-weight:750;display:flex;align-items:center;gap:12px}
+  h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+  .day{display:flex;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .date{flex:none;width:96px}
+  .date .d{font-size:28px;font-weight:780;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .date .y{font-size:12px;color:var(--muted);margin-top:4px}
+  .main{flex:1;min-width:0}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px}
+  .stats b{color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .top{margin:0;padding:0;list-style:none}
+  .top li{display:flex;gap:9px;align-items:baseline;padding:3px 0;font-size:14px}
+  .top .score{flex:none;width:38px;color:var(--accent);font-weight:750;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .top .badge{flex:none;display:inline-block;padding:1px 7px;border-radius:999px;background:#f2efe7;color:var(--ink-2);font-size:10.5px;font-weight:700}
+  .top .t{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .more{display:inline-block;margin-top:8px;font-size:13px;font-weight:650}
+  .pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px 0 6px;flex-wrap:wrap}
+  .pagebtn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;color:var(--ink-2);font-size:13px;font-weight:650}
+  .pagebtn:hover{color:var(--accent);border-color:var(--accent)}
+  .pageinfo{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer p{margin:5px 0}
+  @media (max-width:640px){
+    .page{padding:32px 16px 62px}
+    h1{font-size:30px}
+    .day{flex-direction:column;gap:10px;padding:18px}
+    .date{width:auto;display:flex;align-items:baseline;gap:10px}
+    .date .d{font-size:22px}
+    .top .t{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="kicker">AI INFRA FEATURE RADAR</div>
+    <h1>{{ site_name }}</h1>
+    <p class="tagline">{{ tagline }}</p>
+    <div class="actions">
+      {% if latest %}
+      <a class="btn primary" href="{{ root_prefix }}{{ latest.url }}">阅读最新一期 · {{ latest.day }}</a>
+      {% endif %}
+      {% if repo_url %}<a class="btn" href="{{ repo_url }}" target="_blank" rel="noopener">GitHub 仓库</a>{% endif %}
+    </div>
+    <p class="meta">每天 10:00（北京时间）自动抓取 · 覆盖 {{ repo_labels|join(' / ') }} · 规则筛选 + LLM 中文摘要</p>
+  </header>
+
+  <h2 class="section">往期追踪</h2>
+
+  {% for entry in entries %}
+  <article class="day">
+    <div class="date">
+      <div class="d">{{ entry.day[5:] }}</div>
+      <div class="y">{{ entry.day[:4] }} · {{ entry.weekday }}</div>
+    </div>
+    <div class="main">
+      <div class="stats">
+        <span><b>{{ entry.feature_candidates }}</b> feature</span>
+        <span><b>{{ entry.merged_count }}</b> 已合入</span>
+        <span><b>{{ entry.released_count }}</b> 发布</span>
+        <span><b>{{ entry.opened_count or entry.proposed_count }}</b> 新 PR</span>
+        {% if entry.llm_model and entry.llm_model != 'heuristic' %}<span>LLM 摘要</span>{% endif %}
+      </div>
+      <ol class="top">
+        {% for item in entry.top[:3] %}
+        <li>
+          <span class="score">{{ '%.2f'|format(item.score) }}</span>
+          <span class="badge">{{ item.event }}</span>
+          <span class="t">{{ item.title }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      <a class="more" href="{{ root_prefix }}{{ entry.url }}">查看当日追踪 →</a>
+    </div>
+  </article>
+  {% endfor %}
+
+  {% if not entries %}
+  <p>还没有日报。等第一次定时任务跑完就会出现。</p>
+  {% endif %}
+
+  {% if total_pages > 1 %}
+  <nav class="pagination" aria-label="分页">
+    {% if prev_url %}<a class="pagebtn" href="{{ prev_url }}">← 上一页</a>{% endif %}
+    <span class="pageinfo">第 {{ page }} / {{ total_pages }} 页</span>
+    {% if next_url %}<a class="pagebtn" href="{{ next_url }}">下一页 →</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  <footer>
+    <p><b>{{ site_name }}</b>：追踪 AI Infra 开源项目的新 feature 与 MR。已合入 / Release 放在前，进行中的新 PR 单独列出，所有条目保留原始 GitHub 链接。</p>
+    <p>本页由 GitHub Actions 每天自动更新{% if repo_url %} · <a href="{{ repo_url }}" target="_blank" rel="noopener">{{ repo_url }}</a>{% endif %}</p>
+  </footer>
+</div>
+<script src="{{ root_prefix }}backtotop.js" defer></script>
+</body>
+</html>

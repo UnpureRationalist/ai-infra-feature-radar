@@ -1,0 +1,350 @@
+# ============================================================
+# Infra Feature Radar · AI Infra 开源项目新 feature 追踪
+# 主要需要改的地方：
+#   sources.github.repos   关注哪些项目
+#   filters.*              什么算 feature / 哪些要排除
+#   llm                    模型与预算
+# ============================================================
+
+product:
+  name: "Infra Feature Radar"
+  tagline: "每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR 和新版本。"
+  repo_url: "https://github.com/UnpureRationalist/ai-infra-feature-radar"
+  site_url: "https://unpurerationalist.github.io/ai-infra-feature-radar/"
+
+# ------------------------- 数据源 -------------------------
+sources:
+  github:
+    api_base: "https://api.github.com"
+    # Actions 会自动注入 GITHUB_TOKEN；本地运行建议设置同名环境变量。
+    # 未设置时会走匿名 API（60 次/小时，Search 10 次/分钟），容易限流。
+    token_env: "GITHUB_TOKEN"
+    window_timezone: "Asia/Shanghai"
+
+    # 报告日期 D 覆盖 D-1 的自然日（按 window_timezone）。
+    include_created: true       # 新开的 PR（含 Draft）
+    include_merged: true        # 本窗口合入的 PR（含以前创建的）
+    include_releases: true      # GitHub Releases
+    include_prereleases: true   # 预发布版本也追踪，但会降权
+
+    # Search API 参数。GitHub Search 单查询最多 1000 条。
+    search_per_page: 100
+    max_search_pages: 10
+    releases_per_repo: 10
+    max_release_pages: 2
+
+    # 限流保护：带 token 时 Search 30 次/分钟；匿名 10 次/分钟。
+    search_interval_sec: 2.2
+    unauth_search_interval_sec: 6.3
+    core_interval_sec: 0.35
+    request_timeout_sec: 30
+    max_retry_wait_sec: 180
+
+    # 只抓这么多候选的 additions/deletions/changed_files，避免过度请求。
+    detail_top_n: 30
+    cache_enabled: true
+
+    # 初始 9 个项目；后续直接往这里加。
+    repos:
+      - full_name: "vllm-project/vllm"
+        label: "vLLM"
+        priority: 1.00
+      - full_name: "sgl-project/sglang"
+        label: "SGLang"
+        priority: 0.98
+      - full_name: "NVIDIA/Megatron-LM"
+        label: "Megatron-LM"
+        priority: 0.95
+      - full_name: "NVIDIA/TransformerEngine"
+        label: "TransformerEngine"
+        priority: 0.90
+      - full_name: "LMCache/LMCache"
+        label: "LMCache"
+        priority: 0.88
+      - full_name: "kvcache-ai/Mooncake"
+        label: "Mooncake"
+        priority: 0.88
+      - full_name: "ai-dynamo/nixl"
+        label: "NIXL"
+        priority: 0.85
+      - full_name: "pytorch/pytorch"
+        label: "PyTorch"
+        priority: 0.95
+      - full_name: "verl-project/verl"
+        label: "verl"
+        priority: 0.88
+      # 可选扩展：
+      # - full_name: "NVIDIA/TensorRT-LLM"
+      #   label: "TensorRT-LLM"
+      #   priority: 0.90
+      # - full_name: "deepspeedai/DeepSpeed"
+      #   label: "DeepSpeed"
+      #   priority: 0.85
+      # - full_name: "Dao-AILab/flash-attention"
+      #   label: "FlashAttention"
+      #   priority: 0.86
+      # - full_name: "triton-lang/triton"
+      #   label: "Triton"
+      #   priority: 0.86
+      # - full_name: "ray-project/ray"
+      #   label: "Ray"
+      #   priority: 0.80
+
+# ------------------------- Feature 过滤 -------------------------
+filters:
+  # 命中这些 label 直接视为 feature（强信号，优先于排除规则）。
+  feature_labels:
+    - feature
+    - enhancement
+    - new feature
+    - feature request
+    - feature-request
+
+  # 性能相关 label 单独处理：只有标题不是 bug/docs/test 时才算 feature。
+  # 这样能排除 [Bugfix] + performance、[Test] + performance 之类的噪声。
+  performance_labels:
+    - performance
+    - perf
+    - optimization
+    - optimisation
+
+  # 没有显式 feature label 时，命中这些 label 就排除。
+  exclude_labels:
+    - bug
+    - bugfix
+    - documentation
+    - docs
+    - ci
+    - build
+    - dependencies
+    - tests
+    - test
+    - typo
+    - style
+    - chore
+    - refactor
+    - cleanup
+    - revert
+
+  # 标题里的正向信号（Python 正则，忽略大小写）。
+  feature_title_patterns:
+    - '^\s*\[(?:feature|enhancement|perf|performance)\]'
+    - '\bfeat(?:ure)?\s*(?:\(|:|\b)'
+    - '^\s*(?:\[[^\]]+\]\s*)*(?:add|adds|support|supports|introduce|introduces|implement|implements|enable|enables|allow|allows|optimize|optimizes|optimise|improve|improves|new)\b'
+    - '\b(?:add|adds|introduce|introduces|implement|implements|support|supports|enable|enables|allow|allows|optimize|optimizes|optimise|improve|improves)\b'
+    - '\bnew\s+(?:feature|kernel|backend|mode|path|api|option|capability)\b'
+
+  # 标题里的负向信号；显式 feature label 优先于这里。
+  exclude_title_patterns:
+    - '^\s*\[(?:bug|bugfix|docs?|ci|test|tests|refactor|chore|build|revert|release)\]'
+    - '\b(?:fix|fixes|fixed|bugfix|typo|bump|revert|deprecat(?:e|ed)|remove|removes|drop|drops)\b'
+    - '\b(?:tests?|docs?|documentation|ci|lint|style|refactor|cleanup)\b'
+
+  # 标题没命中时，再看正文里的“This PR adds / introduces / new feature”等。
+  body_feature_patterns:
+    - '\bthis\s+pr\s+(?:adds|introduces|implements|enables|supports)\b'
+    - '\badds?\s+(?:support|a\s+new|new)\b'
+    - '\bintroduces?\b'
+    - '\bnew\s+(?:feature|kernel|backend|mode|api|option)\b'
+
+  prerelease_title_patterns:
+    - '\b(?:nightly|rolling|dev|canary)\b'
+
+  # 每日 nightly 构建默认不进入日报，避免同一个项目一天出现多条 "Nightly ..."。
+  # 想追踪 nightly 时改成 false。
+  skip_nightly_releases: true
+
+  # detect_feature 返回 0~1；低于这个值不进入候选。
+  min_feature_signal: 0.55
+
+# ------------------------- 话题标签 -------------------------
+topics:
+  inference_serving:
+    label: "推理/服务"
+    keywords:
+      - serving
+      - engine
+      - scheduler
+      - scheduling
+      - continuous batching
+      - speculative
+      - prefix caching
+      - paged attention
+      - pagedattention
+      - prefill
+      - decode
+      - latency
+      - throughput
+      - ttft
+      - tpot
+  kv_cache_memory:
+    label: "KV Cache/显存"
+    keywords:
+      - kv cache
+      - kvcache
+      - kv-cache
+      - offload
+      - offloading
+      - prefix cache
+      - cache hit
+      - memory
+      - vram
+      - swap
+      - paged
+      - page cache
+  training_systems:
+    label: "训练系统"
+    keywords:
+      - training
+      - train
+      - megatron
+      - fsdp
+      - data parallel
+      - tensor parallel
+      - pipeline parallel
+      - sequence parallel
+      - expert parallel
+      - optimizer
+      - gradient
+      - checkpoint
+      - activation
+      - mixed precision
+      - mfu
+  kernel_compiler:
+    label: "Kernel/编译"
+    keywords:
+      - kernel
+      - triton
+      - cuda
+      - cutlass
+      - cute
+      - deepgemm
+      - flash attention
+      - flashattention
+      - compile
+      - compiler
+      - inductor
+      - fusion
+      - fused
+      - jit
+      - cublas
+      - cublaslt
+      - rocm
+      - hip
+  communication:
+    label: "分布式/通信"
+    keywords:
+      - nccl
+      - nixl
+      - ncclx
+      - rdma
+      - infiniband
+      - nvlink
+      - ucx
+      - allreduce
+      - all-reduce
+      - alltoall
+      - all-to-all
+      - allgather
+      - all-gather
+      - reduce-scatter
+      - collective
+      - communication
+      - transfer
+      - remote
+  rl_posttraining:
+    label: "RL/后训练"
+    keywords:
+      - verl
+      - rlhf
+      - reinforcement learning
+      - grpo
+      - ppo
+      - dpo
+      - rollout
+      - reward
+      - actor
+      - critic
+      - post-training
+      - post training
+  quantization:
+    label: "量化"
+    keywords:
+      - quantization
+      - quantize
+      - quantized
+      - int4
+      - int8
+      - fp8
+      - fp4
+      - awq
+      - gptq
+      - nvfp4
+      - mxfp4
+      - w4a16
+      - w8a8
+  model_architecture:
+    label: "模型/架构"
+    keywords:
+      - moe
+      - mixture of experts
+      - attention
+      - mla
+      - gqa
+      - sliding window
+      - linear attention
+      - mamba
+      - transformer
+      - multimodal
+      - vision
+      - diffusion
+      - embedding
+      - decoder
+      - encoder
+
+# ------------------------- 打分 -------------------------
+scoring:
+  weights:
+    feature: 0.25       # 标签 / 标题 / 正文里的新能力信号
+    stage: 0.25         # 已合入 / Release / 新 PR / Draft
+    engagement: 0.15    # 评论与 reaction
+    priority: 0.15      # 项目在关注列表里的优先级
+    scope: 0.20         # additions / deletions / changed_files（无详情时降级）
+
+  # final = (1-alpha)*规则分 + alpha*(importance/5)
+  llm_blend_alpha: 0.35
+
+  # 只把这两组里规则分靠前的候选送 LLM；避免整库噪声都烧 token。
+  llm_prefilter_landed: 12
+  llm_prefilter_proposed: 8
+  llm_max_items: 20
+  llm_batch_size: 6
+
+  focus_count: 5        # “已合入 / 新发布”展示多少张卡片
+  proposed_count: 8     # “新提案”展示多少条
+  top_table_rows: 100   # 全部追踪表格最多展示多少行
+
+# ------------------------- LLM -------------------------
+llm:
+  enabled: true
+  provider: deepseek
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+  api_key_env: "DEEPSEEK_API_KEY"
+  temperature: 0.2
+  max_tokens: 1800
+  timeout_sec: 150
+  max_calls_per_run: 8
+  prompt_version: "v1"
+  cache_enabled: true
+  models:
+    summary: ""
+    judge: ""
+
+# ------------------------- 输出 -------------------------
+report:
+  dir: "reports"
+  data_dir: "data"
+  archive_page_size: 5
+  open_after: false
+  keep_days: 180

@@ -1,0 +1,268 @@
+# Infra Feature Radar
+
+> 每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR 和新版本。
+
+独立的每日追踪项目，覆盖：
+
+- [vLLM](https://github.com/vllm-project/vllm)
+- [SGLang](https://github.com/sgl-project/sglang)
+- [Megatron-LM](https://github.com/NVIDIA/Megatron-LM)
+- [TransformerEngine](https://github.com/NVIDIA/TransformerEngine)
+- [LMCache](https://github.com/LMCache/LMCache)
+- [Mooncake](https://github.com/kvcache-ai/Mooncake)
+- [NIXL](https://github.com/ai-dynamo/nixl)
+- [PyTorch](https://github.com/pytorch/pytorch)
+- [verl](https://github.com/verl-project/verl)
+
+## 预览
+
+![首页](docs/preview-index.png)
+
+![日报详情](docs/preview-report.png)
+
+> 预览是本地未配置 LLM key 时的规则版；部署并配置 `DEEPSEEK_API_KEY` 后，Top 候选会显示中文 LLM 摘要。
+
+## 为什么单独一个仓库
+
+建议独立于 Paper Radar，而不是塞进 `paper-radar`：
+
+- 数据源不同：这里主要用 GitHub Search API + Releases，paper-radar 用 arXiv API + HF Daily Papers。
+- 数据节奏不同：arXiv 是每天一批公告；GitHub PR 会持续开、改、合入，Release 又不定期。两者的状态去重、限流和重试逻辑完全不同。
+- 失败隔离：GitHub API 限流或某个仓库改名，不应该影响论文日报。
+- 输出不同：论文需要“相关性 / 新颖性 / 严谨性”评分和全文溯源；这里更需要“feature 信号 / 是否合入 / 改动范围 / 项目优先级”。
+- 部署独立：两个仓库各自跑 GitHub Actions、各自发布 Pages，排查和回滚更简单。
+
+可以复用的只是通用的 LLM 缓存、报告渲染和 GitHub Pages 发布方式。先把两个 pipeline 分开，等真正出现第三个、第四个同类追踪器时，再把 LLM cache / client 抽成小的共享库。
+
+## 它每天做什么
+
+报告日期 `D` 覆盖 `D-1` 的完整自然日（默认北京时间）：
+
+1. 对每个仓库查两类 PR：
+   - `created`：窗口内新开的 PR；
+   - `merged`：窗口内合入的 PR（包括以前创建、今天合入的）。
+2. 拉取窗口内的 GitHub Releases。
+3. 按 label、标题和正文筛出 feature 信号，丢弃 bugfix / docs / CI / refactor 等噪声（显式 `feature` label 优先）。
+4. 给候选打 5 维规则分：Feature 信号、阶段、社区热度、项目优先级、改动范围。
+5. 只把规则分靠前的候选送给 LLM，批量生成中文摘要和 1-5 的重要性评分。
+6. 生成：
+   - “已合入 / 新发布”卡片；
+   - “新提案 / 进行中”列表；
+   - “全部追踪”表格（可按项目 / 事件 / 标题筛选）。
+7. 发布为静态站点，并保留每个条目的 GitHub 原始链接。
+
+重复执行时会跳过当天已有日报（见下文“校验与强制重算”）。
+
+## 快速开始
+
+要求：Python 3.9+。
+
+```powershell
+pip install -r requirements.txt
+
+# 读取公开仓库需要 GitHub token；建议 fine-grained PAT，只读公开仓库即可。
+$env:GITHUB_TOKEN = "github_pat_xxx"
+
+# 可选：配置后才有 LLM 中文摘要和重要性评分。
+$env:DEEPSEEK_API_KEY = "sk-xxx"
+
+python -m infra_radar digest --day 2026-12-22
+python -m infra_radar publish --out site
+```
+
+报告会写到：
+
+```text
+reports/YYYY/MM/DD/brief.html
+reports/YYYY/MM/DD/brief.md
+reports/YYYY/MM/DD/brief.json
+reports/YYYY/MM/DD/meta.json
+```
+
+站点会写到 `site/index.html`。
+
+没有 `DEEPSEEK_API_KEY` 时仍然可以运行，只是会降级成规则排序 + PR/Release 描述摘录。
+
+## GitHub token
+
+本地和 Actions 都应该用能读取公开仓库的 token：
+
+- 推荐 **fine-grained PAT**，Repository access 选择公开仓库只读权限即可；
+- 或 classic PAT（不需要额外 scope，公开仓库可读）；
+- Actions 请把它存成 Secret：`INFRA_RADAR_GH_TOKEN`。
+
+本项目的 GitHub Actions **不能可靠地使用默认的 `GITHUB_TOKEN`** 来读取 vLLM、PyTorch 等其他仓库：默认 token 只对当前工作流所在仓库生效。工作流已经优先读取 `INFRA_RADAR_GH_TOKEN`；不配置时会退回匿名 API，容易触发限流。
+
+未配置 token 时，GitHub 匿名 API 的上限大约是 60 次/小时、Search 10 次/分钟；带上 token 后足够覆盖 9 个仓库。
+
+## 常用命令
+
+```powershell
+# 只看最新一期（报告日期默认今天，窗口是昨天）
+python -m infra_radar digest --lag 0
+
+# 回溯最近 7 天，已有日报会跳过，只补缺失日期
+python -m infra_radar backfill --days 7
+
+# 忽略“已有日报”校验，强制重新抓取并生成
+python -m infra_radar backfill --days 7 --force
+
+# 不调用 LLM
+python -m infra_radar digest --no-llm
+
+# 只生成静态站点
+python -m infra_radar publish --out site
+
+# 离线测试
+python -m unittest discover -s tests -v
+```
+
+常用参数：
+
+- `--day`：报告日期，默认今天；窗口固定为前一天。
+- `--lag`：往前推几天。
+- `--offline`：只读 `data/cache/github`，不发网络请求。
+- `--force`：跳过已有日报校验，并绕过 GitHub 原始响应缓存重新抓取；LLM 内容缓存仍会复用，避免重复烧 token。
+- `--no-llm`：只用规则和摘录。
+- `--top`：本次送 LLM 的最大候选数。
+
+## 校验与强制重算
+
+`digest` 在请求 GitHub 之前先检查 `reports/<date>/brief.html` 和 `meta.json`：
+
+- 已有报告，且已经使用非 heuristic 的 LLM 模型：直接跳过。
+- 已有报告但之前没有 LLM，而当前有 LLM：自动重生成，用于升级摘要。
+- 没有 LLM 可用时：已有报告无论怎么生成都视为完成。
+- `--force`：绕过以上校验，同时重新抓取 GitHub；适合改了权重、prompt 或 repo 列表之后重算。
+
+Actions 手动触发时可以填 `days` 和勾选 `force`。
+
+## 配置
+
+主要看 `config.yaml`。
+
+### 关注项目
+
+```yaml
+sources:
+  github:
+    repos:
+      - full_name: "vllm-project/vllm"
+        label: "vLLM"
+        priority: 1.00
+```
+
+`priority` 是 0-1 的相对权重，进入规则分。加项目只要加一段即可；已预留 TensorRT-LLM、DeepSpeed、FlashAttention、Triton、Ray 的注释示例。
+
+### 什么算 feature
+
+三层信号：
+
+1. **显式 feature label**：`feature` / `enhancement` 等直接入选，优先于排除规则。
+2. **排除 label**：没有显式 feature label 时，`bug` / `docs` / `ci` / `refactor` / `tests` 等直接排除；复合标签如 `ci/build` 也能识别。
+3. **性能 label**：只有标题不是 bug/docs/test 时，`performance` / `perf` / `optimization` 才算 feature。
+4. **标题 / 正文模式**：`feat:`, `Add support`, `Support ...`, `Introduce ...`, `This PR adds ...` 等。
+
+Release 默认全部保留；预发布版本会降权。标题命中 `nightly / dev / canary` 的每日构建默认跳过（`filters.skip_nightly_releases: true`），避免一个项目一天冒出多条 “Nightly ...”。如果连 Release Candidate 也不想看，可以配置 `include_prereleases: false`。
+
+如果某个项目的标签体系比较特殊，优先补充 `filters.feature_labels`、`filters.feature_title_patterns` 或 `filters.exclude_title_patterns`，不要改代码。
+
+### 打分
+
+规则分：
+
+```text
+heuristic = 0.25 * feature
+          + 0.25 * stage
+          + 0.15 * engagement
+          + 0.15 * priority
+          + 0.20 * scope
+```
+
+- `feature`：label / 标题 / 正文的 feature 信号强度；
+- `stage`：已合入 / Release 最高，新 PR 次之，Draft 更低；
+- `engagement`：评论和 reaction 的对数缩放；
+- `priority`：项目在 `repos` 里的相对优先级；
+- `scope`：additions / deletions / changed_files，来自对 Top N 候选的 PR 详情补全；未知时降级。
+
+有 LLM 时：
+
+```text
+final = (1 - alpha) * heuristic + alpha * (importance / 5)
+alpha = scoring.llm_blend_alpha
+```
+
+LLM 只处理最多 20 条候选：
+
+- 规则分靠前的已合入/Release 候选最多 12 条；
+- 规则分靠前的新 PR 候选最多 8 条；
+- 每批 6 条，单次最多 8 次调用。
+
+LLM 结果按“模型 + prompt 版本 + 条目内容哈希”缓存在 `data/cache/llm`。重复跑同一天不会重新付费；改动 PR 正文才会触发新的摘要。
+
+## 一天里为什么有两个区域
+
+- **已合入 / 新发布**：已经落地的 feature 或 Release，适合直接评估“是否要跟进 / 升级”。
+- **新提案 / 进行中**：还没合入的新 PR，适合提前关注设计和实现走向。
+
+两个区域共享同一个综合排序，但分开展示。所有条目在“全部追踪”表格里，支持按项目和事件筛选。
+
+## GitHub Actions 部署
+
+1. 创建仓库，例如 `ai-infra-feature-radar`，推送到 `main`。
+2. 在仓库 **Settings → Secrets and variables → Actions** 添加：
+   - `INFRA_RADAR_GH_TOKEN`：能读公开仓库的 token；
+   - `DEEPSEEK_API_KEY`：可选。
+3. **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+4. 首次可以手动 Run workflow；输入 `days`（1 或 7）和 `force`。
+
+工作流：
+
+- 每天北京时间 10:00 跑一次；
+- push 到 `main` 且改动代码/配置时也会跑；
+- 跑测试 → digest → 发布 `site/` → commit 报告 → 部署 Pages；
+- 报告提交带 `[skip ci]`，避免自己触发自己。
+
+默认站点地址（按仓库名替换）：
+
+```text
+https://<你的用户名>.github.io/<仓库名>/
+```
+
+## 目录结构
+
+```text
+infra_radar/
+  config.py         配置合并、环境变量
+  timeutil.py       北京时间窗口、GitHub 时间过滤
+  github.py         GitHub REST client、缓存、限流、重试
+  fetch_github.py   PR/Release 归一化、去重、feature 过滤、详情补全
+  classify.py       feature 信号、排除规则、话题标签、正文清洗
+  scoring.py        5 维规则分、LLM 混合、分区
+  summarize.py      批量中文摘要 + importance + 缓存
+  pipeline.py       fetch → filter → enrich → score → report
+  report.py         Markdown / HTML / JSON / meta
+  site.py           GitHub Pages 站点与分页
+  templates/        日报和首页模板
+  static/           favicon、回到顶部脚本
+tests/
+  test_core.py      离线单测（mock GitHub）
+config.yaml
+```
+
+## 已知边界
+
+- GitHub Search API 每个查询最多返回 1000 条；`max_search_pages` 默认 10 页，超过会截断并记录日志。
+- “feature”本质上是规则判断。项目的标签体系变化后，可能漏掉或误收；所有结果都保留原始链接，便于人工核对。
+- 同一 PR 可能在“新 PR”那天出现一次、合入那天再出现一次，这是有意保留的；已关闭未合入的 PR 会被丢弃。
+- LLM 摘要只基于标题、label、正文和改动统计；不会读取完整 diff 或 CI 日志。
+- LLM 的 importance 不是权威判断，只是帮助排序的额外信号。
+
+## 后续可以加
+
+- RFC / Design issue 追踪（如 `label:RFC`、`label:design`）；
+- 周报 / 月报聚合；
+- 按项目和话题的订阅过滤；
+- 版本 Release 与合入 PR 的关联（release notes → PR）；
+- 对某个 PR 的评论区做增量追踪；
+- 把“以前提过但一直没合”的高价值 PR 单独列出。
