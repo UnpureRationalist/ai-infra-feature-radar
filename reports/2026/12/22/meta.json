@@ -1,7 +1,7 @@
 {
   "day": "2026-12-22",
   "window_label": "2026-12-21 00:00 – 2026-12-22 00:00（Asia/Shanghai）",
-  "generated_at": "2026-12-22 00:46",
+  "generated_at": "2026-12-22 01:04",
   "candidates": 850,
   "feature_candidates": 211,
   "focus_count": 5,
@@ -9,10 +9,10 @@
   "opened_count": 154,
   "merged_count": 57,
   "released_count": 0,
-  "llm_model": "heuristic",
-  "llm_calls": 0,
-  "llm_prompt_tokens": 0,
-  "llm_completion_tokens": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 4,
+  "llm_prompt_tokens": 7331,
+  "llm_completion_tokens": 2283,
   "llm_cache_hits": 0,
   "top": [
     {
@@ -20,7 +20,7 @@
       "repo": "SGLang",
       "event": "合并",
       "title": "[Perf] [CPU] cpu-kernels: Add MXFP4 W4A8 INT8 fast path and optimize CPU MoE/GEMM kernels",
-      "score": 0.941,
+      "score": 0.892,
       "url": "https://github.com/sgl-project/sglang/pull/57155"
     },
     {
@@ -28,7 +28,7 @@
       "repo": "SGLang",
       "event": "合并",
       "title": "[Feat] [Intel] glm4: Enable GLM4-series CPU inference",
-      "score": 0.933,
+      "score": 0.887,
       "url": "https://github.com/sgl-project/sglang/pull/48578"
     },
     {
@@ -36,7 +36,7 @@
       "repo": "vLLM",
       "event": "合并",
       "title": "[KV Offload] Add a prepped multi-peer NIXL copy engine",
-      "score": 0.921,
+      "score": 0.878,
       "url": "https://github.com/vllm-project/vllm/pull/72819"
     }
   ]
