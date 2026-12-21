@@ -11,7 +11,8 @@ from typing import Any, Dict, List, Optional
 from .config import Config, write_default_config
 from .pipeline import run_backfill, run_digest
 from .site import build_site
-from .utils import log, resolve_day
+from .timeutil import resolve_report_day
+from .utils import log
 
 
 def _setup_stdio() -> None:
@@ -35,7 +36,8 @@ def _open_path(path: str) -> None:
 
 
 def cmd_digest(args: argparse.Namespace, cfg: Config) -> int:
-    day = resolve_day(args.day, args.lag)
+    timezone_name = str(cfg.p("sources.github.window_timezone", "Asia/Shanghai") or "Asia/Shanghai")
+    day = resolve_report_day(args.day, args.lag, timezone_name)
     result = run_digest(
         cfg,
         day,

@@ -30,6 +30,34 @@ def get_timezone(name: str) -> timezone:
         raise ValueError("unknown timezone: %s (%s)" % (name, exc))
 
 
+def now_local(timezone_name: str = "Asia/Shanghai") -> datetime:
+    return datetime.now(get_timezone(timezone_name))
+
+
+def resolve_report_day(
+    day: Any = None,
+    lag: int = 0,
+    timezone_name: str = "Asia/Shanghai",
+    now: Any = None,
+) -> str:
+    """Resolve the report date in the digest timezone, not the runner's.
+
+    GitHub-hosted runners run in UTC. At 00:30 Beijing time the UTC date is
+    still the previous day, so using the runner clock would generate the wrong
+    report date. Scheduled runs at 10:00 Beijing happen to align, but manual
+    runs can be at any hour.
+    """
+    if day:
+        base = date.fromisoformat(str(day))
+    else:
+        tz = get_timezone(timezone_name)
+        current = now if now is not None else datetime.now(tz)
+        if current.tzinfo is None:
+            current = current.replace(tzinfo=UTC)
+        base = current.astimezone(tz).date()
+    return (base - timedelta(days=int(lag or 0))).isoformat()
+
+
 def parse_iso(value: Any) -> datetime:
     """Parse a GitHub timestamp (e.g. ``2026-12-21T16:19:46Z``) to UTC."""
     if isinstance(value, datetime):

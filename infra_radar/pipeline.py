@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import time
-from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from .config import Config
@@ -21,8 +20,8 @@ from .scoring import (
     heuristic_score,
 )
 from .summarize import fill_fallback_summaries, summarize_with_llm
-from .timeutil import report_window
-from .utils import log, read_json, report_dir_for, resolve_day, shift_day
+from .timeutil import now_local, report_window, resolve_report_day
+from .utils import log, read_json, report_dir_for, shift_day
 from .report import build_brief, write_report
 
 
@@ -82,14 +81,15 @@ def run_digest(
     llm_top: Optional[int] = None,
 ) -> Dict[str, Any]:
     started = time.time()
-    window = report_window(day, str(cfg.p("sources.github.window_timezone", "Asia/Shanghai") or "Asia/Shanghai"))
+    timezone_name = str(cfg.p("sources.github.window_timezone", "Asia/Shanghai") or "Asia/Shanghai")
+    window = report_window(day, timezone_name)
     meta: Dict[str, Any] = {
         "day": day,
         "requested_day": day,
         "window_start": window["start_utc"].isoformat(),
         "window_end": window["end_utc"].isoformat(),
         "window_label": window["label"],
-        "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "generated_at": now_local(timezone_name).strftime("%Y-%m-%d %H:%M"),
     }
 
     llm = build_client(cfg) if use_llm else None
@@ -231,7 +231,8 @@ def run_backfill(
     max_window: Optional[int] = None,
     llm_top: Optional[int] = None,
 ) -> Dict[str, Any]:
-    end = resolve_day(end_day)
+    timezone_name = str(cfg.p("sources.github.window_timezone", "Asia/Shanghai") or "Asia/Shanghai")
+    end = resolve_report_day(end_day, 0, timezone_name)
     target = max(1, int(days))
     window = int(max_window or (target + 14))
     reports: List[Dict[str, Any]] = []

@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,7 +20,7 @@ from infra_radar.report import build_brief, write_report
 from infra_radar.scoring import assign_sections, choose_llm_candidates, finalize_score, heuristic_score
 from infra_radar.site import build_site
 from infra_radar.summarize import fill_fallback_summaries, summarize_with_llm
-from infra_radar.timeutil import report_window
+from infra_radar.timeutil import report_window, resolve_report_day
 
 REPO = {"full_name": "vllm-project/vllm", "label": "vLLM", "priority": 1.0}
 
@@ -171,6 +172,17 @@ class TimeAndFeatureTests(unittest.TestCase):
         self.assertEqual(window["end_utc"].isoformat(), "2026-12-21T16:00:00+00:00")
         self.assertEqual(window["search_start"], "2026-12-20")
         self.assertEqual(window["search_end"], "2026-12-21")
+
+    def test_report_day_uses_digest_timezone_not_runner_clock(self):
+        now = datetime(2026, 12, 21, 16, 52, tzinfo=timezone.utc)
+        self.assertEqual(
+            resolve_report_day(now=now, timezone_name="Asia/Shanghai"),
+            "2026-12-22",
+        )
+        self.assertEqual(
+            resolve_report_day(day="2026-12-22", lag=1, timezone_name="Asia/Shanghai"),
+            "2026-12-21",
+        )
 
     def test_detect_feature(self):
         with tempfile.TemporaryDirectory() as tmp:
