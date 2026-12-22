@@ -13,10 +13,12 @@ def _clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
 
 
 def stage_score(change: Change) -> float:
-    if change.event == "merged":
+    if change.event in ("merged", "new_repo"):
         return 1.0
     if change.event == "released":
         return 0.82 if change.prerelease else 1.0
+    if change.event == "paper":
+        return 0.95
     if change.event == "opened":
         return 0.44 if change.draft else 0.72
     return 0.10
@@ -34,6 +36,10 @@ def engagement_score(change: Change) -> float:
 def scope_score(change: Change) -> float:
     if change.kind == "release":
         return 0.42 if change.prerelease else 0.68
+    if change.kind == "repo":
+        return 0.75
+    if change.kind == "paper":
+        return 0.55
     if not change.details_loaded:
         return 0.35
     files = math.log1p(max(0, int(change.changed_files or 0))) / math.log1p(60)
@@ -64,6 +70,10 @@ def _reasons(change: Change, cfg: Config) -> List[str]:
         reasons.append("已合入")
     elif change.event == "released":
         reasons.append("预发布" if change.prerelease else "新版本发布")
+    elif change.event == "new_repo":
+        reasons.append("新开源项目")
+    elif change.event == "paper":
+        reasons.append("新论文")
     elif change.event == "opened":
         reasons.append("Draft PR" if change.draft else "新 PR")
     if change.topics:
@@ -154,7 +164,8 @@ def choose_llm_candidates(items: List[Change], cfg: Config) -> List[Change]:
     """
     landed_n = int(cfg.p("scoring.llm_prefilter_landed", 12) or 12)
     proposed_n = int(cfg.p("scoring.llm_prefilter_proposed", 8) or 8)
-    max_n = int(cfg.p("scoring.llm_max_items", 20) or 20)
+    track_n = int(cfg.p("scoring.llm_prefilter_track", 3) or 3)
+    max_n = int(cfg.p("scoring.llm_max_items", 24) or 24)
 
     landed = sorted(
         [c for c in items if c.is_landed],
@@ -168,6 +179,18 @@ def choose_llm_candidates(items: List[Change], cfg: Config) -> List[Change]:
     seen = set()
     for group, limit in ((landed, landed_n), (proposed, proposed_n)):
         for item in group[:limit]:
+            if item.id in seen:
+                continue
+            seen.add(item.id)
+            picked.append(item)
+    # Give each organization track a small guaranteed LLM allocation so its
+    # new repos / papers don't disappear entirely behind high-engagement repos.
+    for track in sorted({c.track for c in items if c.track}):
+        group = sorted(
+            [c for c in items if c.track == track],
+            key=lambda c: (-c.heuristic, -c.comments, -c.reactions, c.id),
+        )
+        for item in group[:track_n]:
             if item.id in seen:
                 continue
             seen.add(item.id)

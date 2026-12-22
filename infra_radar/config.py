@@ -34,7 +34,7 @@ DEFAULT_REPOS = [
 DEFAULTS: Dict[str, Any] = {
     "product": {
         "name": "Infra Feature Radar",
-        "tagline": "每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR 和新版本。",
+        "tagline": "每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。",
         "repo_url": "https://github.com/UnpureRationalist/ai-infra-feature-radar",
         "site_url": "https://unpurerationalist.github.io/ai-infra-feature-radar/",
     },
@@ -59,7 +59,59 @@ DEFAULTS: Dict[str, Any] = {
             "detail_top_n": 30,
             "cache_enabled": True,
             "repos": DEFAULT_REPOS,
-        }
+            "orgs": [
+                {
+                    "org": "deepseek-ai",
+                    "label": "DeepSeek",
+                    "priority": 0.95,
+                    "include_prs": True,
+                    "include_releases": True,
+                    "include_new_repos": True,
+                    "exclude_repo_patterns": [
+                        "awesome-*",
+                        "profile-data",
+                        "open-infra-index",
+                    ],
+                    "release_repo_lookback_days": 30,
+                    "max_repo_pages": 5,
+                }
+            ],
+        },
+        "arxiv": {
+            "enabled": True,
+            "queries": [
+                {
+                    "id": "deepseek-official",
+                    "query": "au:DeepSeek-AI",
+                    "track": "DeepSeek",
+                    "label": "DeepSeek",
+                    "priority": 0.95,
+                    "max_results": 50,
+                    "title_filter": False,
+                    "source_label": "DeepSeek 官方论文",
+                },
+                {
+                    "id": "deepseek-series",
+                    "query": "ti:DeepSeek",
+                    "track": "DeepSeek",
+                    "label": "DeepSeek",
+                    "priority": 0.85,
+                    "max_results": 200,
+                    "title_filter": True,
+                    "source_label": "DeepSeek 系列论文",
+                },
+            ],
+            "title_include_patterns": [
+                r"^DeepSeek(?:MoE|Math|LLM|-| Elastic Compute)\b",
+            ],
+            "title_exclude_patterns": [
+                r"\bon\s+(?:AMD|NVIDIA|Intel|Ascend|CPU|GPU|ROCm)\b",
+                r"\b(?:Case Study|Survey|Evaluation|Evaluating|Benchmark|Security|Robustness|Attack|Prompt Injection|Fine-tuning|Deploying|Adapting|Healthcare|Financial|Bias|Analysis|performance|better|versus|vs\.?|Outperforms?|Thoughtology|GPT-?4|o3-mini|LLaMA)\b",
+            ],
+            "request_interval_sec": 3.0,
+            "request_timeout_sec": 40,
+            "cache_enabled": True,
+        },
     },
     "filters": {
         "feature_labels": [
@@ -192,7 +244,8 @@ DEFAULTS: Dict[str, Any] = {
         "llm_blend_alpha": 0.35,
         "llm_prefilter_landed": 12,
         "llm_prefilter_proposed": 8,
-        "llm_max_items": 20,
+        "llm_prefilter_track": 3,
+        "llm_max_items": 24,
         "llm_batch_size": 6,
         "focus_count": 5,
         "proposed_count": 8,

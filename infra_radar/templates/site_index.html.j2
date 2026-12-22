@@ -92,10 +92,12 @@
     </div>
     <div class="main">
       <div class="stats">
-        <span><b>{{ entry.feature_candidates }}</b> feature</span>
+        <span><b>{{ entry.feature_candidates }}</b> 追踪候选</span>
         <span><b>{{ entry.merged_count }}</b> 已合入</span>
         <span><b>{{ entry.released_count }}</b> 发布</span>
         <span><b>{{ entry.opened_count or entry.proposed_count }}</b> 新 PR</span>
+        {% if entry.new_repos_count %}<span><b>{{ entry.new_repos_count }}</b> 新项目</span>{% endif %}
+        {% if entry.papers_count %}<span><b>{{ entry.papers_count }}</b> 论文</span>{% endif %}
         {% if entry.llm_model and entry.llm_model != 'heuristic' %}<span>LLM 摘要</span>{% endif %}
       </div>
       <ol class="top">
@@ -125,7 +127,7 @@
   {% endif %}
 
   <footer>
-    <p><b>{{ site_name }}</b>：追踪 AI Infra 开源项目的新 feature 与 MR。已合入 / Release 放在前，进行中的新 PR 单独列出，所有条目保留原始 GitHub 链接。</p>
+    <p><b>{{ site_name }}</b>：追踪 AI Infra 开源项目的新 feature 与 MR；DeepSeek 同时跟踪新开源项目、论文和 Release。所有条目保留原始链接。</p>
     <p>本页由 GitHub Actions 每天自动更新{% if repo_url %} · <a href="{{ repo_url }}" target="_blank" rel="noopener">{{ repo_url }}</a>{% endif %}</p>
   </footer>
 </div>

@@ -29,6 +29,8 @@ def item_payload(change: Change) -> Dict[str, Any]:
         "event": change.event,
         "event_label": change.event_label,
         "short_event_label": change.short_event_label,
+        "track": change.track,
+        "context": change.context,
         "state": change.state,
         "draft": bool(change.draft),
         "prerelease": bool(change.prerelease),
@@ -70,17 +72,22 @@ def build_brief(
     merged = [c for c in ranked if c.event == "merged"]
     released = [c for c in ranked if c.event == "released"]
     opened = [c for c in ranked if c.event == "opened"]
+    landed = [c for c in ranked if c.is_landed]
     stats = {
         "candidates": int(meta.get("candidates") or len(ranked)),
         "feature_candidates": len(ranked),
         "focus": len(focus),
         "proposed": len(proposed),
-        "landed": len(merged) + len(released),
+        "landed": len(landed),
         "merged": len(merged),
         "released": len(released),
         "opened": len(opened),
+        "new_repos": len([c for c in ranked if c.event == "new_repo"]),
+        "papers": len([c for c in ranked if c.event == "paper"]),
         "prs_in_window": int(meta.get("prs_in_window") or 0),
         "releases_in_window": int(meta.get("releases_in_window") or 0),
+        "new_repos_in_window": int(meta.get("new_repos_in_window") or 0),
+        "papers_in_window": int(meta.get("papers_in_window") or 0),
         "created_seen": int(meta.get("created_seen") or 0),
         "merged_seen": int(meta.get("merged_seen") or 0),
         "releases_seen": int(meta.get("releases_seen") or 0),
@@ -105,8 +112,31 @@ def build_brief(
                 "feature_candidates": int(data.get("feature_candidates") or 0),
                 "landed": int(data.get("landed") or 0),
                 "proposed": int(data.get("proposed") or 0),
+                "new_repos": int(data.get("new_repos") or 0),
+                "papers": int(data.get("papers") or 0),
                 "prs_in_window": int(data.get("prs_in_window") or 0),
                 "releases_in_window": int(data.get("releases_in_window") or 0),
+            }
+        )
+    tracks = []
+    for label in sorted({c.track for c in ranked if c.track}, key=lambda x: x.lower()):
+        group = [c for c in ranked if c.track == label]
+        tracks.append(
+            {
+                "label": label,
+                "counts": {
+                    "total": len(group),
+                    "new_repos": len([c for c in group if c.kind == "repo"]),
+                    "papers": len([c for c in group if c.kind == "paper"]),
+                    "releases": len([c for c in group if c.kind == "release"]),
+                    "prs": len([c for c in group if c.kind == "pr"]),
+                    "merged": len([c for c in group if c.event == "merged"]),
+                    "opened": len([c for c in group if c.event == "opened"]),
+                },
+                "new_repos": [item_payload(c) for c in group if c.kind == "repo"],
+                "papers": [item_payload(c) for c in group if c.kind == "paper"],
+                "releases": [item_payload(c) for c in group if c.kind == "release"][:5],
+                "prs": [item_payload(c) for c in group if c.kind == "pr"][:5],
             }
         )
     return {
@@ -126,6 +156,7 @@ def build_brief(
         "table": [item_payload(c) for c in table_rows],
         "items": [item_payload(c) for c in ranked],
         "repos": repos,
+        "tracks": tracks,
         "weights": {k: round(v, 3) for k, v in cfg.weights.items()},
     }
 
@@ -156,6 +187,8 @@ def compact_meta(day: str, brief: Dict[str, Any]) -> Dict[str, Any]:
         "opened_count": stats.get("opened", 0),
         "merged_count": stats.get("merged", 0),
         "released_count": stats.get("released", 0),
+        "new_repos_count": stats.get("new_repos", 0),
+        "papers_count": stats.get("papers", 0),
         "llm_model": stats.get("llm_model", "heuristic"),
         "llm_calls": stats.get("llm_calls", 0),
         "llm_prompt_tokens": stats.get("llm_prompt_tokens", 0),
@@ -171,18 +204,69 @@ def render_markdown(brief: Dict[str, Any]) -> str:
         "# %s · %s" % (brief["day"], brief["product"]),
         "",
         "> 追踪窗口：%s" % brief["window"]["label"],
-        "> 扫描 PR %s 条 / Release %s 个 · 筛出 feature %s 条 · 已合入/发布 %s 条 · 新提案 %s 条"
+        "> 扫描 PR %s 条 / Release %s 个 · 新项目 %s 个 · 论文 %s 篇 · 筛选出 %s 条追踪候选 · 已落地/发布 %s 条 · 新提案 %s 条"
         % (
             stats.get("prs_in_window", 0),
             stats.get("releases_in_window", 0),
+            stats.get("new_repos_in_window", 0),
+            stats.get("papers_in_window", 0),
             stats.get("feature_candidates", 0),
             stats.get("landed", 0),
             stats.get("opened", 0),
         ),
         "",
-        "## 已合入 / 新发布",
-        "",
     ]
+    for track in brief.get("tracks", []):
+        counts = track.get("counts", {})
+        lines += [
+            "## %s 动态" % track["label"],
+            "",
+            "新开源项目 %s · 新论文 %s · Release %s · PR %s"
+            % (
+                counts.get("new_repos", 0),
+                counts.get("papers", 0),
+                counts.get("releases", 0),
+                counts.get("prs", 0),
+            ),
+            "",
+        ]
+        if track.get("new_repos"):
+            lines += ["### 新开源项目", ""]
+            for item in track["new_repos"]:
+                lines.append("- **%s** — %s" % (item["title"], item.get("summary_zh", "")))
+            lines.append("")
+        if track.get("papers"):
+            lines += ["### 新论文", ""]
+            for item in track["papers"]:
+                lines.append(
+                    "- **%s** — %s。%s"
+                    % (
+                        item["title"],
+                        item.get("author", ""),
+                        item.get("why_zh") or item.get("summary_zh", ""),
+                    )
+                )
+            lines.append("")
+        if track.get("releases"):
+            lines += ["### 新 Release", ""]
+            for item in track["releases"]:
+                lines.append("- **%s** — %s" % (item["title"], item.get("summary_zh", "")))
+            lines.append("")
+        if track.get("prs"):
+            lines += ["### 值得看的 PR", ""]
+            for item in track["prs"]:
+                lines.append(
+                    "- **%.2f** [%s](%s) — %s · %s"
+                    % (
+                        item["score"]["final"],
+                        item["title"],
+                        item["url"],
+                        item.get("context", ""),
+                        item.get("summary_zh", ""),
+                    )
+                )
+            lines.append("")
+    lines += ["## 已落地 / 新发布", ""]
     if not brief["focus"]:
         lines += ["本窗口没有已合入或新发布的 feature。", ""]
     for item in brief["focus"]:
@@ -190,7 +274,9 @@ def render_markdown(brief: Dict[str, Any]) -> str:
         lines.append("### %s. [%s](%s)" % (item["rank"], item["title"], item["url"]))
         meta_bits = ["`%s`" % item["repo_label"], item["event_label"]]
         if item.get("author"):
-            meta_bits.append("@" + item["author"])
+            meta_bits.append(
+                item["author"] if item.get("kind") == "paper" else "@" + item["author"]
+            )
         if item.get("topics"):
             meta_bits.append("、".join(item["topics"][:3]))
         lines.append(" · ".join(meta_bits))
@@ -214,8 +300,9 @@ def render_markdown(brief: Dict[str, Any]) -> str:
             lines.append("**入选理由**：" + "；".join(score["reasons"][:6]))
             lines.append("")
         lines.append(
-            "[打开 GitHub](%s)%s"
+            "[打开 %s](%s)%s"
             % (
+                "arXiv" if item["kind"] == "paper" else "GitHub",
                 item["url"],
                 " · [Files changed](%s/files)" % item["url"] if item["kind"] == "pr" else "",
             )
@@ -273,7 +360,7 @@ def render_markdown(brief: Dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "规则分由 Feature 信号、PR 阶段、社区热度、项目优先级、改动范围合成；"
+        "规则分由 Feature 信号、阶段（合入 / Release / 新项目 / 论文 / 新 PR）、社区热度、项目优先级、改动范围合成；"
         "配置了 LLM 时，对规则分靠前的候选生成中文摘要并用 importance 微调排序。"
         "没能用 LLM 的条目自动降级为描述摘录。",
         "",

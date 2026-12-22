@@ -75,6 +75,8 @@ def _fallback_meta_from_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         "opened_count": stats.get("opened", 0),
         "merged_count": stats.get("merged", 0),
         "released_count": stats.get("released", 0),
+        "new_repos_count": stats.get("new_repos", 0),
+        "papers_count": stats.get("papers", 0),
         "llm_model": stats.get("llm_model", "heuristic"),
         "top": [
             {
@@ -221,6 +223,15 @@ def build_site(
     total_pages = max(1, (len(entries) + page_size - 1) // page_size)
     latest = entries[0] if entries else None
     repo_labels = [str(repo.get("label") or repo.get("full_name") or "") for repo in (cfg.repos if cfg else [])]
+    if cfg:
+        for org in cfg.p("sources.github.orgs", []) or []:
+            label = str(org.get("label") or org.get("org") or "")
+            if label and label not in repo_labels:
+                repo_labels.append(label)
+        for query in cfg.p("sources.arxiv.queries", []) or []:
+            label = str(query.get("label") or query.get("track") or "")
+            if label and label not in repo_labels:
+                repo_labels.append(label)
 
     pages_dir = out_dir / "page"
     if pages_dir.exists():

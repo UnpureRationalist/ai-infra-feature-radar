@@ -71,9 +71,29 @@
   .event.merged{background:#e7f6ee;color:#047857}
   .event.opened{background:#fff1df;color:#b45309}
   .event.released{background:#e8edff;color:#3730a3}
+  .event.new_repo{background:#e7f6ee;color:#047857}
+  .event.paper{background:#eef2ff;color:#3730a3}
   .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;
     font-weight:650;letter-spacing:.02em}
+  .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
   .topic{display:inline-block;padding:1px 8px;border-radius:999px;background:#eef7f6;color:#0f5f58;font-size:11.5px}
+
+  .track-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 20px 16px;margin-bottom:16px}
+  .track-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .track-counts{font-size:12px;color:var(--muted)}
+  .track-counts b{color:var(--ink-2)}
+  .track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin-top:10px}
+  .track-group{min-width:0}
+  .track-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+  .track-item{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .track-item:last-child{border-bottom:none}
+  .track-title{font-size:13.5px;font-weight:600;line-height:1.45}
+  .track-title a{color:var(--ink);border-bottom:none}
+  .track-title a:hover{color:var(--accent)}
+  .track-meta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .track-note{font-size:12px;color:var(--ink-2);line-height:1.55;margin-top:3px}
+  .track-empty{font-size:12px;color:var(--muted)}
 
   .scoreline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
   .final{font-size:28px;font-weight:780;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
@@ -135,6 +155,8 @@
   .row-event.merged{background:#e7f6ee;color:#047857}
   .row-event.opened{background:#fff1df;color:#b45309}
   .row-event.released{background:#e8edff;color:#3730a3}
+  .row-event.new_repo{background:#e7f6ee;color:#047857}
+  .row-event.paper{background:#eef2ff;color:#3730a3}
   .rank-num{display:inline-block;width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
 
   footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
@@ -147,6 +169,7 @@
     .card{padding:20px 16px 18px 56px}
     .card .rank{width:38px;height:38px;font-size:14px;border-radius:14px 0 14px 0}
     .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .track-grid{grid-template-columns:1fr}
     .hero-row{align-items:flex-start}
     .stats{gap:15px}
     .prop-side{display:none}
@@ -168,9 +191,9 @@
     <div class="hero-row">
       <h1>{{ day }}</h1>
       <div class="stats">
-        <div class="stat"><b class="hl">{{ stats.landed }}</b><span>已合入 / 发布</span></div>
+        <div class="stat"><b class="hl">{{ stats.landed }}</b><span>已落地 / 发布</span></div>
         <div class="stat"><b>{{ stats.opened }}</b><span>新 PR</span></div>
-        <div class="stat"><b>{{ stats.feature_candidates }}</b><span>feature 候选</span></div>
+        <div class="stat"><b>{{ stats.feature_candidates }}</b><span>追踪候选</span></div>
         <div class="stat"><b>{{ stats.prs_in_window }}</b><span>扫描 PR</span></div>
       </div>
     </div>
@@ -178,7 +201,74 @@
     <p class="window-line">追踪窗口：{{ window.label }} · 生成于 {{ stats.generated_at }} · 模型：{{ stats.llm_model }}</p>
   </header>
 
-  <h2 class="section">已合入 / 新发布</h2>
+  {% if tracks %}
+  <h2 class="section">关注项目动态</h2>
+  {% for track in tracks %}
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">{{ track.label }}</span>
+      <span class="track-counts">
+        新开源项目 <b>{{ track.counts.new_repos }}</b> ·
+        新论文 <b>{{ track.counts.papers }}</b> ·
+        Release <b>{{ track.counts.releases }}</b> ·
+        PR <b>{{ track.counts.prs }}</b>
+      </span>
+    </div>
+    <div class="track-grid">
+      {% if track.new_repos %}
+      <div class="track-group">
+        <div class="track-label">新开源项目</div>
+        {% for item in track.new_repos %}
+        <div class="track-item">
+          <div class="track-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+          <span class="track-meta">{{ item.created_short }}</span>
+          {% if item.summary_zh %}<div class="track-note">{{ item.summary_zh }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if track.papers %}
+      <div class="track-group">
+        <div class="track-label">新论文</div>
+        {% for item in track.papers %}
+        <div class="track-item">
+          <div class="track-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+          <span class="track-meta">{{ item.author }}{% if item.labels %} · {{ item.labels[0] }}{% endif %}</span>
+          {% if item.why_zh %}<div class="track-note">{{ item.why_zh }}</div>{% elif item.summary_zh %}<div class="track-note">{{ item.summary_zh }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if track.releases %}
+      <div class="track-group">
+        <div class="track-label">新 Release</div>
+        {% for item in track.releases %}
+        <div class="track-item">
+          <div class="track-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+          <span class="track-meta">{{ item.published_short }}</span>
+          {% if item.summary_zh %}<div class="track-note">{{ item.summary_zh }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if track.prs %}
+      <div class="track-group">
+        <div class="track-label">值得看的 PR</div>
+        {% for item in track.prs %}
+        <div class="track-item">
+          <div class="track-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+          <span class="track-meta">{{ item.context }} · {{ item.event_label }} · {{ '%.2f'|format(item.score.final) }}</span>
+          {% if item.summary_zh %}<div class="track-note">{{ item.summary_zh }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+  {% endif %}
+
+  <h2 class="section">已落地 / 新发布</h2>
   {% if focus %}
   {% for item in focus %}
   <article class="card">
@@ -186,10 +276,11 @@
     <h3><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></h3>
     <div class="meta">
       <span class="repo-badge">{{ item.repo_label }}</span>
+      {% if item.context %}<span class="context-chip">{{ item.context }}</span>{% endif %}
       <span class="event {{ item.event }}">{{ item.event_label }}</span>
       {% if item.draft %}<span class="chip">Draft</span>{% endif %}
       {% if item.prerelease %}<span class="chip">pre-release</span>{% endif %}
-      {% if item.author %}<span>@{{ item.author }}</span>{% endif %}
+      {% if item.author %}<span>{% if item.kind == 'paper' %}{{ item.author }}{% else %}@{{ item.author }}{% endif %}</span>{% endif %}
       <span class="dot">·</span>
       <span>{{ item.comments }} 评论</span>
       <span>·</span>
@@ -225,11 +316,12 @@
     </div>
 
     <div class="foot">
-      <a href="{{ item.url }}" target="_blank" rel="noopener">打开 GitHub</a>
+      <a href="{{ item.url }}" target="_blank" rel="noopener">打开 {{ 'arXiv' if item.kind == 'paper' else 'GitHub' }}</a>
       {% if item.kind == 'pr' %}<a href="{{ item.url }}/files" target="_blank" rel="noopener">Files changed</a>{% endif %}
-      {% if item.created_short %}<span class="time">创建 {{ item.created_short }}</span>{% endif %}
-      {% if item.merged_short %}<span class="time">合入 {{ item.merged_short }}</span>{% endif %}
-      {% if item.published_short %}<span class="time">发布 {{ item.published_short }}</span>{% endif %}
+      {% if item.kind == 'pr' and item.created_short %}<span class="time">创建 {{ item.created_short }}</span>{% endif %}
+      {% if item.kind == 'pr' and item.merged_short %}<span class="time">合入 {{ item.merged_short }}</span>{% endif %}
+      {% if item.kind == 'repo' and item.created_short %}<span class="time">创建 {{ item.created_short }}</span>{% endif %}
+      {% if item.kind in ['release', 'paper'] and item.published_short %}<span class="time">发布 {{ item.published_short }}</span>{% endif %}
     </div>
   </article>
   {% endfor %}
@@ -293,7 +385,7 @@
           {% for item in table %}
           <tr data-repo="{{ item.repo_label }}" data-event="{{ item.event }}" data-title="{{ item.title|lower }}">
             <td class="num"><span class="rank-num">{{ item.rank }}</span></td>
-            <td><span class="repo-badge">{{ item.repo_label }}</span></td>
+            <td><span class="repo-badge">{{ item.repo_label }}</span>{% if item.context %}<span class="sub">{{ item.context }}</span>{% endif %}</td>
             <td><span class="row-event {{ item.event }}">{{ item.event_label }}</span></td>
             <td class="title">
               <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
@@ -311,9 +403,9 @@
   </div>
 
   <footer>
-    <p><b>{{ product }}</b>：每天盯住 {{ repos|length }} 个 AI Infra 开源项目的 PR 与 Release，用规则筛出 feature，再用 LLM 做中文摘要和重要性精评。</p>
+    <p><b>{{ product }}</b>：每天盯住 {{ repos|length }} 个项目/组织的 PR、Release、新开源项目和论文，用规则筛选，再用 LLM 做中文摘要和重要性精评。</p>
     <div class="method">
-      <span>Feature 信号</span><span>阶段</span><span>社区热度</span><span>项目优先级</span><span>改动范围</span>
+      <span>Feature 信号</span><span>阶段（合入 / Release / 新项目 / 论文 / 新 PR）</span><span>社区热度</span><span>项目优先级</span><span>改动范围</span>
     </div>
     <p>本次 LLM 用量：{{ stats.llm_calls }} 次调用 · 输入 {{ stats.llm_prompt_tokens }} tokens · 输出 {{ stats.llm_completion_tokens }} tokens · 缓存命中 {{ stats.llm_cache_hits }} 次。</p>
     <p>规则 + LLM 混合排序；未配置 <code>DEEPSEEK_API_KEY</code> 时自动降级为规则排序和描述摘录。</p>

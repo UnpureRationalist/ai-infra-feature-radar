@@ -61,7 +61,7 @@ def cmd_digest(args: argparse.Namespace, cfg: Config) -> int:
             print(f"=== {result['day']} 窗口内没有 PR / Release，跳过 ===")
         elif reason == "no_features":
             print()
-            print(f"=== {result['day']} 没有 feature 候选，跳过 ===")
+            print(f"=== {result['day']} 没有可追踪候选，跳过 ===")
         else:
             print()
             print(f"=== {result['day']} 跳过：{reason} ===")
@@ -71,14 +71,21 @@ def cmd_digest(args: argparse.Namespace, cfg: Config) -> int:
     print()
     print(f"=== {result['day']} · Infra Feature Radar ===")
     print(f"窗口：{result['window']}")
+    landed_total = (
+        int(meta.get("merged", 0) or 0)
+        + int(meta.get("released", 0) or 0)
+        + int(meta.get("new_repos", 0) or 0)
+        + int(meta.get("papers", 0) or 0)
+    )
     print(
         f"扫描 PR {meta.get('prs_in_window', 0)} · Release {meta.get('releases_in_window', 0)} · "
-        f"feature {meta.get('feature_candidates', 0)} · 已合入/发布 {meta.get('merged', 0) + meta.get('released', 0)} · "
+        f"新项目 {meta.get('new_repos_in_window', 0)} · 论文 {meta.get('papers_in_window', 0)} · "
+        f"候选 {meta.get('feature_candidates', 0)} · 已落地/发布 {landed_total} · "
         f"新提案 {meta.get('opened', 0)} · 耗时 {meta.get('elapsed_sec', 0)}s · 模型 {meta.get('llm_model')}"
     )
     print()
     if result["focus"]:
-        print("  已合入 / 新发布：")
+        print("  已落地 / 新发布：")
         for item in result["focus"]:
             print(f"  {item['rank']:>2}. [{item['score']:.2f}] {item['repo']} · {item['event']} · {item['title']}")
     if result["proposed"]:

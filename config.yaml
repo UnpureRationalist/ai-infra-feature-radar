@@ -2,13 +2,15 @@
 # Infra Feature Radar · AI Infra 开源项目新 feature 追踪
 # 主要需要改的地方：
 #   sources.github.repos   关注哪些项目
+#   sources.github.orgs    跟踪整个 GitHub Organization（动态发现新项目）
+#   sources.arxiv          跟踪 arXiv 论文（DeepSeek 官方/系列论文）
 #   filters.*              什么算 feature / 哪些要排除
 #   llm                    模型与预算
 # ============================================================
 
 product:
   name: "Infra Feature Radar"
-  tagline: "每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR 和新版本。"
+  tagline: "每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。"
   repo_url: "https://github.com/UnpureRationalist/ai-infra-feature-radar"
   site_url: "https://unpurerationalist.github.io/ai-infra-feature-radar/"
 
@@ -89,6 +91,54 @@ sources:
       # - full_name: "ray-project/ray"
       #   label: "Ray"
       #   priority: 0.80
+
+    # 组织级追踪：动态发现新 repo，并汇总该组织下所有 repo 的 PR / Release。
+    # DeepSeek 的 awesome-deepseek-* 列表和 profile-data 不属于技术 feature，默认排除。
+    orgs:
+      - org: "deepseek-ai"
+        label: "DeepSeek"
+        priority: 0.95
+        include_prs: true
+        include_releases: true
+        include_new_repos: true
+        exclude_repo_patterns:
+          - "awesome-*"
+          - "profile-data"
+          - "open-infra-index"
+        # 只为最近 N 天有 push 的组织仓库拉 Release，避免每天请求 40+ 个仓库。
+        # 设为 0 则扫描组织内全部仓库。
+        release_repo_lookback_days: 30
+        max_repo_pages: 5
+
+  # arXiv 论文追踪。au:DeepSeek-AI 是官方集体作者；ti:DeepSeek 再覆盖
+  # DeepSeek-* 系列论文（例如 DeepSeek-OCR），并用标题规则排除第三方评测/解读。
+  arxiv:
+    enabled: true
+    queries:
+      - id: "deepseek-official"
+        query: "au:DeepSeek-AI"
+        track: "DeepSeek"
+        label: "DeepSeek"
+        priority: 0.95
+        max_results: 50
+        title_filter: false
+        source_label: "DeepSeek 官方论文"
+      - id: "deepseek-series"
+        query: "ti:DeepSeek"
+        track: "DeepSeek"
+        label: "DeepSeek"
+        priority: 0.85
+        max_results: 200
+        title_filter: true
+        source_label: "DeepSeek 系列论文"
+    title_include_patterns:
+      - '^DeepSeek(?:MoE|Math|LLM|-| Elastic Compute)\b'
+    title_exclude_patterns:
+      - '\bon\s+(?:AMD|NVIDIA|Intel|Ascend|CPU|GPU|ROCm)\b'
+      - '\b(?:Case Study|Survey|Evaluation|Evaluating|Benchmark|Security|Robustness|Attack|Prompt Injection|Fine-tuning|Deploying|Adapting|Healthcare|Financial|Bias|Analysis|performance|better|versus|vs\.?|Outperforms?|Thoughtology|GPT-?4|o3-mini|LLaMA)\b'
+    request_interval_sec: 3.0
+    request_timeout_sec: 40
+    cache_enabled: true
 
 # ------------------------- Feature 过滤 -------------------------
 filters:
@@ -314,13 +364,14 @@ scoring:
   # final = (1-alpha)*规则分 + alpha*(importance/5)
   llm_blend_alpha: 0.35
 
-  # 只把这两组里规则分靠前的候选送 LLM；避免整库噪声都烧 token。
+  # 只把规则分靠前的候选送 LLM；避免整库噪声都烧 token。
   llm_prefilter_landed: 12
   llm_prefilter_proposed: 8
-  llm_max_items: 20
+  llm_prefilter_track: 3    # 每个 org track 额外保底的精评候选数
+  llm_max_items: 24
   llm_batch_size: 6
 
-  focus_count: 5        # “已合入 / 新发布”展示多少张卡片
+  focus_count: 5        # “已落地 / 新发布”展示多少张卡片
   proposed_count: 8     # “新提案”展示多少条
   top_table_rows: 100   # 全部追踪表格最多展示多少行
 

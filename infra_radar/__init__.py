@@ -1,4 +1,4 @@
-"""Infra Feature Radar · 追踪 AI Infra 开源项目的新 feature / PR / Release。
+"""Infra Feature Radar · 追踪 AI Infra 开源项目的新 feature / PR / Release，以及 DeepSeek 的新项目 / 论文。
 
 设计目标：
 1. 只看 feature 信号，不被大量 bugfix / docs / CI 噪声淹没；

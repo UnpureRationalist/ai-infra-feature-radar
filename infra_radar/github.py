@@ -120,8 +120,11 @@ class GitHubClient:
                 pass
         return fallback
 
-    def _request(self, url: str, search: bool = False) -> Any:
-        if not self.force or self.offline:
+    def _request(self, url: str, search: bool = False, refreshable: bool = False) -> Any:
+        # Date-window search queries and PR detail payloads are stable enough
+        # to cache. Release lists and org repo lists are live and must always
+        # be refreshed online; their cache is only for --offline.
+        if (not self.force and (not refreshable or self.offline)) or self.offline:
             cached = self._read_cache(url)
             if cached is not None:
                 return cached
@@ -182,15 +185,14 @@ class GitHubClient:
     # ------------------------------------------------------------------
     # endpoints
     # ------------------------------------------------------------------
-    def search_prs(
+    def _search_issues(
         self,
-        repo: str,
-        qualifier: str,
+        query: str,
         start_date: str,
         end_date: str,
         sort: str = "created",
+        label: str = "",
     ) -> Dict[str, Any]:
-        query = "repo:%s is:pr %s:%s..%s" % (repo, qualifier, start_date, end_date)
         per_page = max(1, min(100, int(self.cfg.p("sources.github.search_per_page", 100) or 100)))
         max_pages = max(1, int(self.cfg.p("sources.github.max_search_pages", 10) or 10))
         items: List[Dict[str, Any]] = []
@@ -221,8 +223,8 @@ class GitHubClient:
         truncated = total > len(items)
         if truncated:
             log(
-                "%s %s:%s..%s 共 %s 条，抓取 %s 条（GitHub Search 最多 1000 条）"
-                % (repo, qualifier, start_date, end_date, total, len(items))
+                "%s 共 %s 条，抓取 %s 条（GitHub Search 最多 1000 条）"
+                % (label or query, total, len(items))
             )
         return {
             "items": items,
@@ -232,6 +234,40 @@ class GitHubClient:
             "incomplete_results": incomplete,
         }
 
+    def search_prs(
+        self,
+        repo: str,
+        qualifier: str,
+        start_date: str,
+        end_date: str,
+        sort: str = "created",
+    ) -> Dict[str, Any]:
+        query = "repo:%s is:pr %s:%s..%s" % (repo, qualifier, start_date, end_date)
+        return self._search_issues(
+            query,
+            start_date,
+            end_date,
+            sort=sort,
+            label="%s %s" % (repo, qualifier),
+        )
+
+    def search_org_prs(
+        self,
+        org: str,
+        qualifier: str,
+        start_date: str,
+        end_date: str,
+        sort: str = "created",
+    ) -> Dict[str, Any]:
+        query = "org:%s is:pr %s:%s..%s" % (org, qualifier, start_date, end_date)
+        return self._search_issues(
+            query,
+            start_date,
+            end_date,
+            sort=sort,
+            label="%s %s" % (org, qualifier),
+        )
+
     def fetch_releases(self, repo: str) -> Dict[str, Any]:
         per_page = max(1, min(100, int(self.cfg.p("sources.github.releases_per_repo", 10) or 10)))
         max_pages = max(1, int(self.cfg.p("sources.github.max_release_pages", 2) or 2))
@@ -239,9 +275,33 @@ class GitHubClient:
         pages = 0
         for page in range(1, max_pages + 1):
             params = urllib.parse.urlencode({"per_page": per_page, "page": page})
-            data = self._request(self.base + "/repos/%s/releases?%s" % (repo, params))
+            data = self._request(
+                self.base + "/repos/%s/releases?%s" % (repo, params),
+                refreshable=True,
+            )
             if not isinstance(data, list):
                 raise GitHubError("unexpected releases response for %s" % repo)
+            pages = page
+            items.extend(data)
+            if len(data) < per_page:
+                break
+        return {"items": items, "pages": pages}
+
+    def fetch_org_repos(self, org: str, max_pages: int = 5) -> Dict[str, Any]:
+        per_page = 100
+        max_pages = max(1, int(max_pages or 1))
+        items: List[Dict[str, Any]] = []
+        pages = 0
+        for page in range(1, max_pages + 1):
+            params = urllib.parse.urlencode(
+                {"per_page": per_page, "page": page, "sort": "created", "direction": "desc"}
+            )
+            data = self._request(
+                self.base + "/orgs/%s/repos?%s" % (org, params),
+                refreshable=True,
+            )
+            if not isinstance(data, list):
+                raise GitHubError("unexpected org repos response for %s" % org)
             pages = page
             items.extend(data)
             if len(data) < per_page:

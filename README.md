@@ -2,7 +2,7 @@
 
 [![Daily Infra Feature Radar](https://github.com/UnpureRationalist/ai-infra-feature-radar/actions/workflows/daily.yml/badge.svg)](https://github.com/UnpureRationalist/ai-infra-feature-radar/actions/workflows/daily.yml)
 
-> 每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR 和新版本。
+> 每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。
 
 - 站点：https://unpurerationalist.github.io/ai-infra-feature-radar/
 - 仓库：https://github.com/UnpureRationalist/ai-infra-feature-radar
@@ -18,6 +18,7 @@
 - [NIXL](https://github.com/ai-dynamo/nixl)
 - [PyTorch](https://github.com/pytorch/pytorch)
 - [verl](https://github.com/verl-project/verl)
+- [DeepSeek](https://github.com/deepseek-ai)：组织级动态——新开源项目、已有仓库的 PR / Release，以及新论文
 
 ## 预览
 
@@ -31,7 +32,7 @@
 
 建议独立于 Paper Radar，而不是塞进 `paper-radar`：
 
-- 数据源不同：这里主要用 GitHub Search API + Releases，paper-radar 用 arXiv API + HF Daily Papers。
+- 数据源不同：这里主要用 GitHub Search API + Releases，再加少量 arXiv 查询追踪 DeepSeek 官方论文；paper-radar 面向 arXiv 全量论文 + HF Daily Papers。
 - 数据节奏不同：arXiv 是每天一批公告；GitHub PR 会持续开、改、合入，Release 又不定期。两者的状态去重、限流和重试逻辑完全不同。
 - 失败隔离：GitHub API 限流或某个仓库改名，不应该影响论文日报。
 - 输出不同：论文需要“相关性 / 新颖性 / 严谨性”评分和全文溯源；这里更需要“feature 信号 / 是否合入 / 改动范围 / 项目优先级”。
@@ -47,14 +48,23 @@
    - `created`：窗口内新开的 PR；
    - `merged`：窗口内合入的 PR（包括以前创建、今天合入的）。
 2. 拉取窗口内的 GitHub Releases。
-3. 按 label、标题和正文筛出 feature 信号，丢弃 bugfix / docs / CI / refactor 等噪声（显式 `feature` label 优先）。
-4. 给候选打 5 维规则分：Feature 信号、阶段、社区热度、项目优先级、改动范围。
-5. 只把规则分靠前的候选送给 LLM，批量生成中文摘要和 1-5 的重要性评分。
-6. 生成：
-   - “已合入 / 新发布”卡片；
+3. 对 `deepseek-ai` 组织做组织级追踪：
+   - 动态发现新 repo（`created_at` 在窗口内）；
+   - 一条 `org:deepseek-ai` Search 查询覆盖组织内所有仓库的新 PR / 合入 PR；
+   - 对最近活跃的仓库拉 Release（`release_repo_lookback_days`，默认 30 天）；
+   - 排除 `awesome-*`、`profile-data`、`open-infra-index` 等非技术 feature 仓库。
+4. 对 DeepSeek 论文做 arXiv 追踪：
+   - `au:DeepSeek-AI`：官方集体作者论文；
+   - `ti:DeepSeek`：覆盖 `DeepSeek-*` 系列论文（如 DeepSeek-OCR），并用标题规则排除评测/解读类第三方论文。
+5. 按 label、标题和正文筛出 feature 信号，丢弃 bugfix / docs / CI / refactor 等噪声（显式 `feature` label 优先）。
+6. 给候选打 5 维规则分：Feature 信号、阶段、社区热度、项目优先级、改动范围。
+7. 只把规则分靠前的候选送给 LLM，批量生成中文摘要和 1-5 的重要性评分。
+8. 生成：
+   - “关注项目动态”（DeepSeek 新项目 / 论文 / Release / 重点 PR）；
+   - “已落地 / 新发布”卡片；
    - “新提案 / 进行中”列表；
    - “全部追踪”表格（可按项目 / 事件 / 标题筛选）。
-7. 发布为静态站点，并保留每个条目的 GitHub 原始链接。
+9. 发布为静态站点，并保留每个条目的 GitHub / arXiv 原始链接。
 
 重复执行时会跳过当天已有日报（见下文“校验与强制重算”）。
 
@@ -98,7 +108,7 @@ reports/YYYY/MM/DD/meta.json
 
 本项目的 GitHub Actions **不能可靠地使用默认的 `GITHUB_TOKEN`** 来读取 vLLM、PyTorch 等其他仓库：默认 token 只对当前工作流所在仓库生效。工作流已经优先读取 `INFRA_RADAR_GH_TOKEN`；不配置时会退回匿名 API，容易触发限流。
 
-未配置 token 时，GitHub 匿名 API 的上限大约是 60 次/小时、Search 10 次/分钟；带上 token 后足够覆盖 9 个仓库。
+未配置 token 时，GitHub 匿名 API 的上限大约是 60 次/小时、Search 10 次/分钟；带上 token 后足够覆盖 9 个仓库 + DeepSeek 组织。
 
 ## 常用命令
 
@@ -159,6 +169,58 @@ sources:
 
 `priority` 是 0-1 的相对权重，进入规则分。加项目只要加一段即可；已预留 TensorRT-LLM、DeepSpeed、FlashAttention、Triton、Ray 的注释示例。
 
+### 组织级追踪（DeepSeek）
+
+```yaml
+sources:
+  github:
+    orgs:
+      - org: "deepseek-ai"
+        label: "DeepSeek"
+        priority: 0.95
+        include_prs: true
+        include_releases: true
+        include_new_repos: true
+        exclude_repo_patterns:
+          - "awesome-*"
+          - "profile-data"
+          - "open-infra-index"
+        release_repo_lookback_days: 30
+        max_repo_pages: 5
+```
+
+- 新 repo：组织仓库列表里 `created_at` 落在窗口内，默认会进入报告。
+- PR：用一条 `org:deepseek-ai` 的 GitHub Search 查询覆盖组织内所有仓库，不需要逐个仓库调用。
+- Release：默认只为最近 `release_repo_lookback_days` 天有 push 的仓库调用 Release API，避免每天请求 40+ 个仓库；设成 `0` 可以扫描全部仓库。
+- `awesome-*` 这类社区列表默认排除，不把它们的新增条目当技术 feature。
+
+### 论文追踪
+
+```yaml
+sources:
+  arxiv:
+    enabled: true
+    queries:
+      - id: "deepseek-official"
+        query: "au:DeepSeek-AI"
+        track: "DeepSeek"
+        label: "DeepSeek"
+        priority: 0.95
+        title_filter: false
+      - id: "deepseek-series"
+        query: "ti:DeepSeek"
+        track: "DeepSeek"
+        label: "DeepSeek"
+        priority: 0.85
+        title_filter: true
+```
+
+- `au:DeepSeek-AI` 对应 DeepSeek 的官方集体作者论文；
+- `ti:DeepSeek` 覆盖 `DeepSeek-*` 系列论文（例如 DeepSeek-OCR），并应用 `title_include_patterns` / `title_exclude_patterns`，排除常见的第三方评测、部署、解读论文；
+- 两个查询按 arXiv ID 去重，官方查询优先；
+- 论文窗口按 `published` 时间过滤，不使用 `updated`，避免旧论文改版本被反复推送；
+- 论文以 `paper` 事件进入“关注项目动态”和“全部追踪”。
+
 ### 什么算 feature
 
 三层信号：
@@ -185,7 +247,7 @@ heuristic = 0.25 * feature
 ```
 
 - `feature`：label / 标题 / 正文的 feature 信号强度；
-- `stage`：已合入 / Release 最高，新 PR 次之，Draft 更低；
+- `stage`：已合入 / 新开源项目 / Release 最高，论文次之，新 PR 再次，Draft 更低；
 - `engagement`：评论和 reaction 的对数缩放；
 - `priority`：项目在 `repos` 里的相对优先级；
 - `scope`：additions / deletions / changed_files，来自对 Top N 候选的 PR 详情补全；未知时降级。
@@ -197,20 +259,23 @@ final = (1 - alpha) * heuristic + alpha * (importance / 5)
 alpha = scoring.llm_blend_alpha
 ```
 
-LLM 只处理最多 20 条候选：
+LLM 只处理最多 24 条候选：
 
-- 规则分靠前的已合入/Release 候选最多 12 条；
+- 规则分靠前的已合入/Release/新项目/论文候选最多 12 条；
 - 规则分靠前的新 PR 候选最多 8 条；
+- 每个 org track（当前是 DeepSeek）额外保底最多 3 条，避免被高互动仓库挤出；
 - 每批 6 条，单次最多 8 次调用。
 
 LLM 结果按“模型 + prompt 版本 + 条目内容哈希”缓存在 `data/cache/llm`。重复跑同一天不会重新付费；改动 PR 正文才会触发新的摘要。
 
-## 一天里为什么有两个区域
+## 一天里为什么有这几个区域
 
-- **已合入 / 新发布**：已经落地的 feature 或 Release，适合直接评估“是否要跟进 / 升级”。
+- **关注项目动态**：DeepSeek 组织的新开源项目、新论文、Release 和重点 PR。即使某个新项目/论文没有冲进全局 Top 5，也会在这里出现。
+- **已落地 / 新发布**：已经合入的 feature、新开源项目、论文或 Release，适合直接评估“是否要跟进 / 升级”。
 - **新提案 / 进行中**：还没合入的新 PR，适合提前关注设计和实现走向。
+- **全部追踪**：所有条目；DeepSeek 组织内的 PR/Release 通过 `DeepSeek` 这个筛选组聚合，卡片和表格会额外显示具体仓库/论文 context。
 
-两个区域共享同一个综合排序，但分开展示。所有条目在“全部追踪”表格里，支持按项目和事件筛选。
+各区域共享同一个综合排序，但分开展示。
 
 ## GitHub Actions 部署
 
@@ -241,7 +306,8 @@ infra_radar/
   config.py         配置合并、环境变量
   timeutil.py       北京时间窗口、GitHub 时间过滤
   github.py         GitHub REST client、缓存、限流、重试
-  fetch_github.py   PR/Release 归一化、去重、feature 过滤、详情补全
+  fetch_github.py   PR/Release/组织/新项目 归一化、去重、feature 过滤、详情补全
+  fetch_arxiv.py    DeepSeek 官方/系列论文追踪、arXiv XML 解析
   classify.py       feature 信号、排除规则、话题标签、正文清洗
   scoring.py        5 维规则分、LLM 混合、分区
   summarize.py      批量中文摘要 + importance + 缓存
@@ -260,6 +326,8 @@ config.yaml
 - GitHub Search API 每个查询最多返回 1000 条；`max_search_pages` 默认 10 页，超过会截断并记录日志。
 - “feature”本质上是规则判断。项目的标签体系变化后，可能漏掉或误收；所有结果都保留原始链接，便于人工核对。
 - 同一 PR 可能在“新 PR”那天出现一次、合入那天再出现一次，这是有意保留的；已关闭未合入的 PR 会被丢弃。
+- DeepSeek 组织 Release 默认只扫描最近 30 天有 push 的仓库；如果某个老仓库只发 Release 没有代码 push，可能被漏掉。把 `release_repo_lookback_days` 设为 `0` 可以扫描全部组织仓库，但 API 请求会更多。
+- DeepSeek 论文的第二条查询是标题规则，不等于“官方认证”；`au:DeepSeek-AI` 的论文可信度更高。标题不以 `DeepSeek` 开头且没有集体作者的论文（例如某些以模型别名命名的论文）可能漏掉。所有论文都保留 arXiv 链接。
 - LLM 摘要只基于标题、label、正文和改动统计；不会读取完整 diff 或 CI 日志。
 - LLM 的 importance 不是权威判断，只是帮助排序的额外信号。
 

@@ -12,11 +12,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from infra_radar.classify import detect_feature
 from infra_radar.config import Config, DEFAULTS
-from infra_radar.fetch_github import apply_feature_filter, fetch_candidates
+from infra_radar.fetch_arxiv import fetch_candidates as fetch_arxiv_candidates
+from infra_radar.fetch_github import apply_feature_filter, fetch_candidates, refresh_repo_stats
 from infra_radar.llm_cache import LLMCache
 from infra_radar.models import Change
 from infra_radar.pipeline import existing_report_meta, run_digest
-from infra_radar.report import build_brief, write_report
+from infra_radar.report import build_brief, render_html, write_report
 from infra_radar.scoring import assign_sections, choose_llm_candidates, finalize_score, heuristic_score
 from infra_radar.site import build_site
 from infra_radar.summarize import fill_fallback_summaries, summarize_with_llm
@@ -28,6 +29,9 @@ REPO = {"full_name": "vllm-project/vllm", "label": "vLLM", "priority": 1.0}
 def make_config(tmp: str) -> Config:
     cfg = Config(copy.deepcopy(DEFAULTS), Path(tmp) / "config.yaml")
     cfg.set("sources.github.repos", [REPO])
+    cfg.set("sources.github.orgs", [])
+    cfg.set("sources.arxiv.enabled", False)
+    cfg.set("sources.arxiv.request_interval_sec", 0)
     cfg.set("report.dir", str(Path(tmp) / "reports"))
     cfg.set("report.data_dir", str(Path(tmp) / "data"))
     cfg.set("report.archive_page_size", 1)
@@ -86,11 +90,13 @@ def make_raw_pr(
     draft: bool = False,
     created_at: str = "2026-12-21T01:00:00Z",
     merged_at: str = "",
+    repo: str = "vllm-project/vllm",
 ) -> dict:
     return {
         "number": number,
         "title": title,
-        "html_url": "https://github.com/vllm-project/vllm/pull/%s" % number,
+        "html_url": "https://github.com/%s/pull/%s" % (repo, number),
+        "repository_url": "https://api.github.com/repos/%s" % repo,
         "user": {"login": "alice"},
         "labels": [{"name": label} for label in (labels or [])],
         "state": state,
@@ -109,13 +115,57 @@ class FakeRelease(dict):
     pass
 
 
+def arxiv_entry(
+    paper_id: str,
+    title: str,
+    authors,
+    published: str = "2026-09-17T12:00:00Z",
+) -> str:
+    author_xml = "".join("<author><name>%s</name></author>" % name for name in authors)
+    return (
+        "<entry>"
+        "<id>http://arxiv.org/abs/%s</id>"
+        "<title>%s</title>"
+        "<summary>Paper abstract.</summary>"
+        "<published>%s</published>"
+        "<updated>%s</updated>"
+        "%s"
+        "<arxiv:primary_category term=\"cs.CL\"/>"
+        "<category term=\"cs.CL\"/>"
+        "</entry>" % (paper_id, title, published, published, author_xml)
+    )
+
+
+def arxiv_feed(*entries) -> str:
+    return (
+        "<feed xmlns=\"http://www.w3.org/2005/Atom\" "
+        "xmlns:arxiv=\"http://arxiv.org/schemas/atom\">"
+        + "".join(entries)
+        + "</feed>"
+    )
+
+
 class FakeClient:
-    def __init__(self, created, merged, releases, detail=None):
+    def __init__(
+        self,
+        created,
+        merged,
+        releases,
+        detail=None,
+        org_repos=None,
+        org_created=None,
+        org_merged=None,
+        releases_by_repo=None,
+    ):
         self.created = created
         self.merged = merged
         self.releases = releases
         self.detail = detail or {"additions": 300, "deletions": 50, "changed_files": 9}
         self.search_calls = 0
+        self.org_repos = org_repos or []
+        self.org_created = org_created or []
+        self.org_merged = org_merged or []
+        self.releases_by_repo = releases_by_repo or {}
 
     def search_prs(self, repo, qualifier, start_date, end_date, sort="created"):
         self.search_calls += 1
@@ -128,8 +178,23 @@ class FakeClient:
             "incomplete_results": False,
         }
 
+    def search_org_prs(self, org, qualifier, start_date, end_date, sort="created"):
+        self.search_calls += 1
+        items = self.org_created if qualifier == "created" else self.org_merged
+        return {
+            "items": items,
+            "total_count": len(items),
+            "pages": 1,
+            "truncated": False,
+            "incomplete_results": False,
+        }
+
+    def fetch_org_repos(self, org, max_pages=5):
+        return {"items": self.org_repos, "pages": 1}
+
     def fetch_releases(self, repo):
-        return {"items": self.releases, "pages": 1}
+        items = self.releases_by_repo.get(repo, self.releases)
+        return {"items": items, "pages": 1}
 
     def fetch_pr_detail(self, repo, number):
         return self.detail
@@ -303,6 +368,179 @@ class FetchTests(unittest.TestCase):
             self.assertEqual([c.number for c in filtered], [1, 3])
 
 
+class DeepSeekTrackingTests(unittest.TestCase):
+    def test_org_tracks_repos_prs_releases_and_skips_awesome(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            cfg.set(
+                "sources.github.orgs",
+                [
+                    {
+                        "org": "deepseek-ai",
+                        "label": "DeepSeek",
+                        "priority": 0.95,
+                        "include_prs": True,
+                        "include_releases": True,
+                        "include_new_repos": True,
+                        "exclude_repo_patterns": ["awesome-*"],
+                        "max_repo_pages": 5,
+                    }
+                ],
+            )
+            org_repos = [
+                {
+                    "full_name": "deepseek-ai/DeepShell",
+                    "team": "deepseek",
+                    "created_at": "2026-10-16T07:47:23Z",
+                    "fork": False,
+                    "archived": False,
+                    "description": "scheduling runtime",
+                    "topics": ["scheduling"],
+                    "html_url": "https://github.com/deepseek-ai/DeepShell",
+                    "owner": {"login": "deepseek-ai"},
+                },
+                {
+                    "full_name": "deepseek-ai/DeepNew",
+                    "created_at": "2026-12-21T04:00:00Z",
+                    "fork": False,
+                    "archived": False,
+                    "description": "brand new project",
+                    "topics": ["llm"],
+                    "html_url": "https://github.com/deepseek-ai/DeepNew",
+                    "owner": {"login": "deepseek-ai"},
+                },
+                {
+                    "full_name": "deepseek-ai/awesome-deepseek-integration",
+                    "created_at": "2026-12-21T04:00:00Z",
+                    "fork": False,
+                    "archived": False,
+                    "description": "community list",
+                    "topics": [],
+                    "html_url": "https://github.com/deepseek-ai/awesome-deepseek-integration",
+                    "owner": {"login": "deepseek-ai"},
+                },
+            ]
+            open_pr = make_raw_pr(
+                1,
+                "feat: add a new scheduler",
+                labels=["feature"],
+                repo="deepseek-ai/DeepShell",
+            )
+            merged_pr = make_raw_pr(
+                2,
+                "Add support for cache",
+                state="closed",
+                labels=["feature"],
+                created_at="2026-12-10T01:00:00Z",
+                merged_at="2026-12-21T08:00:00Z",
+                repo="deepseek-ai/DeepShell",
+            )
+            awesome_pr = make_raw_pr(
+                3,
+                "Add provider",
+                labels=["feature"],
+                repo="deepseek-ai/awesome-deepseek-integration",
+            )
+            release = FakeRelease(
+                {
+                    "name": "v1.0.0",
+                    "tag_name": "v1.0.0",
+                    "html_url": "https://github.com/deepseek-ai/DeepShell/releases/tag/v1.0.0",
+                    "draft": False,
+                    "prerelease": False,
+                    "published_at": "2026-12-21T03:00:00Z",
+                    "created_at": "2026-12-21T03:00:00Z",
+                    "body": "Release notes.",
+                    "author": {"login": "deepseek-ai"},
+                }
+            )
+            client = FakeClient(
+                [],
+                [],
+                [],
+                org_repos=org_repos,
+                org_created=[open_pr, awesome_pr],
+                org_merged=[merged_pr],
+                releases_by_repo={"deepseek-ai/DeepShell": [release]},
+            )
+            fetched = fetch_candidates(cfg, "2026-12-22", client=client)
+            changes = fetched["changes"]
+            ids = sorted(change.id for change in changes)
+            self.assertEqual(
+                ids,
+                [
+                    "pr:deepseek-ai/DeepShell#1",
+                    "pr:deepseek-ai/DeepShell#2",
+                    "release:deepseek-ai/DeepShell@v1.0.0",
+                    "repo:deepseek-ai/DeepNew",
+                ],
+            )
+            by_id = {change.id: change for change in changes}
+            self.assertEqual(by_id["repo:deepseek-ai/DeepNew"].event, "new_repo")
+            self.assertEqual(by_id["repo:deepseek-ai/DeepNew"].track, "DeepSeek")
+            self.assertEqual(by_id["repo:deepseek-ai/DeepNew"].context, "DeepNew")
+            self.assertEqual(by_id["pr:deepseek-ai/DeepShell#2"].event, "merged")
+            self.assertEqual(by_id["pr:deepseek-ai/DeepShell#2"].repo_label, "DeepSeek")
+            stats = fetched["repo_stats"]["DeepSeek"]
+            self.assertEqual(stats["new_repos_in_window"], 1)
+            self.assertEqual(stats["prs_in_window"], 2)
+            self.assertEqual(stats["releases_in_window"], 1)
+
+            features = apply_feature_filter(changes, cfg)
+            refresh_repo_stats(fetched["repo_stats"], features)
+            self.assertEqual(len(features), 4)
+            self.assertEqual(fetched["repo_stats"]["DeepSeek"]["feature_candidates"], 4)
+            self.assertEqual(fetched["repo_stats"]["DeepSeek"]["landed"], 3)
+            self.assertEqual(fetched["repo_stats"]["DeepSeek"]["proposed"], 1)
+
+    def test_llm_prefilter_reserves_track_items(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            cfg.set("scoring.llm_prefilter_proposed", 8)
+            cfg.set("scoring.llm_prefilter_track", 3)
+            cfg.set("scoring.llm_max_items", 24)
+            vendored = [make_change(i, "feat: add feature %s" % i, "opened", labels=["feature"]) for i in range(30)]
+            deepseek = [
+                make_change(1000 + i, "feat: deepseek feature %s" % i, "opened", labels=["feature"])
+                for i in range(3)
+            ]
+            for item in deepseek:
+                item.track = "DeepSeek"
+                item.repo_label = "DeepSeek"
+            for item in vendored + deepseek:
+                heuristic_score(item, cfg)
+                finalize_score(item, cfg)
+            chosen = choose_llm_candidates(vendored + deepseek, cfg)
+            self.assertTrue(any(item.track == "DeepSeek" for item in chosen))
+
+    def test_arxiv_official_and_series_deduped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            cfg.set("sources.arxiv.enabled", True)
+            official = arxiv_feed(
+                arxiv_entry("2609.10001v1", "DeepSeek-V5 Technical Report", ["DeepSeek-AI", "A. Author"])
+            )
+            series = arxiv_feed(
+                arxiv_entry("2609.10001v1", "DeepSeek-V5 Technical Report", ["DeepSeek-AI"]),
+                arxiv_entry("2609.10002v1", "DeepSeek-OCR 9: New method", ["B. Author"]),
+                arxiv_entry("2609.10003v1", "DeepSeek-V5 on AMD gfx90a", ["C. Author"]),
+            )
+            with patch("infra_radar.fetch_arxiv._fetch_xml", side_effect=[official, series]):
+                result = fetch_arxiv_candidates(cfg, "2026-09-18", offline=True)
+            self.assertEqual(result["papers_in_window"], 2)
+            ids = sorted(change.id for change in result["changes"])
+            self.assertEqual(ids, ["paper:arxiv:2609.10001", "paper:arxiv:2609.10002"])
+            by_id = {change.id: change for change in result["changes"]}
+            official_change = by_id["paper:arxiv:2609.10001"]
+            self.assertEqual(official_change.track, "DeepSeek")
+            self.assertEqual(official_change.context, "论文")
+            self.assertAlmostEqual(official_change.feature_signal, 0.95)
+            self.assertEqual(official_change.author, "DeepSeek-AI")
+            series_change = by_id["paper:arxiv:2609.10002"]
+            self.assertAlmostEqual(series_change.feature_signal, 0.85)
+            self.assertEqual(series_change.author, "B. Author")
+
+
 class ScoringTests(unittest.TestCase):
     def test_ranking_and_sections(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -429,6 +667,57 @@ class ReportAndSiteTests(unittest.TestCase):
             self.assertEqual(brief["stats"]["feature_candidates"], 120)
             self.assertEqual(len(brief["items"]), 120)
             self.assertEqual(len(brief["table"]), 100)
+
+    def test_report_has_deepseek_track_section(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            paper = Change(
+                id="paper:arxiv:2609.10001",
+                repo="arxiv",
+                repo_label="DeepSeek",
+                kind="paper",
+                title="DeepSeek-V5 Technical Report",
+                url="https://arxiv.org/abs/2609.10001",
+                author="DeepSeek-AI",
+                body="We present DeepSeek-V5.",
+                labels=["cs.CL"],
+                state="published",
+                published_at="2026-09-17T12:00:00Z",
+                created_at="2026-09-17T12:00:00Z",
+                event="paper",
+                track="DeepSeek",
+                context="论文",
+                priority=0.95,
+                feature_signal=0.95,
+                feature_reasons=["DeepSeek 官方论文"],
+                summary_zh="DeepSeek-V5 技术报告。",
+                why_zh="值得关注的新一代模型。",
+                summary_source="llm",
+            )
+            heuristic_score(paper, cfg)
+            finalize_score(paper, cfg)
+            focus, proposed, _table, ranked = assign_sections([paper], cfg)
+            repo_stats = {"DeepSeek": {"full_name": "deepseek-ai", "label": "DeepSeek", "priority": 0.95}}
+            refresh_repo_stats(repo_stats, ranked)
+            brief = build_brief(
+                "2026-12-22",
+                cfg,
+                report_window("2026-12-22", "Asia/Shanghai"),
+                focus,
+                proposed,
+                ranked,
+                repo_stats,
+                {"papers_in_window": 1, "llm_model": "heuristic"},
+            )
+            self.assertEqual(brief["tracks"][0]["label"], "DeepSeek")
+            self.assertEqual(brief["tracks"][0]["counts"]["papers"], 1)
+            self.assertEqual(brief["tracks"][0]["papers"][0]["context"], "论文")
+            self.assertEqual(brief["stats"]["papers"], 1)
+            self.assertEqual(brief["stats"]["landed"], 1)
+            html = render_html(brief)
+            self.assertIn("关注项目动态", html)
+            self.assertIn("新论文", html)
+            self.assertIn("DeepSeek-V5 Technical Report", html)
 
     def test_existing_report_guard(self):
         with tempfile.TemporaryDirectory() as tmp:

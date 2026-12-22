@@ -8,11 +8,15 @@ EVENT_LABELS_ZH = {
     "merged": "已合入",
     "opened": "新 PR",
     "released": "Release",
+    "new_repo": "新开源项目",
+    "paper": "新论文",
 }
 EVENT_SHORT_ZH = {
     "merged": "合并",
     "opened": "新 PR",
     "released": "发布",
+    "new_repo": "新项目",
+    "paper": "论文",
 }
 DIM_LABELS_ZH = {
     "feature": "Feature 信号",
@@ -48,6 +52,10 @@ class Change:
     tag_name: str = ""
     prerelease: bool = False
     event: str = ""
+    # Organization-level tracking: ``track`` groups all repos of a project
+    # (e.g. DeepSeek), while ``context`` keeps the sub-source (repo name/论文).
+    track: str = ""
+    context: str = ""
     created_in_window: bool = False
     merged_in_window: bool = False
     additions: int = 0
@@ -79,7 +87,7 @@ class Change:
 
     @property
     def is_landed(self) -> bool:
-        return self.event in ("merged", "released")
+        return self.event in ("merged", "released", "new_repo", "paper")
 
     @property
     def is_proposed(self) -> bool:

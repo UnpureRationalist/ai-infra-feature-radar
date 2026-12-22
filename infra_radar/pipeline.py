@@ -5,9 +5,11 @@ import time
 from typing import Any, Dict, List, Optional
 
 from .config import Config
+from .fetch_arxiv import fetch_candidates as fetch_arxiv_candidates
 from .fetch_github import (
     apply_feature_filter,
     enrich_details,
+    ensure_track_stats,
     fetch_candidates,
     refresh_repo_stats,
     score_initial,
@@ -109,21 +111,30 @@ def run_digest(
     raw_changes = fetched["changes"]
     repo_stats = fetched["repo_stats"]
     client = fetched["client"]
+    arxiv_result = fetch_arxiv_candidates(cfg, day, offline=offline, force=force)
+    arxiv_changes = arxiv_result.get("changes") or []
+    for change in arxiv_changes:
+        if change.track:
+            ensure_track_stats(repo_stats, change.track, float(change.priority or 0.85))
+    raw_changes.extend(arxiv_changes)
     if not raw_changes:
         meta["staged"] = "no_pr_or_release"
-        log("%s 窗口内没有抓到 PR / Release，跳过" % day)
+        log("%s 窗口内没有抓到 PR / Release / 论文 / 新项目，跳过" % day)
         return _skip_result(day, "no_changes", cfg, meta)
 
     feature_changes = apply_feature_filter(raw_changes, cfg)
     meta["candidates"] = len(raw_changes)
     meta["prs_in_window"] = len([c for c in raw_changes if c.kind == "pr"])
     meta["releases_in_window"] = len([c for c in raw_changes if c.kind == "release"])
+    meta["new_repos_in_window"] = len([c for c in raw_changes if c.kind == "repo"])
+    meta["papers_in_window"] = len([c for c in raw_changes if c.kind == "paper"])
     meta["created_seen"] = sum(int(s.get("created_seen") or 0) for s in repo_stats.values())
     meta["merged_seen"] = sum(int(s.get("merged_seen") or 0) for s in repo_stats.values())
     meta["releases_seen"] = sum(int(s.get("releases_seen") or 0) for s in repo_stats.values())
+    meta["arxiv_queries"] = arxiv_result.get("queries") or []
     if not feature_changes:
         meta["staged"] = "no_feature_candidates"
-        log("%s 窗口内没有 feature 候选，跳过" % day)
+        log("%s 窗口内没有可追踪候选，跳过" % day)
         return _skip_result(day, "no_features", cfg, meta)
 
     score_initial(feature_changes, cfg)
@@ -156,6 +167,8 @@ def run_digest(
             "merged": len([c for c in ranked if c.event == "merged"]),
             "released": len([c for c in ranked if c.event == "released"]),
             "opened": len([c for c in ranked if c.event == "opened"]),
+            "new_repos": len([c for c in ranked if c.event == "new_repo"]),
+            "papers": len([c for c in ranked if c.event == "paper"]),
             "llm_used": bool(llm_available),
             "llm_model": used_llm_model,
             "llm_calls": llm_calls,
@@ -182,11 +195,14 @@ def run_digest(
 
     brief = build_brief(day, cfg, window, focus, proposed, ranked, repo_stats, meta)
     paths = write_report(day, cfg, brief)
+    landed_total = meta["merged"] + meta["released"] + meta["new_repos"] + meta["papers"]
     log(
-        "完成：feature %s 条，已合入/发布 %s 条，新提案 %s 条（%ss）"
+        "完成：候选 %s 条，已落地/发布 %s 条（含新项目 %s / 论文 %s），新提案 %s 条（%ss）"
         % (
             meta["feature_candidates"],
-            meta["merged"] + meta["released"],
+            landed_total,
+            meta["new_repos"],
+            meta["papers"],
             meta["opened"],
             meta["elapsed_sec"],
         )
