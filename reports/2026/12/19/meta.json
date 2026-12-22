@@ -1,0 +1,45 @@
+{
+  "day": "2026-12-19",
+  "window_label": "2026-12-18 00:00 – 2026-12-19 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-22 23:27",
+  "candidates": 946,
+  "feature_candidates": 197,
+  "focus_count": 5,
+  "proposed_count": 8,
+  "opened_count": 145,
+  "merged_count": 50,
+  "released_count": 2,
+  "new_repos_count": 0,
+  "papers_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 4,
+  "llm_prompt_tokens": 7735,
+  "llm_completion_tokens": 2374,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "vLLM",
+      "event": "合并",
+      "title": "[Core] Add --kv-cache-host-pinned: host-pinned KV cache on integrated GPUs (GB10, Thor)",
+      "score": 0.878,
+      "url": "https://github.com/vllm-project/vllm/pull/60843"
+    },
+    {
+      "rank": 2,
+      "repo": "SGLang",
+      "event": "合并",
+      "title": "[Feat] disaggregation/mooncake: Gather SWA and draft-ring head slices on GPU for TP-up",
+      "score": 0.86,
+      "url": "https://github.com/sgl-project/sglang/pull/58299"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "event": "合并",
+      "title": "[Perf] [SM107] model/ergo: Add persistent experts and split-K GEMM table",
+      "score": 0.858,
+      "url": "https://github.com/sgl-project/sglang/pull/57731"
+    }
+  ]
+}

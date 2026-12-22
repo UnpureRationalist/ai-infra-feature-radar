@@ -1,0 +1,45 @@
+{
+  "day": "2026-12-16",
+  "window_label": "2026-12-15 00:00 – 2026-12-16 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-22 23:34",
+  "candidates": 1014,
+  "feature_candidates": 219,
+  "focus_count": 5,
+  "proposed_count": 8,
+  "opened_count": 179,
+  "merged_count": 40,
+  "released_count": 0,
+  "new_repos_count": 0,
+  "papers_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 4,
+  "llm_prompt_tokens": 7549,
+  "llm_completion_tokens": 2319,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "TransformerEngine",
+      "event": "合并",
+      "title": "[Common][PyTorch] Add FusedMoE with EP dispatch/combine and GEMM overlap",
+      "score": 0.966,
+      "url": "https://github.com/NVIDIA/TransformerEngine/pull/3906"
+    },
+    {
+      "rank": 2,
+      "repo": "SGLang",
+      "event": "合并",
+      "title": "[Feat] [NPU] dcp: Switch MLA and DSA to token sharding",
+      "score": 0.881,
+      "url": "https://github.com/sgl-project/sglang/pull/49271"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "event": "合并",
+      "title": "[Feat] router: Add adaptive TTFT-aware load_based scheduling with L3 telemetry",
+      "score": 0.863,
+      "url": "https://github.com/sgl-project/sglang/pull/56952"
+    }
+  ]
+}
