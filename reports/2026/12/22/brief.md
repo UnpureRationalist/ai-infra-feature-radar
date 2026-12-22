@@ -1,9 +1,19 @@
 # 2026-12-22 · Infra Feature Radar
 
 > 追踪窗口：2026-12-21 00:00 – 2026-12-22 00:00（Asia/Shanghai）
-> 扫描 PR 850 条 / Release 0 个 · 筛出 feature 211 条 · 已合入/发布 57 条 · 新提案 154 条
+> 扫描 PR 846 条 / Release 0 个 · 新项目 0 个 · 论文 0 篇 · 筛选出 210 条追踪候选 · 已落地/发布 58 条 · 新提案 152 条
 
-## 已合入 / 新发布
+## DeepSeek 动态
+
+新开源项目 0 · 新论文 0 · Release 0 · PR 3
+
+### 值得看的 PR
+
+- **0.68** [feat(kvcache): support NVIDIA GPUDirect RDMA in the native SDK](https://github.com/deepseek-ai/3FS/pull/509) — 3FS · 为 3FS 原生 KVCache SDK 增加 NVIDIA GPUDirect RDMA 支持，存储节点可直接在 GPU 显存与存储之间传输 KV block，无需经客户端主机内存中转。
+- **0.59** [Add Extra User Metadata and Improve Cache Directory Hierarchy](https://github.com/deepseek-ai/DeepJIT/pull/61) — DeepJIT · 为 DeepJIT 增加额外的用户元数据，并改进缓存目录的层级结构。
+- **0.54** [Allow retrying failed eval dataset conversions at the same output path](https://github.com/deepseek-ai/DeepSpec/pull/101) — DeepSpec · 允许在 eval 数据集转换失败后于同一输出路径重试：转换出错时关闭流、校验路径仍指向自建文件并尝试删除，避免残留部分行或空文件导致 FileExistsError。
+
+## 已落地 / 新发布
 
 ### 1. [[Perf] [CPU] cpu-kernels: Add MXFP4 W4A8 INT8 fast path and optimize CPU MoE/GEMM kernels](https://github.com/sgl-project/sglang/pull/57155)
 `SGLang` · 已合入 · @mingfeima · 量化、推理/服务、Kernel/编译
@@ -68,14 +78,24 @@
 
 ## 新提案 / 进行中
 
+- **0.74** [[Perf][KV Offload] Overlap preemption spills with model execution](https://github.com/vllm-project/vllm/pull/76091) — vLLM · 新 PR — 针对 store_trigger="on_preemption" 的 KV offload，将抢占时的 spill 与模型执行重叠，避免单个立即复用的 block 导致 model.forward() 等待整个 spill 完成。
 - **0.73** [[Perf] arm64: Pre-pack INT8 weights for the i8mm GEMM](https://github.com/sgl-project/sglang/pull/59943) — SGLang · 新 PR — 为 ARM64 W8A8 INT8 GEMM 新增权重预打包路径：在权重加载时完成 B 矩阵重排，并提供直接消费预打包布局的 i8mm_matmul_packed_b kernel，通过 SGLANG_CPU_ARM64_INT8_PREPACK=1 选择性开启。
-- **0.73** [[Perf][KV Offload] Overlap preemption spills with model execution](https://github.com/vllm-project/vllm/pull/76091) — vLLM · 新 PR — 在 store_trigger="on_preemption" 下，将抢占触发的 KV spill 与模型执行重叠，避免因少量立即复用的 chunk 而让 compute 等待整个 spill 完成。
-- **0.72** [[Feat] [Intel] GLM-5.3-Flash: [4/N] Add mHC CPU kernels](https://github.com/sgl-project/sglang/pull/60044) — SGLang · 新 PR — 为 GLM-5.3-Flash、DeepSeek-V4.1 和 Ernie 5.5 的 Manifold-Constrained Hyper-Connections (mHC) 新增 6 个 Intel Xeon CPU 专用 kernel，并引入线程安全的 PackedWeightCache 用于小权重预打包缓存。
-- **0.68** [[Feat] [Intel] GLM-5.3-Flash: [5/N] Support KDA prefill and optimize GDN/KDA on CPU](https://github.com/sgl-project/sglang/pull/60096) — SGLang · 新 PR — GLM-5.3-Flash (GLM-5-Next) uses Kimi Delta Attention (KDA) with per-dimension decay gates (g: [1, T, Hv, D], A_log, dt_bias, optional lower_bound) and FP32 qkv_conv1d weights on 34/45 layers.…
-- **0.68** [[Perf][Store-RS] Use bounded backoff for transfer completion polling](https://github.com/kvcache-ai/Mooncake/pull/6699) — Mooncake · 新 PR — Store-RS checks a transfer batch immediately after submission. If the batch is still pending, the client sleeps for 2 ms before checking again.…
-- **0.67** [[Perf] pp/spec: Eliminate per-step CPU seq_lens syncs and use async D2H for relayed accept](https://github.com/sgl-project/sglang/pull/60000) — SGLang · 新 PR — With pipeline parallelism (pp_size > 1) and EAGLE/MTP speculative decoding (SGLANG_ENABLE_PP_SPEC=1), every decode verify step currently triggers three avoidable blocking GPU-to-CPU synchronizations on the scheduler/work…
-- **0.67** [[Perf] [AMD] dsv4: Fused MegaMoE router front and shared expert inside MegaMoE for DEP8 on gfx950](https://github.com/sgl-project/sglang/pull/60068) — SGLang · 新 PR — On DeepSeek-V4-Pro dep8 (DP-attention + EP8, MegaMoE FlyDSL backend) on MI355X, the MoE front end (top-k, EPLB mapping, record, pad, MXFP8 quant) runs as a chain of small launches, and the shared expert runs as separate…
-- **0.67** [[Perf] [AMD] dsv4: gfx950 attention-block fast paths and tuned wqkv_a / o_proj GEMMs](https://github.com/sgl-project/sglang/pull/60069) — SGLang · 新 PR — On DeepSeek-V4-Pro dep8 (DP-attention + EP8) on MI355X, the MQA attention block outside the attention kernel itself (wqkv_a projection, q_norm + fp8 group quant, compressor input, wo_a / wo_b output projections) is a cha…
+- **0.73** [[Feat] [XPU] fp8: Quantize online FP8 linear weights while loading](https://github.com/sgl-project/sglang/pull/59989) — SGLang · 新 PR — 为 SGLang 的 XPU 后端新增 XPUOnlineFp8LinearMethod，在加载 BF16 checkpoint 时对 dense linear 权重在线量化为 FP8，避免先以 BF16 分配全部权重导致显存不足。
+- **0.69** [[Perf] diffusion: Optimize LingBot-Video modulation kernel, RoPE caching, and offload prefetch](https://github.com/sgl-project/sglang/pull/60009) — SGLang · 新 PR — lingbot_video_moe_t2v has been running close to its CI latency budget on 1× H100. Profiling the model and stage timeline revealed three independent bottlenecks:
+
+1.…
+- **0.69** [[Feat] [Intel] GLM-5.3-Flash: [4/N] Add mHC CPU kernels](https://github.com/sgl-project/sglang/pull/60044) — SGLang · 新 PR — This PR is part of the GLM-5.3-Flash Intel Xeon CPU enablement and optimization series ([4/N], following #54628, #54917, and #54950), adding optimized CPU kernels for Manifold-Constrained Hyper-Connections (mHC) covering…
+- **0.69** [[Perf] multimodal: Overlap token-space prompt tokenization with media loading](https://github.com/sgl-project/sglang/pull/60167) — SGLang · 新 PR — With --enable-token-space-processor, the tokenizer manager finishes encoding a raw generation prompt before image loading starts. For a single screenshot, these independent steps can run concurrently to reduce time to fi…
+- **0.69** [[Perf] [NVIDIA] dsa: Reuse Prims-TS workspace across prepared batch sizes](https://github.com/sgl-project/sglang/pull/60029) — SGLang · 新 PR — PrimsTSSparseMLA keeps a separate scratch buffer for every decode batch size it warms up, even when one stream runs all the plans serially.…
+- **0.69** [[inductor] lowerings accept SymInts args for tensor add/sub](https://github.com/pytorch/pytorch/pull/210486) — PyTorch · 新 PR — Linked issue or supporting maintainer
+
+Supported by @jansel
+Summary (human written only)
+phase 0, part2: make lowerings accept symints args for tensors temporarily
+
+torch.add(a, b, alpha=a.shape[0] * 2) flows as:
+
+Note t…
 
 ## 全部追踪
 
@@ -101,8 +121,8 @@
 | 18 | SGLang | 已合入 | [[Feat] [Intel] GLM-5.3-Flash: [2/N] Support sigmoid activation in fused_rmsnorm_gated_cpu](https://github.com/sgl-project/sglang/pull/54917) | 0.82 | — | 7 | 5 files, +106/-23 |
 | 19 | SGLang | 已合入 | [[Feat] [CPU] graph: Allow skipping Dynamo guard evaluation on graph replay](https://github.com/sgl-project/sglang/pull/52524) | 0.82 | — | 8 | 3 files, +401/-13 |
 | 20 | SGLang | 已合入 | [[Feat] cuda-graph: Decline persistence SAVE when FlashInfer autotune cache reuse is off](https://github.com/sgl-project/sglang/pull/59126) | 0.82 | — | 9 | 3 files, +94/-2 |
-| 21 | SGLang | 已合入 | [[Perf] [NVIDIA] fa4: Bound varlen split-KV combine by max query length](https://github.com/sgl-project/sglang/pull/53808) | 0.81 | — | 9 | 4 files, +65/-6 |
-| 22 | SGLang | 已合入 | [[Perf] Scheduler: Retire out-of-window SWA rows when a prefill completes](https://github.com/sgl-project/sglang/pull/52714) | 0.81 | — | 4 | 2 files, +94/-0 |
+| 21 | SGLang | 已合入 | [[Perf] Scheduler: Retire out-of-window SWA rows when a prefill completes](https://github.com/sgl-project/sglang/pull/52714) | 0.82 | — | 5 | 2 files, +94/-0 |
+| 22 | SGLang | 已合入 | [[Perf] [NVIDIA] fa4: Bound varlen split-KV combine by max query length](https://github.com/sgl-project/sglang/pull/53808) | 0.81 | — | 9 | 4 files, +65/-6 |
 | 23 | SGLang | 已合入 | [[Feat] server_args: Scope auto KV sizing parallelism allowlist per model](https://github.com/sgl-project/sglang/pull/59976) | 0.81 | — | 8 | 2 files, +77/-21 |
 | 24 | SGLang | 已合入 | [[Feat] [CPU] Enable: Step-3.5-Flash and Step-3.7-Flash on xeon](https://github.com/sgl-project/sglang/pull/56379) | 0.81 | — | 15 | 3 files, +9/-1 |
 | 25 | SGLang | 已合入 | [[Feat] [SAIL] moe: Fuse SiLU-and-mul with per-token RNE INT8 quantization](https://github.com/sgl-project/sglang/pull/56951) | 0.80 | 0.60 | 11 | 10 files, +797/-43 |
@@ -137,55 +157,55 @@
 | 54 | SGLang | 已合入 | [[Perf] diffusion: Batch Cosmos3 text CFG across unequal prompt lengths](https://github.com/sgl-project/sglang/pull/60005) | 0.75 | — | 2 |  |
 | 55 | vLLM | 已合入 | [[RL][AuxOutput] Add single-pass multi-field reader read_aux_fields(_batch)](https://github.com/vllm-project/vllm/pull/75410) | 0.74 | — | 2 |  |
 | 56 | vLLM | 已合入 | [[Perf][Model] Reduce Muse Glimmer vision peak VRAM by 3.7 GiB via F.rms_norm](https://github.com/vllm-project/vllm/pull/76099) | 0.74 | — | 2 |  |
-| 57 | SGLang | 新 PR | [[Perf] arm64: Pre-pack INT8 weights for the i8mm GEMM](https://github.com/sgl-project/sglang/pull/59943) | 0.73 | 0.80 | 4 |  |
-| 58 | vLLM | 新 PR | [[Perf][KV Offload] Overlap preemption spills with model execution](https://github.com/vllm-project/vllm/pull/76091) | 0.73 | 0.80 | 3 |  |
-| 59 | SGLang | 新 PR | [[Feat] [Intel] GLM-5.3-Flash: [4/N] Add mHC CPU kernels](https://github.com/sgl-project/sglang/pull/60044) | 0.72 | 0.80 | 2 |  |
+| 57 | vLLM | 新 PR | [[Perf][KV Offload] Overlap preemption spills with model execution](https://github.com/vllm-project/vllm/pull/76091) | 0.74 | 0.80 | 6 |  |
+| 58 | SGLang | 新 PR | [[Perf] arm64: Pre-pack INT8 weights for the i8mm GEMM](https://github.com/sgl-project/sglang/pull/59943) | 0.73 | 0.80 | 4 |  |
+| 59 | SGLang | 新 PR | [[Feat] [XPU] fp8: Quantize online FP8 linear weights while loading](https://github.com/sgl-project/sglang/pull/59989) | 0.73 | 0.80 | 4 |  |
 | 60 | verl | 已合入 | [[fsdp, worker] feat: delegate HF weight export to FSDPTurbo.export_hf_weights](https://github.com/verl-project/verl/pull/9126) | 0.71 | — | 1 |  |
-| 61 | SGLang | 新 PR | [[Feat] [Intel] GLM-5.3-Flash: [5/N] Support KDA prefill and optimize GDN/KDA on CPU](https://github.com/sgl-project/sglang/pull/60096) | 0.68 | — | 2 |  |
-| 62 | Mooncake | 新 PR | [[Perf][Store-RS] Use bounded backoff for transfer completion polling](https://github.com/kvcache-ai/Mooncake/pull/6699) | 0.68 | — | 4 |  |
-| 63 | SGLang | 新 PR | [[Perf] pp/spec: Eliminate per-step CPU seq_lens syncs and use async D2H for relayed accept](https://github.com/sgl-project/sglang/pull/60000) | 0.67 | — | 2 |  |
-| 64 | SGLang | 新 PR | [[Perf] [AMD] dsv4: Fused MegaMoE router front and shared expert inside MegaMoE for DEP8 on gfx950](https://github.com/sgl-project/sglang/pull/60068) | 0.67 | — | 2 |  |
-| 65 | SGLang | 新 PR | [[Perf] [AMD] dsv4: gfx950 attention-block fast paths and tuned wqkv_a / o_proj GEMMs](https://github.com/sgl-project/sglang/pull/60069) | 0.67 | — | 2 |  |
-| 66 | SGLang | 新 PR | [[Perf] [NVIDIA] gdn: Add SM90 low-rank W=4 Tensor Core Triton kernel for read-only / ReplaySSM verify](https://github.com/sgl-project/sglang/pull/60074) | 0.67 | — | 2 |  |
-| 67 | SGLang | 新 PR | [[Feat] [Intel] muse_glimmer: Enable Muse-Glimmer-1.5-30B-INT4 on Intel Xeon and BMG](https://github.com/sgl-project/sglang/pull/60105) | 0.67 | — | 2 |  |
-| 68 | SGLang | 新 PR | [[Feat] [AMD] mega_moe: MegaMoE on gfx942 via aiter MegaMoE Gfx942 Fp8 for Qwen3 / Qwen3.5 / Qwen3-Next](https://github.com/sgl-project/sglang/pull/60211) | 0.67 | — | 2 |  |
-| 69 | verl | 新 PR | [[trainer, reward] feat: filter prompt groups after external reward failures](https://github.com/verl-project/verl/pull/9389) | 0.67 | — | 3 |  |
-| 70 | SGLang | 新 PR | [[Perf] multimodal: Share NumPy image M-RoPE with token-space Qwen strategy](https://github.com/sgl-project/sglang/pull/60164) | 0.67 | 0.60 | 4 |  |
-| 71 | PyTorch | 新 PR | [Add deterministic CUDA backward for linear1d interpolation](https://github.com/pytorch/pytorch/pull/210572) | 0.67 | — | 2 |  |
-| 72 | vLLM | 新 PR | [[Rust Frontend] Add embeddings to text and API layers](https://github.com/vllm-project/vllm/pull/76142) | 0.66 | — | 1 |  |
-| 73 | NIXL | 新 PR | [[Draft] feat(gpu): Add UCX PUT context submission](https://github.com/ai-dynamo/nixl/pull/2993) | 0.66 | — | 3 |  |
-| 74 | NIXL | 新 PR | [gpunetio: Add port_num and opt-in gid_index=auto RoCE v2 discovery](https://github.com/ai-dynamo/nixl/pull/3013) | 0.66 | — | 3 |  |
-| 75 | SGLang | 新 PR | [[Perf] hicache: Trim host-only Full KV leaves by page shortfall in place](https://github.com/sgl-project/sglang/pull/60103) | 0.66 | — | 1 |  |
-| 76 | SGLang | 新 PR | [[Perf] [CPU] cpu-kernels: Unify fast FP8-to-BF16 conversion and optimize exact LUT path](https://github.com/sgl-project/sglang/pull/60220) | 0.66 | — | 1 |  |
-| 77 | SGLang | 新 PR | [[Perf] diffusion: Optimize LingBot-Video modulation kernel, RoPE caching, and offload prefetch](https://github.com/sgl-project/sglang/pull/60009) | 0.66 | 0.60 | 3 |  |
-| 78 | SGLang | 新 PR | [[Perf] multimodal: Overlap token-space prompt tokenization with media loading](https://github.com/sgl-project/sglang/pull/60167) | 0.66 | 0.60 | 3 |  |
-| 79 | SGLang | 新 PR | [[Perf] [NVIDIA] dsa: Reuse Prims-TS workspace across prepared batch sizes](https://github.com/sgl-project/sglang/pull/60029) | 0.66 | 0.60 | 1 |  |
-| 80 | PyTorch | 新 PR | [[Windows][CPU] Enable AVX2 and AVX512 SIMD horizontal reductions on MSVC](https://github.com/pytorch/pytorch/pull/210567) | 0.66 | — | 1 |  |
-| 81 | PyTorch | 新 PR | [[xpu] Support allocator config per_process_memory_fraction on XPU](https://github.com/pytorch/pytorch/pull/210580) | 0.66 | — | 1 |  |
-| 82 | vLLM | 新 PR | [[Linear][OOT] Support prepend and backend membership in register_linear_kernel](https://github.com/vllm-project/vllm/pull/76264) | 0.66 | 0.60 | 3 |  |
-| 83 | vLLM | 新 PR | [[ROCm][Inkling2] Enable Inkling2-Small on gfx1250](https://github.com/vllm-project/vllm/pull/76071) | 0.66 | — | 1 |  |
-| 84 | vLLM | 新 PR | [[Perf][Core] Skip all-idle DP dummy batches and pipeline async dummy execution](https://github.com/vllm-project/vllm/pull/76088) | 0.66 | — | 1 |  |
-| 85 | vLLM | 新 PR | [[Perf][KV Connector] Batch HF3FS gather and scatter](https://github.com/vllm-project/vllm/pull/76301) | 0.66 | — | 1 |  |
-| 86 | vLLM | 新 PR | [[Feature]Expert-wise MoE offloading on NVLink-C2C coherent systems (GH200 / GB200) with NUMA-placed expert tensors](https://github.com/vllm-project/vllm/pull/76444) | 0.66 | — | 1 |  |
-| 87 | SGLang | 新 PR | [[Feat] [XPU] fp8: Quantize online FP8 linear weights while loading](https://github.com/sgl-project/sglang/pull/59989) | 0.65 | — | 1 |  |
-| 88 | SGLang | 新 PR | [[Perf] [XPU] attention: Fuse page metadata updates for full prefill graphs](https://github.com/sgl-project/sglang/pull/60013) | 0.65 | — | 1 |  |
-| 89 | SGLang | 新 PR | [[Perf] [NVIDIA] moe: Add H100 Triton MoE config for DeepSeek-V2-Lite (E=64, N=1408)](https://github.com/sgl-project/sglang/pull/60028) | 0.65 | — | 1 |  |
-| 90 | SGLang | 新 PR | [[Perf] pd: Enable async EAGLE draft D2H on PP local-result prefill path](https://github.com/sgl-project/sglang/pull/60032) | 0.65 | — | 1 |  |
-| 91 | SGLang | 新 PR | [[Feat] [NVIDIA] kernel_plugins/nvidia: Expose CustomAllReduceV2 lamport and push-workspace views through MegakernelBinding](https://github.com/sgl-project/sglang/pull/60095) | 0.65 | — | 1 |  |
-| 92 | SGLang | 新 PR | [[Perf] disaggregation: Reuse KV transfer ranges and submit large Mooncake batches as arrays](https://github.com/sgl-project/sglang/pull/60098) | 0.65 | — | 1 |  |
-| 93 | SGLang | 新 PR | [[Perf] attention: Fuse GDN output reduction with zigzag CP sharding](https://github.com/sgl-project/sglang/pull/60181) | 0.65 | — | 1 |  |
-| 94 | SGLang | 新 PR | [[Perf] multimodal: Enable frame-group video encoding for Qwen3.5 and Qwen3-VL-MoE](https://github.com/sgl-project/sglang/pull/60219) | 0.65 | — | 1 |  |
-| 95 | SGLang | 新 PR | [[Perf] [AMD] dsa: Optimize gfx950 DCP8 decode (bmm96, gated dcp_a2a, merged q_b+wq_b)](https://github.com/sgl-project/sglang/pull/60241) | 0.65 | — | 1 |  |
-| 96 | verl | 新 PR | [[trainer, cfg] feat: support custom rollout sample logging in V1 PPO](https://github.com/verl-project/verl/pull/9401) | 0.64 | — | 1 |  |
-| 97 | verl | 新 PR | [[rollout, hardware] feat: add a CANN backend for MXFP8 weight export on Ascend](https://github.com/verl-project/verl/pull/9402) | 0.64 | — | 1 |  |
-| 98 | verl | 新 PR | [[rollout, trainer, cfg] feat: allow a separate context budget for V1 single-turn validation](https://github.com/verl-project/verl/pull/9405) | 0.64 | — | 1 |  |
-| 99 | verl | 新 PR | [[fsdp, worker, cfg] feat: reuse actor weights for reference engine](https://github.com/verl-project/verl/pull/9406) | 0.64 | — | 1 |  |
-| 100 | NIXL | 新 PR | [NIXLBENCH: Make the etcd message poll interval configurable](https://github.com/ai-dynamo/nixl/pull/3006) | 0.63 | — | 10 |  |
+| 61 | SGLang | 新 PR | [[Perf] diffusion: Optimize LingBot-Video modulation kernel, RoPE caching, and offload prefetch](https://github.com/sgl-project/sglang/pull/60009) | 0.69 | — | 3 |  |
+| 62 | SGLang | 新 PR | [[Feat] [Intel] GLM-5.3-Flash: [4/N] Add mHC CPU kernels](https://github.com/sgl-project/sglang/pull/60044) | 0.69 | — | 3 |  |
+| 63 | SGLang | 新 PR | [[Perf] multimodal: Overlap token-space prompt tokenization with media loading](https://github.com/sgl-project/sglang/pull/60167) | 0.69 | — | 3 |  |
+| 64 | SGLang | 新 PR | [[Perf] [NVIDIA] dsa: Reuse Prims-TS workspace across prepared batch sizes](https://github.com/sgl-project/sglang/pull/60029) | 0.69 | — | 1 |  |
+| 65 | PyTorch | 新 PR | [[inductor] lowerings accept SymInts args for tensor add/sub](https://github.com/pytorch/pytorch/pull/210486) | 0.69 | — | 3 |  |
+| 66 | vLLM | 新 PR | [[Linear][OOT] Support prepend and backend membership in register_linear_kernel](https://github.com/vllm-project/vllm/pull/76264) | 0.69 | — | 3 |  |
+| 67 | SGLang | 新 PR | [[Perf] [NVIDIA] gdn: Add SM90 low-rank W=4 Tensor Core Triton kernel for read-only / ReplaySSM verify](https://github.com/sgl-project/sglang/pull/60074) | 0.68 | — | 3 |  |
+| 68 | SGLang | 新 PR | [[Perf] [AMD] dsa: Optimize gfx950 DCP8 decode (merged q_b+wq_b, mla_v_absorb)](https://github.com/sgl-project/sglang/pull/60241) | 0.68 | — | 3 |  |
+| 69 | vLLM | 新 PR | [[Rust Frontend] Add embeddings to text and API layers](https://github.com/vllm-project/vllm/pull/76142) | 0.68 | — | 2 |  |
+| 70 | vLLM | 新 PR | [[Quantization][Humming] Support QuantizedActivation fusion for Humming linears and Qwen3.5 norms](https://github.com/vllm-project/vllm/pull/76110) | 0.68 | 0.60 | 9 |  |
+| 71 | DeepSeek | 新 PR | [feat(kvcache): support NVIDIA GPUDirect RDMA in the native SDK](https://github.com/deepseek-ai/3FS/pull/509) | 0.68 | 0.80 | 0 |  |
+| 72 | SGLang | 新 PR | [[Perf] [CPU] cpu-kernels: Unify fast FP8-to-BF16 conversion and optimize exact LUT path](https://github.com/sgl-project/sglang/pull/60220) | 0.68 | — | 2 |  |
+| 73 | Mooncake | 新 PR | [[Perf][Store-RS] Use bounded backoff for transfer completion polling](https://github.com/kvcache-ai/Mooncake/pull/6699) | 0.68 | — | 4 |  |
+| 74 | SGLang | 新 PR | [[Feat] [Intel] muse_glimmer: Enable Muse-Glimmer-1.5-30B (BF16/INT4) on Intel Xeon and BMG](https://github.com/sgl-project/sglang/pull/60105) | 0.67 | 0.60 | 7 |  |
+| 75 | vLLM | 新 PR | [[Feature]Expert-wise MoE offloading on NVLink-C2C coherent systems (GH200 / GB200) with NUMA-placed expert tensors](https://github.com/vllm-project/vllm/pull/76444) | 0.67 | — | 2 |  |
+| 76 | SGLang | 新 PR | [[Perf] pp/spec: Eliminate per-step CPU seq_lens syncs and use async D2H for relayed accept](https://github.com/sgl-project/sglang/pull/60000) | 0.67 | — | 2 |  |
+| 77 | SGLang | 新 PR | [[Perf] [AMD] dsv4: Fused MegaMoE router front and shared expert inside MegaMoE for DEP8 on gfx950](https://github.com/sgl-project/sglang/pull/60068) | 0.67 | — | 2 |  |
+| 78 | SGLang | 新 PR | [[Perf] [AMD] dsv4: gfx950 attention-block fast paths and tuned wqkv_a / o_proj GEMMs](https://github.com/sgl-project/sglang/pull/60069) | 0.67 | — | 2 |  |
+| 79 | SGLang | 新 PR | [[Perf] [NPU] moe: Use MXFP8 DeepEP low-latency dispatch dtype on Ascend 950](https://github.com/sgl-project/sglang/pull/60200) | 0.67 | — | 2 |  |
+| 80 | SGLang | 新 PR | [[Perf] [NPU] kernels: Add state-contiguous KDA decode tile orientation for Ascend 950](https://github.com/sgl-project/sglang/pull/60202) | 0.67 | — | 2 |  |
+| 81 | SGLang | 新 PR | [[Perf] [NPU] glm5: Overlap NoPE-MLA prep with DSA indexer on alt stream on Ascend 950](https://github.com/sgl-project/sglang/pull/60204) | 0.67 | — | 2 |  |
+| 82 | SGLang | 新 PR | [[Feat] [AMD] mega_moe: MegaMoE on gfx942 via aiter MegaMoE Gfx942 Fp8 for Qwen3 / Qwen3.5 / Qwen3-Next](https://github.com/sgl-project/sglang/pull/60211) | 0.67 | — | 2 |  |
+| 83 | SGLang | 新 PR | [[Perf] multimodal: Enable frame-group video encoding for Qwen3.5 and Qwen3-VL-MoE](https://github.com/sgl-project/sglang/pull/60219) | 0.67 | — | 2 |  |
+| 84 | verl | 新 PR | [[trainer, reward] feat: filter prompt groups after external reward failures](https://github.com/verl-project/verl/pull/9389) | 0.67 | — | 3 |  |
+| 85 | vLLM | 新 PR | [[Perf][Kernel] LUT-B SM107: relinquish the TMEM allocation permit right after alloc](https://github.com/vllm-project/vllm/pull/76255) | 0.67 | 0.60 | 5 |  |
+| 86 | SGLang | 新 PR | [[Feat] [Intel] GLM-5.3-Flash: [5/N] Support KDA prefill and optimize GDN/KDA on CPU](https://github.com/sgl-project/sglang/pull/60096) | 0.67 | 0.60 | 4 |  |
+| 87 | Megatron-LM | 新 PR | [perf(fusions): vectorize grad scaling, zero counting, and mixed-dtype GTP wgrad adds](https://github.com/NVIDIA/Megatron-LM/pull/10920) | 0.67 | — | 14 |  |
+| 88 | PyTorch | 新 PR | [Add deterministic CUDA backward for linear1d interpolation](https://github.com/pytorch/pytorch/pull/210572) | 0.67 | — | 2 |  |
+| 89 | NIXL | 新 PR | [feat(gpu): Add UCX PUT context submission](https://github.com/ai-dynamo/nixl/pull/2993) | 0.66 | — | 3 |  |
+| 90 | NIXL | 新 PR | [gpunetio: Add port_num and opt-in gid_index=auto RoCE v2 discovery](https://github.com/ai-dynamo/nixl/pull/3013) | 0.66 | — | 3 |  |
+| 91 | SGLang | 新 PR | [[Perf] hicache: Trim host-only Full KV leaves by page shortfall in place](https://github.com/sgl-project/sglang/pull/60103) | 0.66 | — | 1 |  |
+| 92 | PyTorch | 新 PR | [[Windows][CPU] Enable AVX2 and AVX512 SIMD horizontal reductions on MSVC](https://github.com/pytorch/pytorch/pull/210567) | 0.66 | — | 1 |  |
+| 93 | PyTorch | 新 PR | [[xpu] Support allocator config per_process_memory_fraction on XPU](https://github.com/pytorch/pytorch/pull/210580) | 0.66 | — | 1 |  |
+| 94 | vLLM | 新 PR | [[Model] Enable EPLB for Mistral 5 with MTP](https://github.com/vllm-project/vllm/pull/76062) | 0.66 | — | 1 |  |
+| 95 | vLLM | 新 PR | [[ROCm][Inkling2] Enable Inkling2-Small on gfx1250](https://github.com/vllm-project/vllm/pull/76071) | 0.66 | — | 1 |  |
+| 96 | vLLM | 新 PR | [[Perf][Core] Skip all-idle DP dummy batches and pipeline async dummy execution](https://github.com/vllm-project/vllm/pull/76088) | 0.66 | — | 1 |  |
+| 97 | vLLM | 新 PR | [[Perf][Frontend][MM] Use bounded CPU thread budget for online multimodal preprocessing](https://github.com/vllm-project/vllm/pull/76160) | 0.66 | — | 1 |  |
+| 98 | vLLM | 新 PR | [[Perf][GDN] Lazily materialize Triton conv1d metadata and precompute FlashInfer prefill indices](https://github.com/vllm-project/vllm/pull/76259) | 0.66 | — | 1 |  |
+| 99 | vLLM | 新 PR | [[Perf][KV Connector] Batch HF3FS gather and scatter](https://github.com/vllm-project/vllm/pull/76301) | 0.66 | — | 1 |  |
+| 100 | SGLang | 新 PR | [[Perf] llava: Support ViT CUDA graph for the CLIP vision tower](https://github.com/sgl-project/sglang/pull/59962) | 0.65 | — | 1 |  |
 
 ---
 
-规则分由 Feature 信号、PR 阶段、社区热度、项目优先级、改动范围合成；配置了 LLM 时，对规则分靠前的候选生成中文摘要并用 importance 微调排序。没能用 LLM 的条目自动降级为描述摘录。
+规则分由 Feature 信号、阶段（合入 / Release / 新项目 / 论文 / 新 PR）、社区热度、项目优先级、改动范围合成；配置了 LLM 时，对规则分靠前的候选生成中文摘要并用 importance 微调排序。没能用 LLM 的条目自动降级为描述摘录。
 
-本次生成 LLM 用量：4 次调用 · 输入 7331 tokens · 输出 2283 tokens · 缓存命中 0 次。
+本次生成 LLM 用量：2 次调用 · 输入 3165 tokens · 输出 1070 tokens · 缓存命中 13 次。
 
 自检：`python -m infra_radar digest --day 2026-12-22`；强制重算：加 `--force`。
