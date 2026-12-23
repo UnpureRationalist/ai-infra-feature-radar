@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .config import Config
-from .key_updates import KeyUpdate, KIND_LABELS_ZH
+from .key_updates import KeyUpdate
 from .timeutil import short_time
 from .utils import ensure_dir, log, report_dir_for, write_json, write_text
 

@@ -173,10 +173,19 @@ def _weekly_data(
                 "label": label,
                 "count": len(group),
                 "projects": projects,
-                "updates": sorted(group, key=score, reverse=True)[:3],
+                "updates": sorted(group, key=score, reverse=True)[:8],
             }
         )
     topics.sort(key=lambda item: (-item["count"], -len(item["projects"]), item["label"]))
+    # Keep the weekly page readable: avoid repeating the same representative
+    # update under every broad topic when a topic has other evidence.
+    used_ids: set = set()
+    for topic in topics:
+        unique = [item for item in topic["updates"] if item.get("id") not in used_ids]
+        if not unique:
+            unique = topic["updates"]
+        topic["updates"] = unique[:3]
+        used_ids.update(item.get("id") for item in topic["updates"])
 
     landed = sorted([item for item in items if item.get("status") == "landed"], key=score, reverse=True)
     progress = sorted([item for item in items if item.get("status") == "in_progress"], key=score, reverse=True)
@@ -322,6 +331,9 @@ def build_site(
 
     weekly = _weekly_data(reports_dir, entries)
     weekly_url = ""
+    weekly_dir = out_dir / "weekly"
+    if weekly_dir.exists():
+        shutil.rmtree(weekly_dir)
     if weekly:
         weekly_dir = ensure_dir(out_dir / "weekly")
         write_text(
