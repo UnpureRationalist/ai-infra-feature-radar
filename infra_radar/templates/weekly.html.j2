@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本周趋势观察 · {{ site_name }}</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.68;font-size:15.5px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent)}
+  .page{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+  .topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+  .hero{padding:8px 0 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:42px;line-height:1.1;margin:8px 0 6px;letter-spacing:-.02em;font-weight:780}
+  .sub{font-size:14px;color:var(--muted);margin:0}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px}
+  .stat b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted)}
+  h2.section{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:36px 0 14px;font-weight:750;display:flex;align-items:center;gap:12px}
+  h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+  .theme{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 20px;margin-bottom:14px}
+  .theme-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .theme-label{display:inline-block;padding:2px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;
+    font-size:11.5px;font-weight:700}
+  .theme-count{font-size:12px;color:var(--muted)}
+  .theme-count b{color:var(--ink-2)}
+  .theme-item{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .theme-item:last-child{border-bottom:none}
+  .theme-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .theme-title a{color:var(--ink);border-bottom:none}
+  .theme-title a:hover{color:var(--accent)}
+  .theme-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .theme-summary{font-size:13px;color:var(--ink-2);margin:3px 0 0}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .list-item{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+  .list-item:last-child{border-bottom:none}
+  .list-day{font-size:12px;color:var(--muted);width:44px;flex:none;font-variant-numeric:tabular-nums}
+  .list-main{flex:1;min-width:0}
+  .list-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .list-title a{color:var(--ink);border-bottom:none}
+  .list-title a:hover{color:var(--accent)}
+  .list-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{padding:28px 15px 60px}h1{font-size:32px}.stats{gap:15px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="backhome" href="../">← 返回首页</a>
+    {% if report_url %}<a class="backhome" href="{{ report_url }}">查看最新日报 →</a>{% endif %}
+  </div>
+  <header class="hero">
+    <div class="kicker">{{ site_name }}</div>
+    <h1>本周趋势观察</h1>
+    <p class="sub">{{ weekly.start_day }} ～ {{ weekly.end_day }} · 最近 {{ weekly.days }} 期日报的滚动聚合</p>
+    <div class="stats">
+      <div class="stat"><b>{{ weekly.updates }}</b><span>关键动态</span></div>
+      <div class="stat"><b>{{ weekly.landed }}</b><span>已落地</span></div>
+      <div class="stat"><b>{{ weekly.in_progress }}</b><span>在途</span></div>
+      <div class="stat"><b>{{ weekly.projects }}</b><span>项目</span></div>
+    </div>
+    <p class="note">趋势主题 = 关键动态的话题标签在本周重复出现；只展示出现 2 次及以上的主题。</p>
+  </header>
+
+  <h2 class="section">趋势主题</h2>
+  {% if weekly.topics %}
+  {% for topic in weekly.topics %}
+  <article class="theme">
+    <div class="theme-head">
+      <span class="theme-label">{{ topic.label }}</span>
+      <span class="theme-count"><b>{{ topic.count }}</b> 条动态 · {{ topic.projects|length }} 个项目</span>
+    </div>
+    {% for item in topic.updates %}
+    <div class="theme-item">
+      <div class="theme-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+      <div class="theme-meta">{{ item.day[5:] }} · {{ item.repo_label }}{% if item.context %} · {{ item.context }}{% endif %} · {{ item.kind_label }} · {{ item.status_label }}</div>
+      {% if item.summary_zh %}<p class="theme-summary">{{ item.summary_zh }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </article>
+  {% endfor %}
+  {% else %}
+  <p class="empty">本周还没有重复出现的主题标签。可以先看下方本周已落地和在途列表。</p>
+  {% endif %}
+
+  <h2 class="section">本周在途</h2>
+  {% if weekly.in_progress_updates %}
+  <div class="list">
+    {% for item in weekly.in_progress_updates %}
+    <div class="list-item">
+      <div class="list-day">{{ item.day[5:] }}</div>
+      <div class="list-main">
+        <div class="list-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+        <div class="list-meta">{{ item.repo_label }}{% if item.context %} · {{ item.context }}{% endif %} · {{ item.kind_label }} · 在途</div>
+        {% if item.summary_zh %}<div class="list-meta">{{ item.summary_zh }}</div>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">本周没有在途关键动态。</p>
+  {% endif %}
+
+  <h2 class="section">本周已落地</h2>
+  {% if weekly.landed_updates %}
+  <div class="list">
+    {% for item in weekly.landed_updates %}
+    <div class="list-item">
+      <div class="list-day">{{ item.day[5:] }}</div>
+      <div class="list-main">
+        <div class="list-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+        <div class="list-meta">{{ item.repo_label }}{% if item.context %} · {{ item.context }}{% endif %} · {{ item.kind_label }} · 已落地</div>
+        {% if item.summary_zh %}<div class="list-meta">{{ item.summary_zh }}</div>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">本周没有已落地的关键动态。</p>
+  {% endif %}
+
+  <footer>
+    <p>本周趋势观察由最近 {{ weekly.days }} 期日报的关键动态自动聚合；完整证据见各日“全部关键动态”。</p>
+    <p>{{ site_name }}{% if tagline %} · {{ tagline }}{% endif %}</p>
+    {% if repo_url %}<p><a href="{{ repo_url }}" target="_blank" rel="noopener">{{ repo_url }}</a></p>{% endif %}
+  </footer>
+</div>
+<script src="../backtotop.js" defer></script>
+</body>
+</html>

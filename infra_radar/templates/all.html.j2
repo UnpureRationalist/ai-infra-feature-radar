@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ day }} · 全部关键动态 · {{ product }}</title>
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --blue:#1d4ed8; --green:#047857; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.65;font-size:15px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent)}
+  .page{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+  .topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+  .hero{padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:38px;line-height:1.12;margin:8px 0 4px;letter-spacing:-.02em;font-weight:780}
+  .sub{font-size:14px;color:var(--muted);margin:0}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+  .stat b{display:block;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted)}
+  .filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;margin-bottom:14px}
+  .filterbar input,.filterbar select{border:1px solid var(--line);border-radius:8px;background:#fbfaf7;color:var(--ink);
+    padding:7px 10px;font:inherit;font-size:12.5px;min-height:34px}
+  .filterbar input{flex:1;min-width:170px}
+  .filterbar select{max-width:170px}
+  .filter-btn{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-2);font:inherit;
+    font-size:12px;padding:5px 10px;cursor:pointer}
+  .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .audit-item{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:11px}
+  .audit-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .rank{font-weight:750;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;font-weight:650}
+  .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
+  .kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe7;color:var(--ink-2)}
+  .kind.release,.kind.new_repo{background:#e7f6ee;color:#047857}
+  .kind.paper,.kind.model_support{background:#eef2ff;color:#3730a3}
+  .kind.feature{background:#fff1df;color:#b45309}
+  .kind.performance{background:#e6f5f3;color:#0f5f58}
+  .status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650}
+  .status.landed{background:#e7f6ee;color:#047857}
+  .status.in_progress{background:#fff1df;color:#b45309}
+  .major{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650;background:#fef3c7;color:#92400e}
+  .audit-title{font-size:16.5px;font-weight:700;line-height:1.45;margin:8px 0 3px}
+  .audit-title a{color:var(--ink);border-bottom:none}
+  .audit-title a:hover{color:var(--accent)}
+  .audit-summary{font-size:13.5px;color:var(--ink-2);margin:0}
+  .audit-why{font-size:13px;color:var(--muted);margin:4px 0 0}
+  details.evidence{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+  details.evidence summary{cursor:pointer;font-weight:650}
+  details.evidence ul{margin:6px 0 0;padding-left:18px}
+  details.evidence li{margin:3px 0}
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{padding:28px 15px 60px}h1{font-size:30px}.filterbar select{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="backhome" href="../../../../">← 返回首页</a>
+    <a class="backhome" href="brief.html">← 返回今日关键动态</a>
+  </div>
+  <header class="hero">
+    <div class="kicker">{{ product }}</div>
+    <h1>{{ day }} · 全部关键动态</h1>
+    <p class="sub">追踪窗口：{{ window.label }} · 完整 PR / Release / 论文证据在每条动态内</p>
+    <div class="stats">
+      <div class="stat"><b>{{ stats.updates }}</b><span>关键动态</span></div>
+      <div class="stat"><b>{{ stats.landed }}</b><span>已落地</span></div>
+      <div class="stat"><b>{{ stats.in_progress }}</b><span>在途</span></div>
+      <div class="stat"><b>{{ stats.major }}</b><span>重要</span></div>
+    </div>
+  </header>
+
+  <div class="filterbar">
+    <input id="search" type="search" placeholder="搜索标题 / 摘要…" aria-label="搜索">
+    <select id="repoSelect" aria-label="按项目筛选">
+      <option value="">全部项目</option>
+      {% for repo in repos %}
+      {% if repo.label %}<option value="{{ repo.label }}">{{ repo.label }}</option>{% endif %}
+      {% endfor %}
+    </select>
+    <button class="filter-btn active" type="button" data-status="all">全部</button>
+    <button class="filter-btn" type="button" data-status="landed">已落地</button>
+    <button class="filter-btn" type="button" data-status="in_progress">在途</button>
+  </div>
+
+  {% for item in all_updates %}
+  <article class="audit-item" data-repo="{{ item.repo_label }}" data-status="{{ item.status }}" data-title="{{ (item.title ~ ' ' ~ item.summary_zh)|lower }}">
+    <div class="audit-head">
+      <span class="rank">#{{ item.rank }}</span>
+      <span class="repo-badge">{{ item.repo_label }}</span>
+      {% if item.context %}<span class="context-chip">{{ item.context }}</span>{% endif %}
+      <span class="kind {{ item.kind }}">{{ item.kind_label }}</span>
+      <span class="status {{ item.status }}">{{ item.status_label }}</span>
+      {% if item.major %}<span class="major">重要</span>{% endif %}
+      <span>{{ item.member_count }} 条证据</span>
+    </div>
+    <div class="audit-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></div>
+    {% if item.summary_zh %}<p class="audit-summary">{{ item.summary_zh }}</p>{% endif %}
+    {% if item.why_zh %}<p class="audit-why">{{ item.why_zh }}</p>{% endif %}
+    {% if item.evidence %}
+    <details class="evidence">
+      <summary>查看证据：{{ item.evidence|length }} 条</summary>
+      <ul>
+        {% for e in item.evidence %}
+        <li><a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title }}</a> <span>{{ e.event_label }}</span></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </article>
+  {% endfor %}
+  {% if not all_updates %}<p class="empty">没有关键动态。</p>{% endif %}
+
+  <footer>
+    <p>全部关键动态由 PR / Release / 论文 / 新仓库证据聚合而来；日报默认只展示必看和扫一眼，完整审计留在此页。</p>
+    <p><a href="{{ repo_url }}" target="_blank" rel="noopener">{{ repo_url }}</a></p>
+  </footer>
+</div>
+<script src="../../../../backtotop.js" defer></script>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.audit-item'));
+  var search = document.getElementById('search');
+  var repo = document.getElementById('repoSelect');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-status]'));
+  var status = 'all';
+  function apply() {
+    var q = (search && search.value || '').trim().toLowerCase();
+    var r = repo && repo.value || '';
+    items.forEach(function (el) {
+      var ok = (status === 'all' || el.getAttribute('data-status') === status);
+      if (ok && r) ok = el.getAttribute('data-repo') === r;
+      if (ok && q) ok = (el.getAttribute('data-title') || '').indexOf(q) >= 0;
+      el.style.display = ok ? '' : 'none';
+    });
+  }
+  if (search) search.addEventListener('input', apply);
+  if (repo) repo.addEventListener('change', apply);
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      status = button.getAttribute('data-status') || 'all';
+      buttons.forEach(function (b) { b.classList.toggle('active', b === button); });
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>

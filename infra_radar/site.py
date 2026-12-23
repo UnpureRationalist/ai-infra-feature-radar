@@ -65,16 +65,17 @@ def copy_static(out_dir: Path) -> None:
 
 def _fallback_meta_from_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     stats = brief.get("stats", {})
-    items = brief.get("items", [])
+    must = brief.get("must") or brief.get("items") or []
     return {
         "generated_at": stats.get("generated_at", ""),
         "candidates": stats.get("candidates", 0),
         "feature_candidates": stats.get("feature_candidates", 0),
-        "focus_count": stats.get("focus", 0),
-        "proposed_count": stats.get("proposed", 0),
-        "opened_count": stats.get("opened", 0),
-        "merged_count": stats.get("merged", 0),
-        "released_count": stats.get("released", 0),
+        "update_count": stats.get("updates", stats.get("feature_candidates", 0)),
+        "must_count": stats.get("must", stats.get("focus", 0)),
+        "scan_count": stats.get("scan", stats.get("proposed", 0)),
+        "landed_count": stats.get("landed", 0),
+        "in_progress_count": stats.get("in_progress", stats.get("opened", 0)),
+        "major_count": stats.get("major", 0),
         "new_repos_count": stats.get("new_repos", 0),
         "papers_count": stats.get("papers", 0),
         "llm_model": stats.get("llm_model", "heuristic"),
@@ -82,12 +83,11 @@ def _fallback_meta_from_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
             {
                 "rank": item.get("rank"),
                 "repo": item.get("repo_label", ""),
-                "event": item.get("short_event_label", ""),
+                "kind": item.get("kind_label", item.get("short_event_label", "")),
                 "title": item.get("title", ""),
-                "score": item.get("score", {}).get("final", 0.0),
                 "url": item.get("url", ""),
             }
-            for item in items[:3]
+            for item in must[:3]
         ],
     }
 
@@ -138,6 +138,87 @@ def prune_reports(reports_dir: Path, keep_days: int) -> List[str]:
     return removed
 
 
+def _weekly_data(
+    reports_dir: Path,
+    entries: List[Dict[str, Any]],
+    limit: int = 7,
+) -> Optional[Dict[str, Any]]:
+    days = list(entries[:limit])
+    items: List[Dict[str, Any]] = []
+    for entry in days:
+        year, month, day_num = str(entry.get("day", "")).split("-")
+        path = Path(reports_dir) / year / month / day_num / "updates.json"
+        data = read_json(path, {})
+        for item in (data or {}).get("updates") or []:
+            row = dict(item)
+            row["day"] = entry.get("day", "")
+            items.append(row)
+    if not items:
+        return None
+
+    def score(item: Dict[str, Any]) -> float:
+        return float(item.get("final") or 0.0)
+
+    topic_groups: Dict[str, List[Dict[str, Any]]] = {}
+    for item in items:
+        for topic in item.get("topics") or []:
+            topic_groups.setdefault(str(topic), []).append(item)
+    topics = []
+    for label, group in topic_groups.items():
+        if len(group) < 2:
+            continue
+        projects = sorted({str(item.get("repo_label") or "") for item in group if item.get("repo_label")})
+        topics.append(
+            {
+                "label": label,
+                "count": len(group),
+                "projects": projects,
+                "updates": sorted(group, key=score, reverse=True)[:3],
+            }
+        )
+    topics.sort(key=lambda item: (-item["count"], -len(item["projects"]), item["label"]))
+
+    landed = sorted([item for item in items if item.get("status") == "landed"], key=score, reverse=True)
+    progress = sorted([item for item in items if item.get("status") == "in_progress"], key=score, reverse=True)
+    return {
+        "start_day": days[-1].get("day", "") if days else "",
+        "end_day": days[0].get("day", "") if days else "",
+        "days": len(days),
+        "updates": len(items),
+        "landed": len(landed),
+        "in_progress": len(progress),
+        "projects": len({str(item.get("repo_label") or "") for item in items if item.get("repo_label")}),
+        "topics": topics[:5],
+        "landed_updates": landed[:10],
+        "in_progress_updates": progress[:10],
+    }
+
+
+def _render_weekly(
+    weekly: Dict[str, Any],
+    site_name: str,
+    tagline: str,
+    repo_url: str,
+    latest: Optional[Dict[str, Any]] = None,
+) -> str:
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATE_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+    report_url = ""
+    if latest:
+        report_url = "../" + str(latest.get("url") or "")
+    return env.get_template("weekly.html.j2").render(
+        weekly=weekly,
+        site_name=site_name,
+        tagline=tagline,
+        repo_url=repo_url,
+        report_url=report_url,
+    )
+
+
 def _render_index(
     entries: List[Dict[str, Any]],
     site_name: str,
@@ -148,6 +229,7 @@ def _render_index(
     total_pages: int = 1,
     root_prefix: str = "",
     repo_labels: Optional[List[str]] = None,
+    weekly_url: str = "",
 ) -> str:
     if latest is None and entries:
         latest = entries[0]
@@ -178,6 +260,7 @@ def _render_index(
         prev_url=prev_url,
         next_url=next_url,
         repo_labels=repo_labels or [],
+        weekly_url=weekly_url,
     )
 
 
@@ -209,6 +292,10 @@ def build_site(
         dest = ensure_dir(out_reports / year / month / day_num)
         html = _prepare_report_html((report_dir / "brief.html").read_text(encoding="utf-8"))
         write_text(dest / "brief.html", html)
+        all_source = report_dir / "all.html"
+        if all_source.is_file():
+            all_html = _prepare_report_html(all_source.read_text(encoding="utf-8"))
+            write_text(dest / "all.html", all_html)
         meta["url"] = "reports/%s/%s/%s/brief.html" % (year, month, day_num)
         entries.append(meta)
 
@@ -233,6 +320,16 @@ def build_site(
             if label and label not in repo_labels:
                 repo_labels.append(label)
 
+    weekly = _weekly_data(reports_dir, entries)
+    weekly_url = ""
+    if weekly:
+        weekly_dir = ensure_dir(out_dir / "weekly")
+        write_text(
+            weekly_dir / "index.html",
+            _render_weekly(weekly, site_name, tagline, repo_url, latest=latest),
+        )
+        weekly_url = "weekly/index.html"
+
     pages_dir = out_dir / "page"
     if pages_dir.exists():
         shutil.rmtree(pages_dir)
@@ -250,6 +347,7 @@ def build_site(
             total_pages=total_pages,
             root_prefix=root_prefix,
             repo_labels=repo_labels,
+            weekly_url=weekly_url,
         )
         if page_no == 1:
             write_text(out_dir / "index.html", html)

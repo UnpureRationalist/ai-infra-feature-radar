@@ -14,15 +14,16 @@ from .fetch_github import (
     refresh_repo_stats,
     score_initial,
 )
-from .llm import build_client
-from .scoring import (
-    assign_sections,
-    choose_llm_candidates,
+from .key_updates import (
+    build_updates,
+    choose_updates_for_llm,
     finalize_score,
-    heuristic_score,
+    select_daily,
 )
-from .summarize import fill_fallback_summaries, summarize_with_llm
+from .llm import build_client
+from .scoring import heuristic_score
 from .timeutil import now_local, report_window, resolve_report_day
+from .update_summarize import summarize_updates_with_llm
 from .utils import log, read_json, report_dir_for, shift_day
 from .report import build_brief, write_report
 
@@ -31,8 +32,10 @@ def report_paths(cfg: Config, day: str) -> Dict[str, str]:
     report_dir = report_dir_for(cfg.reports_dir, day)
     return {
         "html": str(report_dir / "brief.html"),
+        "all": str(report_dir / "all.html"),
         "md": str(report_dir / "brief.md"),
         "json": str(report_dir / "brief.json"),
+        "updates": str(report_dir / "updates.json"),
         "meta": str(report_dir / "meta.json"),
     }
 
@@ -69,8 +72,9 @@ def _skip_result(day: str, reason: str, cfg: Config, meta: Dict[str, Any]) -> Di
         "reason": reason,
         "paths": report_paths(cfg, day),
         "meta": meta,
-        "focus": [],
-        "proposed": [],
+        "must": [],
+        "scan": [],
+        "deepseek": [],
     }
 
 
@@ -143,32 +147,44 @@ def run_digest(
         for change in feature_changes:
             heuristic_score(change, cfg)
 
+    updates = build_updates(feature_changes)
+    if not updates:
+        meta["staged"] = "no_key_updates"
+        log("%s 窗口内没有可聚合的关键动态，跳过" % day)
+        return _skip_result(day, "no_updates", cfg, meta)
+
     llm_summary = {"llm_items": 0, "cache_hits": 0, "failed": 0}
     used_llm_model = "heuristic"
     if llm_available:
-        candidates = choose_llm_candidates(feature_changes, cfg)
+        candidates = choose_updates_for_llm(updates, cfg)
         if llm_top is not None:
             candidates = candidates[: max(0, int(llm_top))]
-        llm_summary = summarize_with_llm(cfg, llm, candidates)
+        llm_summary = summarize_updates_with_llm(cfg, llm, candidates)
         if llm_summary.get("llm_items"):
             used_llm_model = llm.model_for("summary")
 
-    for change in feature_changes:
-        finalize_score(change, cfg)
-    fill_fallback_summaries(feature_changes)
-
-    focus, proposed, table, ranked = assign_sections(feature_changes, cfg)
-    refresh_repo_stats(repo_stats, ranked)
+    for update in updates:
+        finalize_score(update, cfg)
+    daily = select_daily(updates, cfg)
+    ranked = daily["ranked"]
+    refresh_repo_stats(repo_stats, feature_changes)
 
     llm_calls = llm.calls if llm else 0
     meta.update(
         {
             "feature_candidates": len(feature_changes),
-            "merged": len([c for c in ranked if c.event == "merged"]),
-            "released": len([c for c in ranked if c.event == "released"]),
-            "opened": len([c for c in ranked if c.event == "opened"]),
-            "new_repos": len([c for c in ranked if c.event == "new_repo"]),
-            "papers": len([c for c in ranked if c.event == "paper"]),
+            "updates": len(ranked),
+            "must": len(daily["must"]),
+            "scan": len(daily["scan"]),
+            "deepseek": int(sum(len(t.get("updates") or []) for t in daily["tracks"])),
+            "landed_updates": len(daily["landed"]),
+            "in_progress_updates": len(daily["in_progress"]),
+            "major_updates": len([u for u in ranked if u.major]),
+            "merged": len([c for c in feature_changes if c.event == "merged"]),
+            "released": len([c for c in feature_changes if c.event == "released"]),
+            "opened": len([c for c in feature_changes if c.event == "opened"]),
+            "new_repos": len([c for c in feature_changes if c.event == "new_repo"]),
+            "papers": len([c for c in feature_changes if c.event == "paper"]),
             "llm_used": bool(llm_available),
             "llm_model": used_llm_model,
             "llm_calls": llm_calls,
@@ -183,7 +199,7 @@ def run_digest(
     )
     if llm_available:
         log(
-            "LLM：%s 次调用，摘要 %s 条，输入 %s / 输出 %s tokens，缓存命中 %s"
+            "LLM：%s 次调用，关键动态 %s 条，输入 %s / 输出 %s tokens，缓存命中 %s"
             % (
                 llm_calls,
                 llm_summary.get("llm_items", 0),
@@ -193,17 +209,16 @@ def run_digest(
             )
         )
 
-    brief = build_brief(day, cfg, window, focus, proposed, ranked, repo_stats, meta)
+    brief = build_brief(day, cfg, window, daily, repo_stats, meta)
     paths = write_report(day, cfg, brief)
-    landed_total = meta["merged"] + meta["released"] + meta["new_repos"] + meta["papers"]
     log(
-        "完成：候选 %s 条，已落地/发布 %s 条（含新项目 %s / 论文 %s），新提案 %s 条（%ss）"
+        "完成：关键动态 %s 条（必看 %s / 扫一眼 %s / 在途 %s），LLM 摘要 %s 条（%ss）"
         % (
-            meta["feature_candidates"],
-            landed_total,
-            meta["new_repos"],
-            meta["papers"],
-            meta["opened"],
+            meta["updates"],
+            meta["must"],
+            meta["scan"],
+            meta["in_progress_updates"],
+            meta["llm_items"],
             meta["elapsed_sec"],
         )
     )
@@ -213,26 +228,36 @@ def run_digest(
         "window": window["label"],
         "paths": {k: str(v) for k, v in paths.items()},
         "meta": meta,
-        "focus": [
+        "must": [
             {
-                "rank": c.rank,
-                "title": c.title,
-                "url": c.url,
-                "repo": c.repo_label,
-                "event": c.event_label,
-                "score": round(c.final, 3),
+                "rank": u.rank,
+                "title": u.title,
+                "repo": u.repo_label,
+                "kind": u.kind_label,
+                "score": round(u.final, 3),
             }
-            for c in focus
+            for u in daily["must"]
         ],
-        "proposed": [
+        "scan": [
             {
-                "rank": c.rank,
-                "title": c.title,
-                "url": c.url,
-                "repo": c.repo_label,
-                "score": round(c.final, 3),
+                "rank": u.rank,
+                "title": u.title,
+                "repo": u.repo_label,
+                "kind": u.kind_label,
+                "score": round(u.final, 3),
             }
-            for c in proposed
+            for u in daily["scan"]
+        ],
+        "deepseek": [
+            {
+                "title": u.title,
+                "repo": u.repo_label,
+                "context": u.context,
+                "kind": u.kind_label,
+            }
+            for t in daily["tracks"]
+            if t.get("label") == "DeepSeek"
+            for u in t.get("updates") or []
         ],
     }
 

@@ -77,6 +77,7 @@
       {% if latest %}
       <a class="btn primary" href="{{ root_prefix }}{{ latest.url }}">阅读最新一期 · {{ latest.day }}</a>
       {% endif %}
+      {% if weekly_url %}<a class="btn" href="{{ root_prefix }}{{ weekly_url }}">本周趋势观察</a>{% endif %}
       {% if repo_url %}<a class="btn" href="{{ repo_url }}" target="_blank" rel="noopener">GitHub 仓库</a>{% endif %}
     </div>
     <p class="meta">每天 10:00（北京时间）自动抓取 · 覆盖 {{ repo_labels|join(' / ') }} · 规则筛选 + LLM 中文摘要</p>
@@ -92,24 +93,21 @@
     </div>
     <div class="main">
       <div class="stats">
-        <span><b>{{ entry.feature_candidates }}</b> 追踪候选</span>
-        <span><b>{{ entry.merged_count }}</b> 已合入</span>
-        <span><b>{{ entry.released_count }}</b> 发布</span>
-        <span><b>{{ entry.opened_count or entry.proposed_count }}</b> 新 PR</span>
-        {% if entry.new_repos_count %}<span><b>{{ entry.new_repos_count }}</b> 新项目</span>{% endif %}
-        {% if entry.papers_count %}<span><b>{{ entry.papers_count }}</b> 论文</span>{% endif %}
+        <span><b>{{ entry.must_count if entry.must_count is defined else entry.focus_count }}</b> 今日必看</span>
+        <span><b>{{ entry.update_count if entry.update_count is defined else entry.feature_candidates }}</b> 关键动态</span>
+        <span><b>{{ entry.landed_count if entry.landed_count is defined else (entry.merged_count + entry.released_count) }}</b> 已落地</span>
+        <span><b>{{ entry.in_progress_count if entry.in_progress_count is defined else entry.opened_count }}</b> 在途</span>
         {% if entry.llm_model and entry.llm_model != 'heuristic' %}<span>LLM 摘要</span>{% endif %}
       </div>
       <ol class="top">
         {% for item in entry.top[:3] %}
         <li>
-          <span class="score">{{ '%.2f'|format(item.score) }}</span>
-          <span class="badge">{{ item.event }}</span>
+          <span class="badge">{{ item.kind if item.kind is defined else item.event }}</span>
           <span class="t">{{ item.title }}</span>
         </li>
         {% endfor %}
       </ol>
-      <a class="more" href="{{ root_prefix }}{{ entry.url }}">查看当日追踪 →</a>
+      <a class="more" href="{{ root_prefix }}{{ entry.url }}">查看当日关键动态 →</a>
     </div>
   </article>
   {% endfor %}
@@ -127,7 +125,7 @@
   {% endif %}
 
   <footer>
-    <p><b>{{ site_name }}</b>：追踪 AI Infra 开源项目的新 feature 与 MR；DeepSeek 同时跟踪新开源项目、论文和 Release。所有条目保留原始链接。</p>
+    <p><b>{{ site_name }}</b>：把相关 PR / Release / 论文聚合成关键动态。日报只保留今日必看和值得扫一眼，完整证据与在途 PR 在独立页面；DeepSeek 单独跟踪新开源项目、论文和 Release。</p>
     <p>本页由 GitHub Actions 每天自动更新{% if repo_url %} · <a href="{{ repo_url }}" target="_blank" rel="noopener">{{ repo_url }}</a>{% endif %}</p>
   </footer>
 </div>

@@ -59,9 +59,9 @@ def cmd_digest(args: argparse.Namespace, cfg: Config) -> int:
         elif reason == "no_changes":
             print()
             print(f"=== {result['day']} 窗口内没有 PR / Release，跳过 ===")
-        elif reason == "no_features":
+        elif reason == "no_updates":
             print()
-            print(f"=== {result['day']} 没有可追踪候选，跳过 ===")
+            print(f"=== {result['day']} 没有可聚合的关键动态，跳过 ===")
         else:
             print()
             print(f"=== {result['day']} 跳过：{reason} ===")
@@ -69,32 +69,33 @@ def cmd_digest(args: argparse.Namespace, cfg: Config) -> int:
 
     meta = result["meta"]
     print()
-    print(f"=== {result['day']} · Infra Feature Radar ===")
+    print(f"=== {result['day']} · Infra Feature Radar · 今日关键动态 ===")
     print(f"窗口：{result['window']}")
-    landed_total = (
-        int(meta.get("merged", 0) or 0)
-        + int(meta.get("released", 0) or 0)
-        + int(meta.get("new_repos", 0) or 0)
-        + int(meta.get("papers", 0) or 0)
-    )
     print(
-        f"扫描 PR {meta.get('prs_in_window', 0)} · Release {meta.get('releases_in_window', 0)} · "
-        f"新项目 {meta.get('new_repos_in_window', 0)} · 论文 {meta.get('papers_in_window', 0)} · "
-        f"候选 {meta.get('feature_candidates', 0)} · 已落地/发布 {landed_total} · "
-        f"新提案 {meta.get('opened', 0)} · 耗时 {meta.get('elapsed_sec', 0)}s · 模型 {meta.get('llm_model')}"
+        f"扫描 PR {meta.get('prs_in_window', 0)} / Release {meta.get('releases_in_window', 0)} / "
+        f"新项目 {meta.get('new_repos_in_window', 0)} / 论文 {meta.get('papers_in_window', 0)} · "
+        f"关键动态 {meta.get('updates', 0)} · 必看 {meta.get('must', 0)} · 扫一眼 {meta.get('scan', 0)} · "
+        f"在途 {meta.get('in_progress_updates', 0)} · 耗时 {meta.get('elapsed_sec', 0)}s · 模型 {meta.get('llm_model')}"
     )
     print()
-    if result["focus"]:
-        print("  已落地 / 新发布：")
-        for item in result["focus"]:
-            print(f"  {item['rank']:>2}. [{item['score']:.2f}] {item['repo']} · {item['event']} · {item['title']}")
-    if result["proposed"]:
+    if result["must"]:
+        print("  今日必看：")
+        for item in result["must"]:
+            print(f"  {item['rank']:>2}. {item['repo']} · {item['kind']} · {item['title']}")
+    if result["scan"]:
         print()
-        print("  新提案：")
-        for idx, item in enumerate(result["proposed"], 1):
-            print(f"  {idx:>2}. [{item['score']:.2f}] {item['repo']} · {item['title']}")
+        print("  值得扫一眼：")
+        for item in result["scan"]:
+            print(f"  {item['rank']:>2}. {item['repo']} · {item['title']}")
+    if result["deepseek"]:
+        print()
+        print("  DeepSeek 动态：")
+        for item in result["deepseek"]:
+            context = f"[{item['context']}] " if item.get("context") else ""
+            print(f"  - {context}{item['kind']} · {item['title']}")
     print()
-    print(f"HTML 报告：{result['paths']['html']}")
+    print(f"HTML 日报：{result['paths']['html']}")
+    print(f"全部关键动态：{result['paths']['all']}")
     print(f"JSON 数据：{result['paths']['json']}")
     if args.open or cfg.p("report.open_after", False):
         _open_path(result["paths"]["html"])
@@ -190,7 +191,7 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--offline", action="store_true", help="只用本地 GitHub 缓存")
     d.add_argument("--force", action="store_true", help="忽略已有日报并重新抓取 GitHub")
     d.add_argument("--no-llm", action="store_true", help="只用规则排序与描述摘录")
-    d.add_argument("--top", type=int, help="送给 LLM 的候选条数上限")
+    d.add_argument("--top", type=int, help="送给 LLM 精评的关键动态数上限")
     d.add_argument("--json", action="store_true", help="输出 JSON（给 agent 用）")
     d.add_argument("--open", action="store_true", help="生成后打开 HTML")
 

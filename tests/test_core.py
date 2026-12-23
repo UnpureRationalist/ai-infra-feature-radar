@@ -14,14 +14,20 @@ from infra_radar.classify import detect_feature
 from infra_radar.config import Config, DEFAULTS
 from infra_radar.fetch_arxiv import fetch_candidates as fetch_arxiv_candidates
 from infra_radar.fetch_github import apply_feature_filter, fetch_candidates, refresh_repo_stats
+from infra_radar.key_updates import (
+    build_updates,
+    finalize_score as finalize_update_score,
+    select_daily,
+)
 from infra_radar.llm_cache import LLMCache
 from infra_radar.models import Change
 from infra_radar.pipeline import existing_report_meta, run_digest
 from infra_radar.report import build_brief, render_html, write_report
 from infra_radar.scoring import assign_sections, choose_llm_candidates, finalize_score, heuristic_score
 from infra_radar.site import build_site
-from infra_radar.summarize import fill_fallback_summaries, summarize_with_llm
+from infra_radar.summarize import summarize_with_llm
 from infra_radar.timeutil import report_window, resolve_report_day
+from infra_radar.update_summarize import summarize_updates_with_llm
 
 REPO = {"full_name": "vllm-project/vllm", "label": "vLLM", "priority": 1.0}
 
@@ -216,7 +222,10 @@ class FakeLLM:
         self.prompt_tokens += 120
         self.completion_tokens += 60
         content = messages[-1]["content"]
-        payload = json.loads(content.split("请处理以下条目：\n", 1)[1])
+        if "请处理以下关键动态：\n" in content:
+            payload = json.loads(content.split("请处理以下关键动态：\n", 1)[1])
+        else:
+            payload = json.loads(content.split("请处理以下条目：\n", 1)[1])
         return {
             "results": [
                 {
@@ -588,39 +597,118 @@ class ScoringTests(unittest.TestCase):
             self.assertEqual(llm.calls, 1)
 
 
+class KeyUpdateTests(unittest.TestCase):
+    def test_release_groups_linked_prs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            release = Change(
+                id="release:vllm-project/vllm@v1.0.0",
+                repo="vllm-project/vllm",
+                repo_label="vLLM",
+                kind="release",
+                title="v1.0.0",
+                url="https://github.com/vllm-project/vllm/releases/tag/v1.0.0",
+                body="Changelog: https://github.com/vllm-project/vllm/pull/1",
+                state="released",
+                published_at="2026-12-21T03:00:00Z",
+                created_at="2026-12-21T03:00:00Z",
+                event="released",
+                priority=1.0,
+                feature_signal=0.86,
+                feature_reasons=["新版本发布"],
+            )
+            pr1 = make_change(1, "[Feature] Support FP8 KV cache", "merged", labels=["feature"])
+            pr2 = make_change(2, "feat: add speculative decoding", "merged", labels=["feature"])
+            for item in (release, pr1, pr2):
+                heuristic_score(item, cfg)
+            updates = build_updates([release, pr1, pr2])
+            self.assertEqual(len(updates), 2)
+            release_update = [u for u in updates if u.kind == "release"][0]
+            self.assertEqual(release_update.member_count, 2)
+            self.assertEqual(release_update.cluster_rule, "release")
+
+    def test_issue_series_and_model_clusters(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            issue_a = make_change(10, "feat: add issue part a", "merged", labels=["feature"])
+            issue_a.body = "Fixes #42"
+            issue_b = make_change(11, "feat: add issue part b", "merged", labels=["feature"])
+            issue_b.body = "Part of #42"
+            for item in (issue_a, issue_b):
+                heuristic_score(item, cfg)
+            updates = build_updates([issue_a, issue_b])
+            self.assertEqual(len(updates), 1)
+            self.assertEqual(updates[0].cluster_rule, "issue")
+            self.assertEqual(updates[0].member_count, 2)
+
+            stack_a = make_change(20, "[Feat] [Intel] GLM-5.3-Flash: [4/N] Add mHC CPU kernels", "merged", labels=["feature"])
+            stack_b = make_change(21, "[Feat] [Intel] GLM-5.3-Flash: [5/N] Add mHC CPU kernels", "merged", labels=["feature"])
+            model_a = make_change(30, "Add Muse Glimmer 1.5 support", "merged", labels=["feature"])
+            model_b = make_change(31, "Enable Muse Glimmer 1.5 on CPU", "merged", labels=["feature"])
+            for item in (stack_a, stack_b, model_a, model_b):
+                heuristic_score(item, cfg)
+            stack_updates = build_updates([stack_a, stack_b])
+            self.assertEqual(stack_updates[0].cluster_rule, "stack")
+            self.assertEqual(stack_updates[0].member_count, 2)
+            model_updates = build_updates([model_a, model_b])
+            self.assertEqual(model_updates[0].cluster_rule, "model")
+            self.assertEqual(model_updates[0].kind, "model_support")
+
+    def test_daily_budget_and_in_progress(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            changes = [
+                make_change(i, "feat: add feature %s" % i, "merged", labels=["feature"])
+                for i in range(10)
+            ]
+            changes.append(make_change(99, "feat: add proposed feature", "opened", labels=["feature"]))
+            for item in changes:
+                heuristic_score(item, cfg)
+            updates = build_updates(changes)
+            daily = select_daily(updates, cfg)
+            self.assertEqual(len(daily["must"]), 3)
+            self.assertEqual(len(daily["scan"]), 5)
+            self.assertEqual(len(daily["in_progress"]), 1)
+            self.assertTrue(all(update.is_landed for update in daily["must"] + daily["scan"]))
+
+    def test_update_llm_summary_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            change = make_change(1, "feat: add a new scheduler", "merged", labels=["feature"])
+            heuristic_score(change, cfg)
+            updates = build_updates([change])
+            llm = FakeLLM(Path(tmp) / "llm")
+            stats = summarize_updates_with_llm(cfg, llm, updates)
+            self.assertEqual(stats["llm_items"], 1)
+            self.assertEqual(llm.calls, 1)
+            self.assertEqual(updates[0].summary_source, "llm")
+            self.assertTrue(updates[0].summary_zh.startswith("中文摘要"))
+            stats2 = summarize_updates_with_llm(cfg, llm, updates)
+            self.assertEqual(stats2["cache_hits"], 1)
+            self.assertEqual(llm.calls, 1)
+
+
 class ReportAndSiteTests(unittest.TestCase):
-    def _build(self, cfg: Config, day: str, changes):
+    def _brief(self, cfg: Config, day: str, changes, meta=None):
         window = report_window(day, "Asia/Shanghai")
         for change in changes:
-            if not change.heuristic:
-                heuristic_score(change, cfg)
-            finalize_score(change, cfg)
-        fill_fallback_summaries(changes)
-        focus, proposed, table, ranked = assign_sections(changes, cfg)
+            heuristic_score(change, cfg)
+        updates = build_updates(changes)
+        for update in updates:
+            finalize_update_score(update, cfg)
+        daily = select_daily(updates, cfg)
         repo_stats = {
-            "vllm-project/vllm": {
-                "full_name": "vllm-project/vllm",
-                "label": "vLLM",
-                "priority": 1.0,
-                "feature_candidates": len(ranked),
-                "landed": len([c for c in ranked if c.is_landed]),
-                "proposed": len([c for c in ranked if c.is_proposed]),
-                "prs_in_window": len([c for c in ranked if c.kind == "pr"]),
-                "releases_in_window": len([c for c in ranked if c.kind == "release"]),
-            }
+            "vllm-project/vllm": {"full_name": "vllm-project/vllm", "label": "vLLM", "priority": 1.0},
         }
         brief = build_brief(
             day,
             cfg,
             window,
-            focus,
-            proposed,
-            ranked,
+            daily,
             repo_stats,
-            {"candidates": len(ranked), "llm_model": "heuristic"},
+            meta or {"candidates": len(changes), "feature_candidates": len(changes), "llm_model": "heuristic"},
         )
-        write_report(day, cfg, brief)
-        return brief
+        return brief, updates, daily
 
     def test_report_and_site_pagination(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -630,43 +718,42 @@ class ReportAndSiteTests(unittest.TestCase):
                 make_change(2, "feat: add speculative decoding", "opened"),
             ]
             for day in ("2026-12-22", "2026-12-21"):
-                self._build(cfg, day, changes)
+                brief, _updates, _daily = self._brief(cfg, day, changes)
+                write_report(day, cfg, brief)
             out = Path(tmp) / "site"
             entries = build_site(cfg.reports_dir, out, cfg=cfg)
             self.assertEqual(len(entries), 2)
             self.assertTrue((out / "index.html").is_file())
             self.assertTrue((out / "page" / "2" / "index.html").is_file())
-            index = (out / "index.html").read_text(encoding="utf-8")
-            self.assertIn("第 1 / 2 页", index)
+            self.assertIn("第 1 / 2 页", (out / "index.html").read_text(encoding="utf-8"))
+            self.assertIn("本周趋势观察", (out / "index.html").read_text(encoding="utf-8"))
+            self.assertTrue((out / "weekly" / "index.html").is_file())
+            weekly = (out / "weekly" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("本周趋势观察", weekly)
             report = (out / "reports" / "2026" / "12" / "22" / "brief.html").read_text(encoding="utf-8")
+            self.assertIn("今日", report)
+            self.assertIn("关键动态", report)
+            self.assertIn("查看全部", report)
             self.assertIn("backtotop.js", report)
             self.assertIn("返回首页", report)
-            self.assertIn("已合入", report)
+            all_page = (out / "reports" / "2026" / "12" / "22" / "all.html").read_text(encoding="utf-8")
+            self.assertIn("全部关键动态", all_page)
+            self.assertIn("返回今日关键动态", all_page)
             self.assertTrue((out / "favicon.svg").is_file())
             self.assertTrue((out / "backtotop.js").is_file())
 
-    def test_brief_keeps_ranked_count_beyond_table_cap(self):
+    def test_all_page_keeps_all_updates(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = make_config(tmp)
-            cfg.set("scoring.top_table_rows", 100)
-            changes = [make_change(i, "feat: add feature %s" % i, "opened") for i in range(120)]
-            for change in changes:
-                heuristic_score(change, cfg)
-                finalize_score(change, cfg)
-            focus, proposed, _table, ranked = assign_sections(changes, cfg)
-            brief = build_brief(
-                "2026-12-22",
-                cfg,
-                report_window("2026-12-22", "Asia/Shanghai"),
-                focus,
-                proposed,
-                ranked,
-                {},
-                {"candidates": 120, "llm_model": "heuristic"},
-            )
-            self.assertEqual(brief["stats"]["feature_candidates"], 120)
-            self.assertEqual(len(brief["items"]), 120)
-            self.assertEqual(len(brief["table"]), 100)
+            changes = [make_change(i, "feat: add feature %s" % i, "merged", labels=["feature"]) for i in range(120)]
+            brief, updates, daily = self._brief(cfg, "2026-12-22", changes)
+            self.assertEqual(len(updates), 120)
+            self.assertEqual(len(brief["all_updates"]), 120)
+            self.assertEqual(len(brief["must"]), 3)
+            self.assertEqual(len(brief["scan"]), 5)
+            write_report("2026-12-22", cfg, brief)
+            all_page = (cfg.reports_dir / "2026" / "12" / "22" / "all.html").read_text(encoding="utf-8")
+            self.assertEqual(all_page.count('<article class="audit-item"'), 120)
 
     def test_report_has_deepseek_track_section(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -694,29 +781,19 @@ class ReportAndSiteTests(unittest.TestCase):
                 why_zh="值得关注的新一代模型。",
                 summary_source="llm",
             )
-            heuristic_score(paper, cfg)
-            finalize_score(paper, cfg)
-            focus, proposed, _table, ranked = assign_sections([paper], cfg)
-            repo_stats = {"DeepSeek": {"full_name": "deepseek-ai", "label": "DeepSeek", "priority": 0.95}}
-            refresh_repo_stats(repo_stats, ranked)
-            brief = build_brief(
-                "2026-12-22",
+            brief, _updates, _daily = self._brief(
                 cfg,
-                report_window("2026-12-22", "Asia/Shanghai"),
-                focus,
-                proposed,
-                ranked,
-                repo_stats,
-                {"papers_in_window": 1, "llm_model": "heuristic"},
+                "2026-12-22",
+                [paper],
+                {"candidates": 1, "feature_candidates": 1, "papers": 1, "papers_in_window": 1, "llm_model": "heuristic"},
             )
             self.assertEqual(brief["tracks"][0]["label"], "DeepSeek")
             self.assertEqual(brief["tracks"][0]["counts"]["papers"], 1)
-            self.assertEqual(brief["tracks"][0]["papers"][0]["context"], "论文")
+            self.assertEqual(brief["tracks"][0]["updates"][0]["context"], "论文")
             self.assertEqual(brief["stats"]["papers"], 1)
             self.assertEqual(brief["stats"]["landed"], 1)
             html = render_html(brief)
-            self.assertIn("关注项目动态", html)
-            self.assertIn("新论文", html)
+            self.assertIn("DeepSeek 动态", html)
             self.assertIn("DeepSeek-V5 Technical Report", html)
 
     def test_existing_report_guard(self):

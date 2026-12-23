@@ -58,13 +58,19 @@
    - `ti:DeepSeek`：覆盖 `DeepSeek-*` 系列论文（如 DeepSeek-OCR），并用标题规则排除评测/解读类第三方论文。
 5. 按 label、标题和正文筛出 feature 信号，丢弃 bugfix / docs / CI / refactor 等噪声（显式 `feature` label 优先）。
 6. 给候选打 5 维规则分：Feature 信号、阶段、社区热度、项目优先级、改动范围。
-7. 只把规则分靠前的候选送给 LLM，批量生成中文摘要和 1-5 的重要性评分。
-8. 生成：
-   - “关注项目动态”（DeepSeek 新项目 / 论文 / Release / 重点 PR）；
-   - “已落地 / 新发布”卡片；
-   - “新提案 / 进行中”列表；
-   - “全部追踪”表格（可按项目 / 事件 / 标题筛选）。
-9. 发布为静态站点，并保留每个条目的 GitHub / arXiv 原始链接。
+7. 把相关 PR / Release / 论文 / 新仓库聚合成“关键动态”：
+   - Release note 中链接的 PR 并入 Release 动态；
+   - `Fixes #123` / `Part of #123` 等 linked issue 合并；
+   - `[4/N]` 堆叠系列合并；
+   - 同一 repo 下的同一模型支持 PR 合并；
+8. 给关键动态打重要性（Major / Minor），只把规则分靠前的动态送给 LLM，批量生成中文摘要和 1-5 重要性。
+9. 生成：
+   - “今日 3 条关键动态”（Major 优先，只展示已落地）；
+   - “值得扫一眼”5 条一句话；
+   - “DeepSeek 动态”；
+   - “全部关键动态”独立页（包含在途 PR 和完整证据）；
+   - “本周趋势观察”滚动页（按最近 7 期日报的 topics 聚合）。
+10. 发布为静态站点，并保留每个条目的 GitHub / arXiv 原始链接。
 
 重复执行时会跳过当天已有日报（见下文“校验与强制重算”）。
 
@@ -88,9 +94,11 @@ python -m infra_radar publish --out site
 报告会写到：
 
 ```text
-reports/YYYY/MM/DD/brief.html
+reports/YYYY/MM/DD/brief.html        # 今日关键动态（3 + 5 + DeepSeek）
+reports/YYYY/MM/DD/all.html          # 全部关键动态与完整证据（含在途 PR）
 reports/YYYY/MM/DD/brief.md
 reports/YYYY/MM/DD/brief.json
+reports/YYYY/MM/DD/updates.json      # 周报趋势聚合用的紧凑关键动态索引
 reports/YYYY/MM/DD/meta.json
 ```
 
@@ -219,7 +227,7 @@ sources:
 - `ti:DeepSeek` 覆盖 `DeepSeek-*` 系列论文（例如 DeepSeek-OCR），并应用 `title_include_patterns` / `title_exclude_patterns`，排除常见的第三方评测、部署、解读论文；
 - 两个查询按 arXiv ID 去重，官方查询优先；
 - 论文窗口按 `published` 时间过滤，不使用 `updated`，避免旧论文改版本被反复推送；
-- 论文以 `paper` 事件进入“关注项目动态”和“全部追踪”。
+- 论文以 `paper` 关键动态进入日报和“全部关键动态”。
 
 ### 什么算 feature
 
@@ -252,6 +260,8 @@ heuristic = 0.25 * feature
 - `priority`：项目在 `repos` 里的相对优先级；
 - `scope`：additions / deletions / changed_files，来自对 Top N 候选的 PR 详情补全；未知时降级。
 
+上面的规则分先作用在 PR / Release / 论文这些证据上；关键动态的规则分再取成员最高分，并对多 PR / Release / 新项目 / 论文加一个小幅聚合加成。
+
 有 LLM 时：
 
 ```text
@@ -259,23 +269,24 @@ final = (1 - alpha) * heuristic + alpha * (importance / 5)
 alpha = scoring.llm_blend_alpha
 ```
 
-LLM 只处理最多 24 条候选：
+LLM 现在按“关键动态”级别处理，最多 18 条：
 
-- 规则分靠前的已合入/Release/新项目/论文候选最多 12 条；
-- 规则分靠前的新 PR 候选最多 8 条；
-- 每个 org track（当前是 DeepSeek）额外保底最多 3 条，避免被高互动仓库挤出；
-- 每批 6 条，单次最多 8 次调用。
+- 规则分靠前的已落地动态 12 条；
+- 规则分靠前的在途动态 3 条；
+- 每个 org track（当前是 DeepSeek）额外保底 3 条；
+- 每批 4 条，单次最多 8 次调用。
 
-LLM 结果按“模型 + prompt 版本 + 条目内容哈希”缓存在 `data/cache/llm`。重复跑同一天不会重新付费；改动 PR 正文才会触发新的摘要。
+LLM 输出的是整个动态的中文摘要、为什么值得看和 1-5 重要性；同一动态内的多个 PR 作为证据一起输入。结果按“模型 + prompt 版本 + 成员内容哈希”缓存在 `data/cache/llm`。
 
 ## 一天里为什么有这几个区域
 
-- **关注项目动态**：DeepSeek 组织的新开源项目、新论文、Release 和重点 PR。即使某个新项目/论文没有冲进全局 Top 5，也会在这里出现。
-- **已落地 / 新发布**：已经合入的 feature、新开源项目、论文或 Release，适合直接评估“是否要跟进 / 升级”。
-- **新提案 / 进行中**：还没合入的新 PR，适合提前关注设计和实现走向。
-- **全部追踪**：所有条目；DeepSeek 组织内的 PR/Release 通过 `DeepSeek` 这个筛选组聚合，卡片和表格会额外显示具体仓库/论文 context。
+- **今日必看**：3 条已落地的 Major 关键动态；不够 3 条时用已落地动态补齐。
+- **值得扫一眼**：接下来 5 条已落地动态，支持快速浏览。
+- **DeepSeek 动态**：DeepSeek 组织的新开源项目、新论文、Release 和重点 PR，最多 3 条。
+- **全部关键动态**：独立页面，包含所有动态（已落地 + 在途 PR）和每条动态的 PR / Release / 论文证据，可按项目 / 状态 / 标题筛选。
+- **本周趋势观察**：站点 `/weekly/index.html`，取最近 7 期日报的 `updates.json`，按 topics 聚合出本周重复出现的主题，并列出本周在途/已落地动态。
 
-各区域共享同一个综合排序，但分开展示。
+日报默认不展示在途 PR；在途 PR 放在“全部关键动态”页面。页面不展示评分条、labels、评论数等审计字段，这些信息保留在证据和完整页面中。趋势主题目前是“topic 出现次数”的聚合，不是语义预测。
 
 ## GitHub Actions 部署
 
@@ -309,12 +320,14 @@ infra_radar/
   fetch_github.py   PR/Release/组织/新项目 归一化、去重、feature 过滤、详情补全
   fetch_arxiv.py    DeepSeek 官方/系列论文追踪、arXiv XML 解析
   classify.py       feature 信号、排除规则、话题标签、正文清洗
-  scoring.py        5 维规则分、LLM 混合、分区
-  summarize.py      批量中文摘要 + importance + 缓存
-  pipeline.py       fetch → filter → enrich → score → report
-  report.py         Markdown / HTML / JSON / meta
+  scoring.py        规则分（作用在 PR/Release/论文证据上）
+  key_updates.py    关键动态聚合、Major/Minor、日报预算、LLM 候选选择
+  update_summarize.py 关键动态级 LLM 摘要 + importance + 缓存
+  summarize.py      旧版 PR 级摘要（保留兼容）
+  pipeline.py       fetch → filter → enrich → key updates → LLM → report
+  report.py         关键动态日报 / 全部关键动态 / meta
   site.py           GitHub Pages 站点与分页
-  templates/        日报和首页模板
+  templates/        日报、全部关键动态、首页模板
   static/           favicon、回到顶部脚本
 tests/
   test_core.py      离线单测（mock GitHub）
@@ -325,7 +338,9 @@ config.yaml
 
 - GitHub Search API 每个查询最多返回 1000 条；`max_search_pages` 默认 10 页，超过会截断并记录日志。
 - “feature”本质上是规则判断。项目的标签体系变化后，可能漏掉或误收；所有结果都保留原始链接，便于人工核对。
-- 同一 PR 可能在“新 PR”那天出现一次、合入那天再出现一次，这是有意保留的；已关闭未合入的 PR 会被丢弃。
+- 关键动态的聚合适配规则：Release 链接、linked issue、`[N/M]` 系列、同 repo 同模型支持。没有明显关联的 PR 仍是独立动态；可能有些语义相关但规则没识别出来的 PR 不会合并。
+- 日报只展示已落地的 Major 优先动态；在途 PR 不进入日报，但仍在“全部关键动态”页面中。
+- 同一 PR 可能在“在途”和“已合入”两个阶段都出现；已关闭未合入的 PR 会被丢弃。
 - DeepSeek 组织 Release 默认只扫描最近 30 天有 push 的仓库；如果某个老仓库只发 Release 没有代码 push，可能被漏掉。把 `release_repo_lookback_days` 设为 `0` 可以扫描全部组织仓库，但 API 请求会更多。
 - DeepSeek 论文的第二条查询是标题规则，不等于“官方认证”；`au:DeepSeek-AI` 的论文可信度更高。标题不以 `DeepSeek` 开头且没有集体作者的论文（例如某些以模型别名命名的论文）可能漏掉。所有论文都保留 arXiv 链接。
 - LLM 摘要只基于标题、label、正文和改动统计；不会读取完整 diff 或 CI 日志。
@@ -333,9 +348,9 @@ config.yaml
 
 ## 后续可以加
 
+- 更细的周报趋势：目前按 topics 计数，后续可做跨项目主题摘要；
+- 月报聚合；
 - RFC / Design issue 追踪（如 `label:RFC`、`label:design`）；
-- 周报 / 月报聚合；
 - 按项目和话题的订阅过滤；
-- 版本 Release 与合入 PR 的关联（release notes → PR）；
 - 对某个 PR 的评论区做增量追踪；
 - 把“以前提过但一直没合”的高价值 PR 单独列出。

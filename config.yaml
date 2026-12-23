@@ -371,9 +371,20 @@ scoring:
   llm_max_items: 24
   llm_batch_size: 6
 
-  focus_count: 5        # “已落地 / 新发布”展示多少张卡片
-  proposed_count: 8     # “新提案”展示多少条
-  top_table_rows: 100   # 全部追踪表格最多展示多少行
+  # 关键动态日报：3 条必看 + 5 条扫一眼；DeepSeek 单独 3 条。
+  must_count: 3
+  scan_count: 5
+  track_update_count: 3
+  # 故事级 LLM 精评：只处理 top N 个关键动态。
+  llm_update_landed: 12
+  llm_update_progress: 3
+  llm_update_max: 18
+  llm_update_batch_size: 4
+
+  # 旧版 PR 级参数（保留用于兼容/回溯，新的关键动态流程不再使用）
+  focus_count: 5
+  proposed_count: 8
+  top_table_rows: 100
 
 # ------------------------- LLM -------------------------
 llm:
