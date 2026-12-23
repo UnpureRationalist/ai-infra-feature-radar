@@ -717,7 +717,7 @@ class ReportAndSiteTests(unittest.TestCase):
                 make_change(1, "[Feature] Support FP8 KV cache", "merged", labels=["feature"]),
                 make_change(2, "feat: add speculative decoding", "opened"),
             ]
-            for day in ("2026-12-22", "2026-12-21"):
+            for day in ("2026-12-22", "2026-12-14"):
                 brief, _updates, _daily = self._brief(cfg, day, changes)
                 write_report(day, cfg, brief)
             out = Path(tmp) / "site"
@@ -730,6 +730,10 @@ class ReportAndSiteTests(unittest.TestCase):
             self.assertTrue((out / "weekly" / "index.html").is_file())
             weekly = (out / "weekly" / "index.html").read_text(encoding="utf-8")
             self.assertIn("本周趋势观察", weekly)
+            self.assertTrue((out / "weekly" / "page" / "2" / "index.html").is_file())
+            weekly2 = (out / "weekly" / "page" / "2" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("周报归档", weekly2)
+            self.assertIn("第 2 / 2 页", weekly2)
             report = (out / "reports" / "2026" / "12" / "22" / "brief.html").read_text(encoding="utf-8")
             self.assertIn("今日", report)
             self.assertIn("关键动态", report)

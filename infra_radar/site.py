@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import shutil
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -138,69 +138,90 @@ def prune_reports(reports_dir: Path, keep_days: int) -> List[str]:
     return removed
 
 
-def _weekly_data(
+def _week_start(day: str) -> str:
+    value = datetime.strptime(day, "%Y-%m-%d").date()
+    return (value - timedelta(days=value.weekday())).isoformat()
+
+
+def _weekly_issues(
     reports_dir: Path,
     entries: List[Dict[str, Any]],
-    limit: int = 7,
-) -> Optional[Dict[str, Any]]:
-    days = list(entries[:limit])
-    items: List[Dict[str, Any]] = []
-    for entry in days:
-        year, month, day_num = str(entry.get("day", "")).split("-")
-        path = Path(reports_dir) / year / month / day_num / "updates.json"
-        data = read_json(path, {})
-        for item in (data or {}).get("updates") or []:
-            row = dict(item)
-            row["day"] = entry.get("day", "")
-            items.append(row)
-    if not items:
-        return None
-
-    def score(item: Dict[str, Any]) -> float:
-        return float(item.get("final") or 0.0)
-
-    topic_groups: Dict[str, List[Dict[str, Any]]] = {}
-    for item in items:
-        for topic in item.get("topics") or []:
-            topic_groups.setdefault(str(topic), []).append(item)
-    topics = []
-    for label, group in topic_groups.items():
-        if len(group) < 2:
+) -> List[Dict[str, Any]]:
+    """Group daily reports into natural weeks (Monday-Sunday, report dates)."""
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for entry in entries:
+        day = str(entry.get("day") or "")
+        if not day:
             continue
-        projects = sorted({str(item.get("repo_label") or "") for item in group if item.get("repo_label")})
-        topics.append(
+        try:
+            week = _week_start(day)
+        except ValueError:
+            continue
+        groups.setdefault(week, []).append(entry)
+    if not groups:
+        return []
+    latest_week = _week_start(str(entries[0].get("day") or ""))
+    issues: List[Dict[str, Any]] = []
+    for week_start, week_entries in sorted(groups.items(), reverse=True):
+        week_entries = sorted(week_entries, key=lambda item: item.get("day", ""), reverse=True)
+        week_date = datetime.strptime(week_start, "%Y-%m-%d").date()
+        week_end = (week_date + timedelta(days=6)).isoformat()
+        items: List[Dict[str, Any]] = []
+        for entry in week_entries:
+            year, month, day_num = str(entry.get("day", "")).split("-")
+            path = Path(reports_dir) / year / month / day_num / "updates.json"
+            data = read_json(path, {})
+            for item in (data or {}).get("updates") or []:
+                row = dict(item)
+                row["day"] = entry.get("day", "")
+                items.append(row)
+
+        def score(item: Dict[str, Any]) -> float:
+            return float(item.get("final") or 0.0)
+
+        topic_groups: Dict[str, List[Dict[str, Any]]] = {}
+        for item in items:
+            for topic in item.get("topics") or []:
+                topic_groups.setdefault(str(topic), []).append(item)
+        topics = []
+        for label, group in topic_groups.items():
+            if len(group) < 2:
+                continue
+            projects = sorted({str(item.get("repo_label") or "") for item in group if item.get("repo_label")})
+            topics.append(
+                {
+                    "label": label,
+                    "count": len(group),
+                    "projects": projects,
+                    "updates": sorted(group, key=score, reverse=True)[:8],
+                }
+            )
+        topics.sort(key=lambda item: (-item["count"], -len(item["projects"]), item["label"]))
+        used_ids: set = set()
+        for topic in topics:
+            unique = [item for item in topic["updates"] if item.get("id") not in used_ids]
+            if not unique:
+                unique = topic["updates"]
+            topic["updates"] = unique[:3]
+            used_ids.update(item.get("id") for item in topic["updates"])
+        landed = sorted([item for item in items if item.get("status") == "landed"], key=score, reverse=True)
+        progress = sorted([item for item in items if item.get("status") == "in_progress"], key=score, reverse=True)
+        issues.append(
             {
-                "label": label,
-                "count": len(group),
-                "projects": projects,
-                "updates": sorted(group, key=score, reverse=True)[:8],
+                "week_start": week_start,
+                "week_end": week_end,
+                "days": len(week_entries),
+                "is_current": week_start == latest_week,
+                "updates": len(items),
+                "landed": len(landed),
+                "in_progress": len(progress),
+                "projects": len({str(item.get("repo_label") or "") for item in items if item.get("repo_label")}),
+                "topics": topics[:5],
+                "landed_updates": landed[:10],
+                "in_progress_updates": progress[:10],
             }
         )
-    topics.sort(key=lambda item: (-item["count"], -len(item["projects"]), item["label"]))
-    # Keep the weekly page readable: avoid repeating the same representative
-    # update under every broad topic when a topic has other evidence.
-    used_ids: set = set()
-    for topic in topics:
-        unique = [item for item in topic["updates"] if item.get("id") not in used_ids]
-        if not unique:
-            unique = topic["updates"]
-        topic["updates"] = unique[:3]
-        used_ids.update(item.get("id") for item in topic["updates"])
-
-    landed = sorted([item for item in items if item.get("status") == "landed"], key=score, reverse=True)
-    progress = sorted([item for item in items if item.get("status") == "in_progress"], key=score, reverse=True)
-    return {
-        "start_day": days[-1].get("day", "") if days else "",
-        "end_day": days[0].get("day", "") if days else "",
-        "days": len(days),
-        "updates": len(items),
-        "landed": len(landed),
-        "in_progress": len(progress),
-        "projects": len({str(item.get("repo_label") or "") for item in items if item.get("repo_label")}),
-        "topics": topics[:5],
-        "landed_updates": landed[:10],
-        "in_progress_updates": progress[:10],
-    }
+    return issues
 
 
 def _render_weekly(
@@ -209,6 +230,11 @@ def _render_weekly(
     tagline: str,
     repo_url: str,
     latest: Optional[Dict[str, Any]] = None,
+    page: int = 1,
+    total_pages: int = 1,
+    prev_url: str = "",
+    next_url: str = "",
+    root_prefix: str = "../",
 ) -> str:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_DIR)),
@@ -216,15 +242,18 @@ def _render_weekly(
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    report_url = ""
-    if latest:
-        report_url = "../" + str(latest.get("url") or "")
+    report_url = root_prefix + str(latest.get("url") or "") if latest else ""
     return env.get_template("weekly.html.j2").render(
         weekly=weekly,
         site_name=site_name,
         tagline=tagline,
         repo_url=repo_url,
         report_url=report_url,
+        page=page,
+        total_pages=total_pages,
+        prev_url=prev_url,
+        next_url=next_url,
+        root_prefix=root_prefix,
     )
 
 
@@ -329,17 +358,41 @@ def build_site(
             if label and label not in repo_labels:
                 repo_labels.append(label)
 
-    weekly = _weekly_data(reports_dir, entries)
+    weekly_issues = _weekly_issues(reports_dir, entries)
     weekly_url = ""
     weekly_dir = out_dir / "weekly"
     if weekly_dir.exists():
         shutil.rmtree(weekly_dir)
-    if weekly:
-        weekly_dir = ensure_dir(out_dir / "weekly")
-        write_text(
-            weekly_dir / "index.html",
-            _render_weekly(weekly, site_name, tagline, repo_url, latest=latest),
-        )
+    if weekly_issues:
+        total_weekly_pages = len(weekly_issues)
+        for idx, issue in enumerate(weekly_issues, 1):
+            root_prefix = "../" * idx
+            if idx <= 1:
+                prev_url = ""
+            else:
+                prev_url = root_prefix + (
+                    "weekly/index.html" if idx == 2 else "weekly/page/%d/index.html" % (idx - 1)
+                )
+            if idx >= total_weekly_pages:
+                next_url = ""
+            else:
+                next_url = root_prefix + "weekly/page/%d/index.html" % (idx + 1)
+            html = _render_weekly(
+                issue,
+                site_name,
+                tagline,
+                repo_url,
+                latest=latest,
+                page=idx,
+                total_pages=total_weekly_pages,
+                prev_url=prev_url,
+                next_url=next_url,
+                root_prefix=root_prefix,
+            )
+            if idx == 1:
+                write_text(weekly_dir / "index.html", html)
+            else:
+                write_text(ensure_dir(weekly_dir / "page" / str(idx)) / "index.html", html)
         weekly_url = "weekly/index.html"
 
     pages_dir = out_dir / "page"
