@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026-12-20 · Infra Feature Radar</title>
+<title>2026-12-20 · 今日关键动态 · Infra Feature Radar</title>
 <link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
 <link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
@@ -12,174 +12,99 @@
 <meta name="theme-color" content="#181a1f">
 <style>
   :root{
-    --bg:#f4f2ec;
-    --card:#ffffff;
-    --ink:#181a1f;
-    --ink-2:#3e424a;
-    --muted:#77736a;
-    --line:#e5e0d5;
-    --accent:#b45309;
-    --accent-soft:#fdf3e3;
-    --teal:#0f766e;
-    --blue:#1d4ed8;
-    --green:#047857;
-    --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --blue:#1d4ed8; --green:#047857; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
+  body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    line-height:1.68;font-size:15.5px;
-  }
+    line-height:1.68;font-size:15.5px}
   a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
   a:hover{color:var(--accent);border-bottom-color:rgba(180,83,9,.35)}
-  .page{max-width:1040px;margin:0 auto;padding:46px 22px 84px}
+  .page{max-width:960px;margin:0 auto;padding:44px 22px 80px}
   .topbar{margin:0 0 18px}
   .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
     text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
   .backhome:hover{color:var(--accent);border-color:var(--accent)}
-
-  .hero{padding:18px 0 28px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .hero{padding:14px 0 26px;border-bottom:1px solid var(--line);margin-bottom:10px}
   .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:10px}
-  h1{font-size:44px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:780}
+  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:8px}
+  h1{font-size:42px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:780}
   .tagline{color:var(--muted);margin:10px 0 0;font-size:14px}
+  .window-line{margin-top:12px;font-size:12.5px;color:var(--muted)}
   .stats{display:flex;gap:22px;flex-wrap:wrap}
   .stat b{display:block;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
   .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
   .stat b.hl{color:var(--accent)}
-  .window-line{margin-top:14px;font-size:12.5px;color:var(--muted)}
-  .window-line code{background:#ebe7dc;border-radius:5px;padding:1px 6px;font-size:11.5px}
-
   h2.section{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-    margin:40px 0 16px;font-weight:750;display:flex;align-items:center;gap:12px}
+    margin:38px 0 14px;font-weight:750;display:flex;align-items:center;gap:12px}
   h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
-
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-    padding:24px 26px 22px 70px;margin-bottom:16px;position:relative}
-  .card .rank{position:absolute;left:-1px;top:-1px;width:46px;height:46px;border-radius:16px 0 16px 0;
+    padding:22px 24px 20px 68px;margin-bottom:14px;position:relative}
+  .card .rank{position:absolute;left:-1px;top:-1px;width:44px;height:44px;border-radius:16px 0 16px 0;
     background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
     font-weight:760;font-size:17px;font-variant-numeric:tabular-nums}
-  .card h3{margin:0 0 7px;font-size:20px;line-height:1.45;font-weight:720;letter-spacing:-.005em}
+  .card h3{margin:0 0 7px;font-size:20px;line-height:1.42;font-weight:720;letter-spacing:-.005em}
   .card h3 a{color:var(--ink);border-bottom:none}
   .card h3 a:hover{color:var(--accent)}
-  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-  .meta .dot{opacity:.45}
-  .chip{display:inline-block;padding:1px 8px;border-radius:999px;background:#f2efe7;color:var(--ink-2);font-size:11.5px}
-  .event{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
-  .event.merged{background:#e7f6ee;color:#047857}
-  .event.opened{background:#fff1df;color:#b45309}
-  .event.released{background:#e8edff;color:#3730a3}
-  .event.new_repo{background:#e7f6ee;color:#047857}
-  .event.paper{background:#eef2ff;color:#3730a3}
+  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
   .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;
     font-weight:650;letter-spacing:.02em}
   .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
-  .topic{display:inline-block;padding:1px 8px;border-radius:999px;background:#eef7f6;color:#0f5f58;font-size:11.5px}
-
+  .kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe7;color:var(--ink-2)}
+  .kind.release,.kind.new_repo{background:#e7f6ee;color:#047857}
+  .kind.paper{background:#eef2ff;color:#3730a3}
+  .kind.model_support{background:#eef2ff;color:#3730a3}
+  .kind.feature{background:#fff1df;color:#b45309}
+  .kind.performance{background:#e6f5f3;color:#0f5f58}
+  .status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650}
+  .status.landed{background:#e7f6ee;color:#047857}
+  .status.in_progress{background:#fff1df;color:#b45309}
+  .why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:9px 13px;margin:0 0 12px;font-size:14.5px;color:#5b3a12}
+  .summary{margin:0;color:var(--ink-2);font-size:14.8px}
+  details.evidence{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  details.evidence summary{cursor:pointer;font-weight:650}
+  details.evidence ul{margin:8px 0 0;padding-left:18px}
+  details.evidence li{margin:4px 0}
+  details.evidence .ev-kind{display:inline-block;margin-left:6px;font-size:10.5px;color:var(--muted)}
+  .scan{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .scan-item{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+  .scan-item:last-child{border-bottom:none}
+  .scan-rank{font-size:12px;color:var(--muted);width:22px;flex:none;font-variant-numeric:tabular-nums}
+  .scan-main{flex:1;min-width:0}
+  .scan-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .scan-title a{color:var(--ink);border-bottom:none}
+  .scan-title a:hover{color:var(--accent)}
+  .scan-meta{font-size:12px;color:var(--muted);margin-top:2px}
   .track-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-    padding:18px 20px 16px;margin-bottom:16px}
-  .track-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    padding:18px 20px 16px;margin-bottom:14px}
+  .track-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
   .track-counts{font-size:12px;color:var(--muted)}
   .track-counts b{color:var(--ink-2)}
-  .track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin-top:10px}
-  .track-group{min-width:0}
-  .track-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
-  .track-item{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .track-item{padding:8px 0;border-bottom:1px dashed var(--line)}
   .track-item:last-child{border-bottom:none}
-  .track-title{font-size:13.5px;font-weight:600;line-height:1.45}
+  .track-title{font-size:14px;font-weight:650;line-height:1.45}
   .track-title a{color:var(--ink);border-bottom:none}
-  .track-title a:hover{color:var(--accent)}
-  .track-meta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
-  .track-note{font-size:12px;color:var(--ink-2);line-height:1.55;margin-top:3px}
-  .track-empty{font-size:12px;color:var(--muted)}
-
-  .scoreline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
-  .final{font-size:28px;font-weight:780;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
-  .final small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
-  .subscore{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .llm-pill{font-size:11.5px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px;font-weight:650}
-
-  .dims{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
-  .dim .dim-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;gap:4px}
-  .dim .dim-top b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
-  .bar{height:5px;border-radius:3px;background:#eee9dd;overflow:hidden}
-  .bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#d97706,#0f766e)}
-
-  .why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
-    padding:9px 13px;margin:0 0 14px;font-size:14.5px;color:#5b3a12}
-  .summary{margin:0;color:var(--ink-2);font-size:14.5px}
-  .summary-label{display:inline-block;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-bottom:3px}
-  .reasons{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
-    font-size:12px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}
-  .reasons span{background:#f7f5ef;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
-  .foot{margin-top:13px;font-size:12.5px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-  .foot .time{color:var(--muted);font-size:11.5px}
-
-  .proposed{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-  .prop-item{display:flex;gap:14px;padding:13px 18px;border-bottom:1px solid var(--line);align-items:baseline}
-  .prop-item:last-child{border-bottom:none}
-  .prop-rank{font-size:12px;color:var(--muted);width:24px;flex:none;font-variant-numeric:tabular-nums}
-  .prop-score{font-size:13px;font-weight:750;color:var(--accent);flex:none;width:42px;font-variant-numeric:tabular-nums}
-  .prop-main{flex:1;min-width:0}
-  .prop-title{font-size:14.5px;font-weight:650;line-height:1.45}
-  .prop-title a{color:var(--ink);border-bottom:none}
-  .prop-title a:hover{color:var(--accent)}
-  .prop-note{font-size:12.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
-  .prop-side{font-size:11.5px;color:var(--muted);flex:none;text-align:right}
-
+  .track-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .track-note{font-size:13px;color:var(--ink-2);margin-top:3px}
   .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
-
-  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-  .filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-  .filterbar input,.filterbar select{border:1px solid var(--line);border-radius:8px;background:#fbfaf7;color:var(--ink);
-    padding:7px 10px;font:inherit;font-size:12.5px;min-height:34px}
-  .filterbar input{flex:1;min-width:180px}
-  .filterbar select{max-width:180px}
-  .filter-btn{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-2);font:inherit;
-    font-size:12px;padding:5px 10px;cursor:pointer}
-  .filter-btn:hover{border-color:var(--accent);color:var(--accent)}
-  .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
-  .table-scroll{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0}
-  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-weight:650;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-    background:#fbfaf7;white-space:nowrap}
-  tr:last-child td{border-bottom:none}
-  td.num{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-2);white-space:nowrap}
-  td.title a{color:var(--ink);border-bottom:none;font-weight:600}
-  td.title a:hover{color:var(--accent)}
-  td .sub{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
-  .row-event{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
-  .row-event.merged{background:#e7f6ee;color:#047857}
-  .row-event.opened{background:#fff1df;color:#b45309}
-  .row-event.released{background:#e8edff;color:#3730a3}
-  .row-event.new_repo{background:#e7f6ee;color:#047857}
-  .row-event.paper{background:#eef2ff;color:#3730a3}
-  .rank-num{display:inline-block;width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
-
-  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .all-link{display:inline-block;margin-top:18px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;font-weight:650;font-size:13.5px}
+  .all-link:hover{border-color:var(--accent)}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
   footer p{margin:6px 0}
-  .method{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .method span{background:#efede6;border-radius:6px;padding:2px 8px}
   @media (max-width:680px){
     .page{padding:28px 15px 62px}
     h1{font-size:32px}
     .card{padding:20px 16px 18px 56px}
     .card .rank{width:38px;height:38px;font-size:14px;border-radius:14px 0 14px 0}
-    .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .track-grid{grid-template-columns:1fr}
     .hero-row{align-items:flex-start}
     .stats{gap:15px}
-    .prop-side{display:none}
-    .filterbar select{max-width:100%}
   }
-  @media print{
-    body{background:#fff}
-    .card,.proposed,.table-wrap{box-shadow:none;break-inside:avoid}
-    .filterbar{display:none}
-  }
+  @media print{body{background:#fff}.card,.scan,.track-card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -191,1789 +116,140 @@
     <div class="hero-row">
       <h1>2026-12-20</h1>
       <div class="stats">
-        <div class="stat"><b class="hl">45</b><span>已落地 / 发布</span></div>
-        <div class="stat"><b>123</b><span>新 PR</span></div>
-        <div class="stat"><b>168</b><span>追踪候选</span></div>
-        <div class="stat"><b>682</b><span>扫描 PR</span></div>
+        <div class="stat"><b class="hl">3</b><span>今日必看</span></div>
+        <div class="stat"><b>153</b><span>关键动态</span></div>
+        <div class="stat"><b>35</b><span>已落地</span></div>
+        <div class="stat"><b>118</b><span>在途</span></div>
       </div>
     </div>
     <p class="tagline">每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。</p>
-    <p class="window-line">追踪窗口：2026-12-19 00:00 – 2026-12-20 00:00（Asia/Shanghai） · 生成于 2026-12-22 23:25 · 模型：deepseek-chat</p>
+    <p class="window-line">追踪窗口：2026-12-19 00:00 – 2026-12-20 00:00（Asia/Shanghai） · 生成于 2026-12-24 00:10 · 模型：deepseek-chat</p>
   </header>
 
-  <h2 class="section">关注项目动态</h2>
-  <section class="track-card">
-    <div class="track-head">
-      <span class="repo-badge">DeepSeek</span>
-      <span class="track-counts">
-        新开源项目 <b>0</b> ·
-        新论文 <b>0</b> ·
-        Release <b>0</b> ·
-        PR <b>1</b>
-      </span>
-    </div>
-    <div class="track-grid">
-      <div class="track-group">
-        <div class="track-label">值得看的 PR</div>
-        <div class="track-item">
-          <div class="track-title"><a href="https://github.com/deepseek-ai/3FS/pull/501" target="_blank" rel="noopener">feat(net): backport NIC prefix filter support (#75, #125, #185, #338)</a></div>
-          <span class="track-meta">3FS · 新 PR · 0.54</span>
-<div class="track-note">从 main 分支回移 NIC 前缀过滤相关改动，支持监听 bonding NIC、xgbe 网卡以及自定义 TCP NIC 前缀配置。</div>        </div>
-      </div>
-    </div>
-  </section>
-
-  <h2 class="section">已落地 / 新发布</h2>
+  <h2 class="section">今日 3 条关键动态</h2>
   <article class="card">
     <div class="rank">1</div>
     <h3><a href="https://github.com/NVIDIA/Megatron-LM/pull/10406" target="_blank" rel="noopener">[Bridge] Add Bridge-local DeepSeek-V4.1 conversion</a></h3>
     <div class="meta">
       <span class="repo-badge">Megatron-LM</span>
-      <span class="event merged">已合入</span>
-<span>@guihong-nv</span>      <span class="dot">·</span>
-      <span>28 评论</span>
-      <span>·</span>
-      <span>0 reaction</span>
-<span class="chip">Approved</span>    </div>
-
-    <div class="scoreline">
-      <div class="final">0.91<small>/1.00</small></div>
-      <div class="subscore">规则 0.96 · LLM 0.80</div>
-<span class="llm-pill">LLM 重要性 4/5</span>    </div>
-
-    <div class="dims">
-      <div class="dim">
-        <div class="dim-top"><span>Feature 信号</span><b>0.90</b></div>
-        <div class="bar"><span style="width:90%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>阶段</span><b>1.00</b></div>
-        <div class="bar"><span style="width:100%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>社区热度</span><b>0.98</b></div>
-        <div class="bar"><span style="width:98%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>项目优先级</span><b>0.95</b></div>
-        <div class="bar"><span style="width:95%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>改动范围</span><b>1.00</b></div>
-        <div class="bar"><span style="width:100%"></span></div>
-      </div>
-    </div>
-
-<div class="why">为 Megatron Bridge 增加新模型家族与 HF 转换路径，便于在 GB300 上训练和部署 DeepSeek-V4.1 类模型。</div>    <div class="summary-label">LLM 摘要</div>
-    <p class="summary">在 megatron/bridge 下新增 Bridge 本地的 DeepSeek-V4.1 (Flash) 模型、Hugging Face 转换桥和 GB300 训练配方，包含 CSA2 稀疏注意力、单遍 hyper-connections 与 Engram n-gram memory，并复用融合内核。</p>
-
-    <div class="reasons">
-<span>标题命中新增功能 / 增强模式</span><span>已合入</span><span>方向：模型/架构 / 训练系统</span><span>28 评论 / 0 reaction</span><span>改动：47 files, +14488/-1</span><span>项目优先级 0.95</span><span class="topic">模型/架构</span><span class="topic">训练系统</span><span class="topic">Kernel/编译</span>    </div>
-
-    <div class="foot">
-      <a href="https://github.com/NVIDIA/Megatron-LM/pull/10406" target="_blank" rel="noopener">打开 GitHub</a>
-<a href="https://github.com/NVIDIA/Megatron-LM/pull/10406/files" target="_blank" rel="noopener">Files changed</a><span class="time">创建 2026-12-10 02:43 UTC</span><span class="time">合入 2026-12-19 09:00 UTC</span>    </div>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">Megatron-LM 的 Bridge 新增 DeepSeek-V4.1（Flash）本地模型实现、Hugging Face 转换桥接以及 GB300 训练配方，独立于其他 DeepSeek-V4.1 PR 实现。</p><div class="why" style="margin-top:12px">为 DeepSeek-V4.1 提供 Megatron 侧模型与 HF 权重转换路径，便于在 GB300 上开展训练和迁移。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10406" target="_blank" rel="noopener">[Bridge] Add Bridge-local DeepSeek-V4.1 conversion</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
   </article>
   <article class="card">
     <div class="rank">2</div>
-    <h3><a href="https://github.com/sgl-project/sglang/pull/55880" target="_blank" rel="noopener">[Perf] quantization: use CUDA group-quant fast path and fuse bias in block INT8 linear</a></h3>
+    <h3><a href="https://github.com/NVIDIA/Megatron-LM/pull/10736" target="_blank" rel="noopener">[recipes] Add EXAONE 4.5 VL 33B native SFT recipe</a></h3>
     <div class="meta">
-      <span class="repo-badge">SGLang</span>
-      <span class="event merged">已合入</span>
-<span>@Ronnie-Rui</span>      <span class="dot">·</span>
-      <span>22 评论</span>
-      <span>·</span>
-      <span>0 reaction</span>
-<span class="chip">run-ci</span><span class="chip">jit-kernel</span>    </div>
-
-    <div class="scoreline">
-      <div class="final">0.87<small>/1.00</small></div>
-      <div class="subscore">规则 0.87</div>
-    </div>
-
-    <div class="dims">
-      <div class="dim">
-        <div class="dim-top"><span>Feature 信号</span><b>0.90</b></div>
-        <div class="bar"><span style="width:90%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>阶段</span><b>1.00</b></div>
-        <div class="bar"><span style="width:100%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>社区热度</span><b>0.91</b></div>
-        <div class="bar"><span style="width:91%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>项目优先级</span><b>0.98</b></div>
-        <div class="bar"><span style="width:98%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>改动范围</span><b>0.53</b></div>
-        <div class="bar"><span style="width:53%"></span></div>
-      </div>
-    </div>
-
-    <div class="summary-label">自动摘录（未进入 LLM 精评）</div>
-    <p class="summary">In apply_w8a8_block_int8_linear, activation quantization currently always runs the Triton per_token_group_quant_int8 kernel even on CUDA inputs that meet the alignment and group-size requirements of the faster CUDA sglan…</p>
-
-    <div class="reasons">
-<span>标题命中新增功能 / 增强模式</span><span>已合入</span><span>方向：Kernel/编译 / 量化</span><span>22 评论 / 0 reaction</span><span>改动：4 files, +279/-8</span><span>项目优先级 0.98</span><span class="topic">Kernel/编译</span><span class="topic">量化</span><span class="topic">推理/服务</span>    </div>
-
-    <div class="foot">
-      <a href="https://github.com/sgl-project/sglang/pull/55880" target="_blank" rel="noopener">打开 GitHub</a>
-<a href="https://github.com/sgl-project/sglang/pull/55880/files" target="_blank" rel="noopener">Files changed</a><span class="time">创建 2026-12-07 05:26 UTC</span><span class="time">合入 2026-12-19 13:23 UTC</span>    </div>
+      <span class="repo-badge">Megatron-LM</span>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span><span class="context-chip">11 条证据</span>    </div>
+<p class="summary">Megatron-LM 批量新增多个原生 SFT/预训练配方，覆盖 EXAONE 4.5 VL 33B、Muse Spark Open、Nemotron-3/3.5、Inkling 2 Small、DeepSeek-V4-Flash 和 Qwen3.5-35B-A3B，均从 Megatron Bridge 移植。</p><div class="why" style="margin-top:12px">这些配方让多类模型可直接在 Megatron-LM 上复现训练配置，降低模型适配和训练启动成本。</div>    <details class="evidence">
+      <summary>查看证据：11 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10736" target="_blank" rel="noopener">[recipes] Add EXAONE 4.5 VL 33B native SFT recipe</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10761" target="_blank" rel="noopener">[recipes] Add Muse Spark Open and Nemotron-3/3.5 native SFT recipes</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10676" target="_blank" rel="noopener">[recipes] Add Inkling 2 Small native SFT recipes</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10817" target="_blank" rel="noopener">[recipes] Add DeepSeek-V4 pretraining recipes</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10735" target="_blank" rel="noopener">[recipes] Add Qwen3.5-35B-A3B native SFT recipes</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10675" target="_blank" rel="noopener">[recipes] Add Beam native SFT recipes</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10674" target="_blank" rel="noopener">[recipes] Add Moonlight-16B-A3B native SFT recipes</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10678" target="_blank" rel="noopener">[recipes] Add MiniMax-M3 native SFT recipe</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10673" target="_blank" rel="noopener">[recipes] Add Llama 3, 3.1 and 3.2 native SFT recipes</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10677" target="_blank" rel="noopener">[recipes] Add K-EXAONE 2.0 native SFT recipe</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10737" target="_blank" rel="noopener">[recipes] Add GLM-5 and GLM-5.2 native SFT recipes</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
   </article>
   <article class="card">
     <div class="rank">3</div>
     <h3><a href="https://github.com/NVIDIA/Megatron-LM/pull/10172" target="_blank" rel="noopener">feat(dsa): Batch-invariant simplified DSA-over-GQA on native FlashInfer path + all-gather CP</a></h3>
     <div class="meta">
       <span class="repo-badge">Megatron-LM</span>
-      <span class="event merged">已合入</span>
-<span>@YigongQin</span>      <span class="dot">·</span>
-      <span>18 评论</span>
-      <span>·</span>
-      <span>0 reaction</span>
-<span class="chip">complexity: high</span><span class="chip">Approved</span>    </div>
-
-    <div class="scoreline">
-      <div class="final">0.86<small>/1.00</small></div>
-      <div class="subscore">规则 0.90 · LLM 0.80</div>
-<span class="llm-pill">LLM 重要性 4/5</span>    </div>
-
-    <div class="dims">
-      <div class="dim">
-        <div class="dim-top"><span>Feature 信号</span><b>0.90</b></div>
-        <div class="bar"><span style="width:90%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>阶段</span><b>1.00</b></div>
-        <div class="bar"><span style="width:100%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>社区热度</span><b>0.86</b></div>
-        <div class="bar"><span style="width:86%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>项目优先级</span><b>0.95</b></div>
-        <div class="bar"><span style="width:95%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>改动范围</span><b>0.76</b></div>
-        <div class="bar"><span style="width:76%"></span></div>
-      </div>
-    </div>
-
-<div class="why">按位一致的稀疏注意力与 CP/THD 打包对训练-推理对齐和长序列扩展很关键，且不引入新依赖或配置项。</div>    <div class="summary-label">LLM 摘要</div>
-    <p class="summary">使简化版 DSA-over-GQA 在 decode、prefill、混合 batch 和训练间保持 batch-invariant（跨 batch size、token 顺序、step 切分及训练/生成按位一致），并新增 all-gather context parallelism 与 packed THD 序列打包。</p>
-
-    <div class="reasons">
-<span>标题命中新增功能 / 增强模式</span><span>已合入</span><span>方向：模型/架构 / 推理/服务</span><span>18 评论 / 0 reaction</span><span>改动：9 files, +2890/-290</span><span>项目优先级 0.95</span><span class="topic">模型/架构</span><span class="topic">推理/服务</span><span class="topic">训练系统</span>    </div>
-
-    <div class="foot">
-      <a href="https://github.com/NVIDIA/Megatron-LM/pull/10172" target="_blank" rel="noopener">打开 GitHub</a>
-<a href="https://github.com/NVIDIA/Megatron-LM/pull/10172/files" target="_blank" rel="noopener">Files changed</a><span class="time">创建 2026-12-04 21:41 UTC</span><span class="time">合入 2026-12-19 10:26 UTC</span>    </div>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">Megatron-LM 合入简化版 DSA-over-GQA 的批不变（batch-invariant）实现，在原生 FlashInfer 路径上通过规范化的 tie-breaking 与固定切片稀疏注意力，使 decode、prefill、混合批次及训练在不同 batch size、token 顺序和步骤切分下结果逐位一致，并支持 all-gather CP。</p><div class="why" style="margin-top:12px">批不变性对推理与训练一致性、可复现性以及跨批次调度下的数值稳定性至关重要，是稀疏注意力在大规模训练/推理中可靠部署的关键能力。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10172" target="_blank" rel="noopener">feat(dsa): Batch-invariant simplified DSA-over-GQA on native FlashInfer path + all-gather CP</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
   </article>
-  <article class="card">
-    <div class="rank">4</div>
-    <h3><a href="https://github.com/NVIDIA/Megatron-LM/pull/10230" target="_blank" rel="noopener">[MFSDP v2] Implement a symmetric-memory uneven RS</a></h3>
-    <div class="meta">
-      <span class="repo-badge">Megatron-LM</span>
-      <span class="event merged">已合入</span>
-<span>@XiaodaNV</span>      <span class="dot">·</span>
-      <span>17 评论</span>
-      <span>·</span>
-      <span>0 reaction</span>
-<span class="chip">complexity: medium</span><span class="chip">Approved</span>    </div>
 
-    <div class="scoreline">
-      <div class="final">0.86<small>/1.00</small></div>
-      <div class="subscore">规则 0.86</div>
-    </div>
-
-    <div class="dims">
-      <div class="dim">
-        <div class="dim-top"><span>Feature 信号</span><b>0.90</b></div>
-        <div class="bar"><span style="width:90%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>阶段</span><b>1.00</b></div>
-        <div class="bar"><span style="width:100%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>社区热度</span><b>0.84</b></div>
-        <div class="bar"><span style="width:84%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>项目优先级</span><b>0.95</b></div>
-        <div class="bar"><span style="width:95%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>改动范围</span><b>0.58</b></div>
-        <div class="bar"><span style="width:58%"></span></div>
+  <h2 class="section">值得扫一眼</h2>
+  <div class="scan">
+    <div class="scan-item">
+      <div class="scan-rank">1</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/55880" target="_blank" rel="noopener">[Perf] quantization: use CUDA group-quant fast path and fuse bias in block INT8 linear</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — In apply_w8a8_block_int8_linear, activation quantization currently always runs the Triton per_token_group_quant_int8 kernel even on CUDA inputs that meet the alignment and group-size requirements of the faster CUDA sglan…</div>
       </div>
     </div>
-
-    <div class="summary-label">自动摘录（未进入 LLM 精评）</div>
-    <p class="summary">What does this PR do?
+    <div class="scan-item">
+      <div class="scan-rank">2</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/NVIDIA/Megatron-LM/pull/10230" target="_blank" rel="noopener">[MFSDP v2] Implement a symmetric-memory uneven RS</a></div>
+        <div class="scan-meta">Megatron-LM · 新功能 — What does this PR do?
 
 Supports uneven-shard DBuffer.reduce_scatter() from symmetric-memory buffers, which previously raised NotImplementedError, behind a symmetric_reduce_scatter helper.
 
-Stacked on #10423 (a fix of sym…</p>
-
-    <div class="reasons">
-<span>标题命中新增功能 / 增强模式</span><span>已合入</span><span>方向：分布式/通信 / Kernel/编译</span><span>17 评论 / 0 reaction</span><span>改动：5 files, +402/-37</span><span>项目优先级 0.95</span><span class="topic">分布式/通信</span><span class="topic">Kernel/编译</span><span class="topic">KV Cache/显存</span>    </div>
-
-    <div class="foot">
-      <a href="https://github.com/NVIDIA/Megatron-LM/pull/10230" target="_blank" rel="noopener">打开 GitHub</a>
-<a href="https://github.com/NVIDIA/Megatron-LM/pull/10230/files" target="_blank" rel="noopener">Files changed</a><span class="time">创建 2026-12-07 11:33 UTC</span><span class="time">合入 2026-12-18 17:53 UTC</span>    </div>
-  </article>
-  <article class="card">
-    <div class="rank">5</div>
-    <h3><a href="https://github.com/sgl-project/sglang/pull/58536" target="_blank" rel="noopener">[Feat] diffusion: Fill the residency warmup record with phases, layer uses and stage timings</a></h3>
-    <div class="meta">
-      <span class="repo-badge">SGLang</span>
-      <span class="event merged">已合入</span>
-<span>@mickqian</span>      <span class="dot">·</span>
-      <span>5 评论</span>
-      <span>·</span>
-      <span>0 reaction</span>
-<span class="chip">run-ci</span><span class="chip">diffusion</span>    </div>
-
-    <div class="scoreline">
-      <div class="final">0.86<small>/1.00</small></div>
-      <div class="subscore">规则 0.86</div>
-    </div>
-
-    <div class="dims">
-      <div class="dim">
-        <div class="dim-top"><span>Feature 信号</span><b>0.90</b></div>
-        <div class="bar"><span style="width:90%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>阶段</span><b>1.00</b></div>
-        <div class="bar"><span style="width:100%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>社区热度</span><b>0.58</b></div>
-        <div class="bar"><span style="width:58%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>项目优先级</span><b>0.98</b></div>
-        <div class="bar"><span style="width:98%"></span></div>
-      </div>
-      <div class="dim">
-        <div class="dim-top"><span>改动范围</span><b>0.75</b></div>
-        <div class="bar"><span style="width:75%"></span></div>
+Stacked on #10423 (a fix of sym…</div>
       </div>
     </div>
-
-    <div class="summary-label">自动摘录（未进入 LLM 精评）</div>
-    <p class="summary">58172 and #58171, which this branch used to carry, are on main, and so is the component transfer rollback it carried from an earlier revision of #58172, which #58560 has since replaced.…</p>
-
-    <div class="reasons">
-<span>标题命中新增功能 / 增强模式</span><span>已合入</span><span>方向：Kernel/编译 / 模型/架构</span><span>5 评论 / 0 reaction</span><span>改动：11 files, +1561/-146</span><span>项目优先级 0.98</span><span class="topic">Kernel/编译</span><span class="topic">模型/架构</span><span class="topic">KV Cache/显存</span>    </div>
-
-    <div class="foot">
-      <a href="https://github.com/sgl-project/sglang/pull/58536" target="_blank" rel="noopener">打开 GitHub</a>
-<a href="https://github.com/sgl-project/sglang/pull/58536/files" target="_blank" rel="noopener">Files changed</a><span class="time">创建 2026-12-15 20:06 UTC</span><span class="time">合入 2026-12-19 13:23 UTC</span>    </div>
-  </article>
-
-  <h2 class="section">新提案 / 进行中</h2>
-  <div class="proposed">
-    <div class="prop-item">
-      <div class="prop-rank">1</div>
-      <div class="prop-score">0.82</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/vllm-project/vllm/pull/75696" target="_blank" rel="noopener">[Model] Add Muse Glimmer 1.5 support</a></div>
-        <div class="prop-note">
-          vLLM · 新 PR · @ruanslv — 为 vLLM 新增 Muse Glimmer 1.5 模型支持，包含 1.5 版视觉与视频输入（muse-glimmer-1.5 projector），并支持混合 INT4 全局 / FP16 SWA KV cache（--cache-type-k-swa / --cache-type-v-swa）。        </div>
+    <div class="scan-item">
+      <div class="scan-rank">3</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/58536" target="_blank" rel="noopener">[Feat] diffusion: Fill the residency warmup record with phases, layer uses and stage timings</a></div>
+        <div class="scan-meta">SGLang · 新功能 — 58172 and #58171, which this branch used to carry, are on main, and so is the component transfer rollback it carried from an earlier revision of #58172, which #58560 has since replaced.…</div>
       </div>
-      <div class="prop-side">8 评论<br>7 reaction</div>
     </div>
-    <div class="prop-item">
-      <div class="prop-rank">2</div>
-      <div class="prop-score">0.77</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/pytorch/pytorch/pull/210326" target="_blank" rel="noopener">Speed up the call path in `nn/modules/module.py`, also accelerating direct `module(x)` invocations (Contributed by Benedikt Johannes)</a></div>
-        <div class="prop-note">
-          PyTorch · 新 PR · @benediktjohannes — 优化 nn.Module 调用路径，从 PyTorch 2.16 起移除热路径上的 tracing-state 检查，加速直接 module(x) 调用。        </div>
+    <div class="scan-item">
+      <div class="scan-rank">4</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/52616" target="_blank" rel="noopener">[Perf] [NPU] dcp: packed rank-major KV read, gather prime, and chunked context gathers</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — This PR speeds up long-context DSA on Ascend by letting attention read the gathered prefix KV directly. Instead of copying KV rows back into token order at every layer, we remap the top-k indices to point to the right ro…</div>
       </div>
-      <div class="prop-side">12 评论<br>0 reaction</div>
     </div>
-    <div class="prop-item">
-      <div class="prop-rank">3</div>
-      <div class="prop-score">0.76</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/NVIDIA/Megatron-LM/pull/10874" target="_blank" rel="noopener">Support precision-aware FP16 moments with chunked optimizer state offload</a></div>
-        <div class="prop-note">
-          Megatron-LM · 新 PR · @zianglih — 支持 Transformer Engine FusedAdam 的 precision-aware FP16 优化器 moments（含 fp16/bf16/fp32 混合组合与 --store-param-remainders），并与 --chunked-optimizer-state-offload 组合使用。        </div>
+    <div class="scan-item">
+      <div class="scan-rank">5</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/58442" target="_blank" rel="noopener">[Perf] [Ascend] hicache: Reuse DeepSeek V4 page slot indices across H2D layers</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — During DeepSeek V4 HiCache host-to-device (H2D) transfers on Ascend, DeepSeekV4PagedHostPool.load_to_device_per_layer() repeatedly computes host and device page slot indices for every layer, even though the physical tran…</div>
       </div>
-      <div class="prop-side">15 评论<br>0 reaction</div>
-    </div>
-    <div class="prop-item">
-      <div class="prop-rank">4</div>
-      <div class="prop-score">0.75</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/vllm-project/vllm/pull/75784" target="_blank" rel="noopener">[ROCm][MiniMax-M3.1] Add core amd_kernels target routes for single-node TP4/TP1 serving</a></div>
-        <div class="prop-note">
-          vLLM · 新 PR · @benenzhu — 为 ROCm 上的 MiniMax-M3.1 接入核心 amd_kernels 目标路由（gemm、moe、qkv、attention、indexer、norm），支持单节点 TP4/TP1 与 gfx950 服务。        </div>
-      </div>
-      <div class="prop-side">8 评论<br>0 reaction</div>
-    </div>
-    <div class="prop-item">
-      <div class="prop-rank">5</div>
-      <div class="prop-score">0.75</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/sgl-project/sglang/pull/59476" target="_blank" rel="noopener">[Perf] kernels: Blackwell CuTe-DSL MXFP4 MoE, SM12x b12x MXFP8 linear, and NVLS wide-residual push</a></div>
-        <div class="prop-note">
-          SGLang · 新 PR · @JustinTong0323 — 新增与模型无关的 Blackwell/SM12x kernel 能力：flashinfer_cutedsl 中的 MXFP4 W4A8 MoE（含非门控 clamped_relu2 激活与 SM103a non-SwapAB 大 token prefill 快路径）、SM12x b12x MXFP8 linear，以及 NVLS wide-residual push 通信优化。        </div>
-      </div>
-      <div class="prop-side">7 评论<br>0 reaction</div>
-    </div>
-    <div class="prop-item">
-      <div class="prop-rank">6</div>
-      <div class="prop-score">0.71</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/vllm-project/vllm/pull/75713" target="_blank" rel="noopener">[Model] Mistral5: implement compute_logits_local for batch-sharded sampling</a></div>
-        <div class="prop-note">
-          vLLM · 新 PR · @ericlewis — batch_sharded_sampling_enabled gates --enable-batch-sharded-sampling on hasattr(target_model, "compute_logits_local"). Because neither MistralLarge5ForCausalLM nor MistralLarge5ForConditionalGeneration implements compute…        </div>
-      </div>
-      <div class="prop-side">2 评论<br>1 reaction</div>
-    </div>
-    <div class="prop-item">
-      <div class="prop-rank">7</div>
-      <div class="prop-score">0.71</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/NVIDIA/Megatron-LM/pull/10868" target="_blank" rel="noopener">[Bridge] Add Kimi-Linear (KimiLinearForCausalLM) conversion</a></div>
-        <div class="prop-note">
-          Megatron-LM · 新 PR · @ifed-ucsd — What does this PR do?
-
-Adds Hugging Face ↔ Megatron conversion for Kimi-Linear (KimiLinearForCausalLM, e.g. moonshotai/Kimi-Linear-48B-A3B-Instruct) as a Megatron Core HybridModel.
-Issue tracking
-
-Linked issue: #10867
-Ch…        </div>
-      </div>
-      <div class="prop-side">7 评论<br>0 reaction</div>
-    </div>
-    <div class="prop-item">
-      <div class="prop-rank">8</div>
-      <div class="prop-score">0.70</div>
-      <div class="prop-main">
-        <div class="prop-title"><a href="https://github.com/vllm-project/vllm/pull/75726" target="_blank" rel="noopener">[Perf][KVConnector] Opt in to pre_forward async KV loads</a></div>
-        <div class="prop-note">
-          vLLM · 新 PR · @wjinxu — Follow-up to #53333. Adds a read-only opt-in property KVConnectorBase_V1.start_load_kv_before_forward (default False, zero user config) so connectors whose start_load_kv() only enqueues onto background loops/queues ( boo…        </div>
-      </div>
-      <div class="prop-side">5 评论<br>0 reaction</div>
     </div>
   </div>
 
-  <h2 class="section">全部追踪</h2>
-  <div class="table-wrap">
-    <div class="filterbar">
-      <input id="tableSearch" type="search" placeholder="搜索 PR / Release 标题…" aria-label="搜索标题">
-      <select id="repoSelect" aria-label="按项目筛选">
-        <option value="">全部项目</option>
-        <option value="vLLM">vLLM（39）</option>
-        <option value="SGLang">SGLang（80）</option>
-        <option value="DeepSeek">DeepSeek（1）</option>
-        <option value="Megatron-LM">Megatron-LM（21）</option>
-        <option value="PyTorch">PyTorch（8）</option>
-        <option value="TransformerEngine">TransformerEngine（4）</option>
-        <option value="LMCache">LMCache（5）</option>
-        <option value="Mooncake">Mooncake（5）</option>
-        <option value="verl">verl（5）</option>
-      </select>
-      <button class="filter-btn active" type="button" data-event-filter="all">全部</button>
-      <button class="filter-btn" type="button" data-event-filter="merged">已合入</button>
-      <button class="filter-btn" type="button" data-event-filter="opened">新 PR</button>
-      <button class="filter-btn" type="button" data-event-filter="released">Release</button>
+  <h2 class="section">DeepSeek 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">DeepSeek</span>
+      <span class="track-counts">
+        关键动态 <b>1</b> ·
+        已落地 <b>0</b> ·
+        在途 <b>1</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
     </div>
-    <div class="table-scroll">
-      <table id="trackingTable">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>项目</th>
-            <th>事件</th>
-            <th>标题</th>
-            <th>综合</th>
-            <th>LLM</th>
-            <th>评论</th>
-            <th>改动</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[bridge] add bridge-local deepseek-v4.1 conversion">
-            <td class="num"><span class="rank-num">1</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10406" target="_blank" rel="noopener">[Bridge] Add Bridge-local DeepSeek-V4.1 conversion</a>
-<span class="sub">在 megatron/bridge 下新增 Bridge 本地的 DeepSeek-V4.1 (Flash) 模型、Hugging Face 转换桥和 GB300 训练配方，包含 CSA2 稀疏注意力、单遍 hyper-connections 与 Engram n-gram memory，并复用融合内核。</span>            </td>
-            <td class="num"><b>0.91</b></td>
-            <td class="num">0.80</td>
-            <td class="num">28</td>
-            <td class="num">47 files<br>+14488/-1</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] quantization: use cuda group-quant fast path and fuse bias in block int8 linear">
-            <td class="num"><span class="rank-num">2</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/55880" target="_blank" rel="noopener">[Perf] quantization: use CUDA group-quant fast path and fuse bias in block INT8 linear</a>
-<span class="sub">In apply_w8a8_block_int8_linear, activation quantization currently always runs the Triton per_token_group_quant_int8 kernel even on CUDA inputs that meet the alignment and group-size requirements of the faster CUDA sglan…</span>            </td>
-            <td class="num"><b>0.87</b></td>
-            <td class="num">—</td>
-            <td class="num">22</td>
-            <td class="num">4 files<br>+279/-8</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="feat(dsa): batch-invariant simplified dsa-over-gqa on native flashinfer path + all-gather cp">
-            <td class="num"><span class="rank-num">3</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10172" target="_blank" rel="noopener">feat(dsa): Batch-invariant simplified DSA-over-GQA on native FlashInfer path + all-gather CP</a>
-<span class="sub">使简化版 DSA-over-GQA 在 decode、prefill、混合 batch 和训练间保持 batch-invariant（跨 batch size、token 顺序、step 切分及训练/生成按位一致），并新增 all-gather context parallelism 与 packed THD 序列打包。</span>            </td>
-            <td class="num"><b>0.86</b></td>
-            <td class="num">0.80</td>
-            <td class="num">18</td>
-            <td class="num">9 files<br>+2890/-290</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[mfsdp v2] implement a symmetric-memory uneven rs">
-            <td class="num"><span class="rank-num">4</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10230" target="_blank" rel="noopener">[MFSDP v2] Implement a symmetric-memory uneven RS</a>
-<span class="sub">What does this PR do?
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/3FS/pull/501" target="_blank" rel="noopener">feat(net): backport NIC prefix filter support (#75, #125, #185, #338)</a></div>
+      <span class="track-meta">3FS · 新功能 · 在途</span>
+<div class="track-note">DeepSeek 回移植了 NIC 前缀过滤支持，包括监听 bonding NIC、xgbe 网卡以及自定义 TCP NIC 前缀配置。</div>    </div>
+  </section>
 
-Supports uneven-shard DBuffer.reduce_scatter() from symmetric-memory buffers, which previously raised NotImplementedError, behind a symmetric_reduce_scatter helper.
-
-Stacked on #10423 (a fix of sym…</span>            </td>
-            <td class="num"><b>0.86</b></td>
-            <td class="num">—</td>
-            <td class="num">17</td>
-            <td class="num">5 files<br>+402/-37</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[feat] diffusion: fill the residency warmup record with phases, layer uses and stage timings">
-            <td class="num"><span class="rank-num">5</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/58536" target="_blank" rel="noopener">[Feat] diffusion: Fill the residency warmup record with phases, layer uses and stage timings</a>
-<span class="sub">58172 and #58171, which this branch used to carry, are on main, and so is the component transfer rollback it carried from an earlier revision of #58172, which #58560 has since replaced.…</span>            </td>
-            <td class="num"><b>0.86</b></td>
-            <td class="num">—</td>
-            <td class="num">5</td>
-            <td class="num">11 files<br>+1561/-146</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] [npu] dcp: packed rank-major kv read, gather prime, and chunked context gathers">
-            <td class="num"><span class="rank-num">6</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/52616" target="_blank" rel="noopener">[Perf] [NPU] dcp: packed rank-major KV read, gather prime, and chunked context gathers</a>
-<span class="sub">This PR speeds up long-context DSA on Ascend by letting attention read the gathered prefix KV directly. Instead of copying KV rows back into token order at every layer, we remap the top-k indices to point to the right ro…</span>            </td>
-            <td class="num"><b>0.86</b></td>
-            <td class="num">—</td>
-            <td class="num">7</td>
-            <td class="num">11 files<br>+974/-32</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] [ascend] hicache: reuse deepseek v4 page slot indices across h2d layers">
-            <td class="num"><span class="rank-num">7</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/58442" target="_blank" rel="noopener">[Perf] [Ascend] hicache: Reuse DeepSeek V4 page slot indices across H2D layers</a>
-<span class="sub">During DeepSeek V4 HiCache host-to-device (H2D) transfers on Ascend, DeepSeekV4PagedHostPool.load_to_device_per_layer() repeatedly computes host and device page slot indices for every layer, even though the physical tran…</span>            </td>
-            <td class="num"><b>0.86</b></td>
-            <td class="num">—</td>
-            <td class="num">6</td>
-            <td class="num">5 files<br>+240/-56</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[feat] kda: support a bf16 recurrent state in fused decode">
-            <td class="num"><span class="rank-num">8</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/54885" target="_blank" rel="noopener">[Feat] kda: support a bf16 recurrent state in fused decode</a>
-<span class="sub">SGLang 的 fused KDA decode JIT kernel 现在支持 bf16 recurrent state：kernel 按 state 类型模板化，TMA 直接搬运 bf16 state，递推时扩到 fp32 再写回 bf16，并在 SM90+ 且 16B 对齐时启用。</span>            </td>
-            <td class="num"><b>0.85</b></td>
-            <td class="num">0.80</td>
-            <td class="num">28</td>
-            <td class="num">6 files<br>+200/-54</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="add speculative-sampling primitives to the sampling backends">
-            <td class="num"><span class="rank-num">9</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10461" target="_blank" rel="noopener">Add speculative-sampling primitives to the sampling backends</a>
-<span class="sub">Megatron-LM 在推理采样后端新增 speculative-sampling 原语，包括 probs_kernel 等接口，Torch 默认实现与 FlashInferSampling 实现均支持 temperature、top-k、top-p 过滤。</span>            </td>
-            <td class="num"><b>0.85</b></td>
-            <td class="num">0.80</td>
-            <td class="num">21</td>
-            <td class="num">6 files<br>+742/-31</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add muse spark open and nemotron-3/3.5 native sft recipes">
-            <td class="num"><span class="rank-num">10</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10761" target="_blank" rel="noopener">[recipes] Add Muse Spark Open and Nemotron-3/3.5 native SFT recipes</a>
-<span class="sub">What does this PR do?
-
-Add native Megatron-LM SFT recipes for Muse Spark Open and for Nemotron-3 and Nemotron-3.5 Lightning, ported from Megatron Bridge's recipes at c935cf135.…</span>            </td>
-            <td class="num"><b>0.85</b></td>
-            <td class="num">—</td>
-            <td class="num">10</td>
-            <td class="num">5 files<br>+1298/-31</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="feat(dsa-gqa): support tensor and sequence parallelism in training">
-            <td class="num"><span class="rank-num">11</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10291" target="_blank" rel="noopener">feat(dsa-gqa): support tensor and sequence parallelism in training</a>
-<span class="sub">为 DSA-over-GQA 训练和 no-grad eval 启用 tensor + sequence parallelism，在 forward/backward 中临时 gather SP 分片的 hidden_states，并保留 SP 带来的激活内存节省。</span>            </td>
-            <td class="num"><b>0.85</b></td>
-            <td class="num">0.80</td>
-            <td class="num">17</td>
-            <td class="num">7 files<br>+899/-55</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add inkling 2 small native sft recipes">
-            <td class="num"><span class="rank-num">12</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10676" target="_blank" rel="noopener">[recipes] Add Inkling 2 Small native SFT recipes</a>
-<span class="sub">What does this PR do?
-
-Add native Megatron-LM SFT recipes for Inkling 2 Small, ported from Megatron Bridge's Inkling 2 Small text SFT recipes, to megatron/bridge/models/inkling/inkling2/recipes/gb200/inkling2.py, next to…</span>            </td>
-            <td class="num"><b>0.84</b></td>
-            <td class="num">—</td>
-            <td class="num">11</td>
-            <td class="num">4 files<br>+727/-27</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add deepseek-v4 pretraining recipes">
-            <td class="num"><span class="rank-num">13</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10817" target="_blank" rel="noopener">[recipes] Add DeepSeek-V4 pretraining recipes</a>
-<span class="sub">What does this PR do?
-
-Add native Megatron-LM pretraining recipes for DeepSeek-V4-Flash on GB200, ported from Megatron Bridge's DeepSeek-V4 GB200 recipes.…</span>            </td>
-            <td class="num"><b>0.84</b></td>
-            <td class="num">—</td>
-            <td class="num">10</td>
-            <td class="num">5 files<br>+617/-0</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[feat] moe: enable flashinfer megamoe on rubin">
-            <td class="num"><span class="rank-num">14</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/57345" target="_blank" rel="noopener">[Feat] moe: Enable FlashInfer MegaMoE on Rubin</a>
-<span class="sub">The FlashInfer MegaMoE adapter currently admits Blackwell only. FlashInfer also provides CuTe DSL kernels for Rubin.
-
-Enable flashinfer_megamoe on Rubin for NVFP4, MXFP8, and MXFP4 expert weights.…</span>            </td>
-            <td class="num"><b>0.83</b></td>
-            <td class="num">—</td>
-            <td class="num">9</td>
-            <td class="num">4 files<br>+281/-80</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add qwen3.5-35b-a3b native sft recipes">
-            <td class="num"><span class="rank-num">15</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10735" target="_blank" rel="noopener">[recipes] Add Qwen3.5-35B-A3B native SFT recipes</a>
-<span class="sub">What does this PR do?
-
-Add native SFT recipes for Qwen3.5-35B-A3B to megatron/bridge/models/qwen/qwen35/recipes/gb200/qwen35.py, next to its pretraining recipes, ported from Megatron Bridge's four GB200 Qwen3.5-35B-A3B t…</span>            </td>
-            <td class="num"><b>0.83</b></td>
-            <td class="num">—</td>
-            <td class="num">12</td>
-            <td class="num">2 files<br>+542/-21</td>
-          </tr>
-          <tr data-repo="TransformerEngine" data-event="merged" data-title="[pytorch] add nvfp4 ue5m3 single-level weight/activation zoo factory">
-            <td class="num"><span class="rank-num">16</span></td>
-            <td><span class="repo-badge">TransformerEngine</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/TransformerEngine/pull/4134" target="_blank" rel="noopener">[PyTorch] Add NVFP4 UE5M3 single-level weight/activation zoo factory</a>
-<span class="sub">Adds nvfp4_ue5m3_tensor_scaled_grad_factory to the CustomRecipe quantizer factory zoo.
-It is a base NVFP4 recipe with UE5M3 block scales, single-level scaling for weights and activations, and two-level scaling for gradie…</span>            </td>
-            <td class="num"><b>0.83</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">4 files<br>+379/-25</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[model] add muse glimmer 1.5 support">
-            <td class="num"><span class="rank-num">17</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75696" target="_blank" rel="noopener">[Model] Add Muse Glimmer 1.5 support</a>
-<span class="sub">为 vLLM 新增 Muse Glimmer 1.5 模型支持，包含 1.5 版视觉与视频输入（muse-glimmer-1.5 projector），并支持混合 INT4 全局 / FP16 SWA KV cache（--cache-type-k-swa / --cache-type-v-swa）。</span>            </td>
-            <td class="num"><b>0.82</b></td>
-            <td class="num">0.80</td>
-            <td class="num">8</td>
-            <td class="num">5 files<br>+721/-78</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] [npu] minimax-h3: optimize video vae normalization and rope">
-            <td class="num"><span class="rank-num">18</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/55070" target="_blank" rel="noopener">[Perf] [NPU] MiniMax-H3: Optimize video VAE normalization and RoPE</a>
-<span class="sub">Reduce MiniMax-H3 video VAE decode overhead on Ascend NPUs by reusing existing NPU operators and avoiding an unsupported streaming encode path.
-runtime/models/vaes/minimax_h3_video_vae/attention.py: create the NPU RoPE o…</span>            </td>
-            <td class="num"><b>0.81</b></td>
-            <td class="num">—</td>
-            <td class="num">7</td>
-            <td class="num">6 files<br>+63/-23</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add beam native sft recipes">
-            <td class="num"><span class="rank-num">19</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10675" target="_blank" rel="noopener">[recipes] Add Beam native SFT recipes</a>
-<span class="sub">What does this PR do?
-
-Add native Megatron-LM SFT recipes for Beam 1.0 501B-A23B, ported from Megatron Bridge's Beam SFT recipes, next to the Beam pretraining recipes from #10432.…</span>            </td>
-            <td class="num"><b>0.81</b></td>
-            <td class="num">—</td>
-            <td class="num">10</td>
-            <td class="num">2 files<br>+178/-20</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add moonlight-16b-a3b native sft recipes">
-            <td class="num"><span class="rank-num">20</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10674" target="_blank" rel="noopener">[recipes] Add Moonlight-16B-A3B native SFT recipes</a>
-<span class="sub">What does this PR do?
-
-Add native SFT recipes for Moonlight-16B-A3B to megatron/bridge/models/deepseek/deepseek_v3/recipes/h100/moonlight.py, next to its pretraining recipes, ported from Megatron Bridge's H100 Moonlight-…</span>            </td>
-            <td class="num"><b>0.81</b></td>
-            <td class="num">—</td>
-            <td class="num">9</td>
-            <td class="num">2 files<br>+212/-6</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="feat: add phased model support skill and training verification">
-            <td class="num"><span class="rank-num">21</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10446" target="_blank" rel="noopener">feat: add phased model support skill and training verification</a>
-<span class="sub">新增 skills/mbridge-model-support 三阶段模型支持技能与可执行验证流程，覆盖 Bridge 模型实现、HF 导入导出、reference-logit 校验、BSHD 训练、CP/packed-layout 正确性及 128k THD SFT 与 checkpoint 连续性。</span>            </td>
-            <td class="num"><b>0.80</b></td>
-            <td class="num">0.60</td>
-            <td class="num">25</td>
-            <td class="num">11 files<br>+2055/-0</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] schedule_policies: replace simulated radixcache with hash set for in-batch prefix caching">
-            <td class="num"><span class="rank-num">22</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/57508" target="_blank" rel="noopener">[Perf] schedule_policies: replace simulated RadixCache with hash set for in-batch prefix caching</a>
-<span class="sub">In SchedulePlanner._compute_prefix_matches(), cache-aware scheduling policies (lpm, shortest-prefill-first, hrrn) perform in-batch prefix caching on eligible waiting requests.
-
-Currently, this check uses a simulated Radi…</span>            </td>
-            <td class="num"><b>0.80</b></td>
-            <td class="num">—</td>
-            <td class="num">6</td>
-            <td class="num">3 files<br>+148/-32</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[feat] jinaocr: add model support">
-            <td class="num"><span class="rank-num">23</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/49952" target="_blank" rel="noopener">[Feat] jinaocr: Add model support</a>
-<span class="sub">为 SGLang 新增 jina-ocr-v1 原生支持，复用 DeepseekOCRForCausalLM 作为目标模型，并通过现有 EAGLE 路径服务单个 dense MTP draft head。</span>            </td>
-            <td class="num"><b>0.80</b></td>
-            <td class="num">0.60</td>
-            <td class="num">15</td>
-            <td class="num">11 files<br>+464/-3</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] [npu] minimax-h3: optimize minimax-h3 audio vae decoding">
-            <td class="num"><span class="rank-num">24</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/58724" target="_blank" rel="noopener">[Perf] [NPU] MiniMax-H3: optimize MiniMax-H3 audio VAE decoding</a>
-<span class="sub">This PR speeds up MiniMax-H3 audio VAE decoding on Ascend by replacing supported transposed convolutions with polyphase conv1d operations.
-
-Generating a 5-second video saved about 0.8 s of combined audio and video decode…</span>            </td>
-            <td class="num"><b>0.80</b></td>
-            <td class="num">—</td>
-            <td class="num">8</td>
-            <td class="num">2 files<br>+85/-1</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] pd: async d2h for prefill eagle/mtp draft inputs and dsa/mamba state indices">
-            <td class="num"><span class="rank-num">25</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/54891" target="_blank" rel="noopener">[Perf] pd: Async D2H for prefill EAGLE/MTP draft inputs and DSA/Mamba state indices</a>
-<span class="sub">在 PD prefill 服务器上为 EAGLE/MTP draft 输入及 DSA/Mamba 状态索引引入异步 D2H 拷贝，消除 overlap scheduling 下调度线程上的阻塞式设备到主机同步。</span>            </td>
-            <td class="num"><b>0.79</b></td>
-            <td class="num">0.60</td>
-            <td class="num">38</td>
-            <td class="num">6 files<br>+364/-66</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add minimax-m3 native sft recipe">
-            <td class="num"><span class="rank-num">26</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10678" target="_blank" rel="noopener">[recipes] Add MiniMax-M3 native SFT recipe</a>
-<span class="sub">What does this PR do?
-
-Add a native Megatron-LM SFT recipe for MiniMax-M3's language model, minimax_m3_sft_128gpu_h100_bf16_config, next to the MiniMax-M3 pretraining recipe from #10421.…</span>            </td>
-            <td class="num"><b>0.79</b></td>
-            <td class="num">—</td>
-            <td class="num">7</td>
-            <td class="num">2 files<br>+91/-11</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="support caller-supplied row norm recipes in the distributed optimizer">
-            <td class="num"><span class="rank-num">27</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10299" target="_blank" rel="noopener">Support caller-supplied row norm recipes in the distributed optimizer</a>
-<span class="sub">为分布式优化器新增 param_norm_recipe 参数，允许调用方指定可训练权重矩阵及逐行缩放规则，并支持自定义 ParamNormRule 的 multipliers 与 validation_key。</span>            </td>
-            <td class="num"><b>0.79</b></td>
-            <td class="num">0.60</td>
-            <td class="num">19</td>
-            <td class="num">9 files<br>+1196/-169</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="add checkpoint-coordinate helpers for mfsdp v2 shards">
-            <td class="num"><span class="rank-num">28</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10603" target="_blank" rel="noopener">Add checkpoint-coordinate helpers for MFSDP v2 shards</a>
-<span class="sub">新增 MFSDP v2 分片的 checkpoint 坐标辅助函数，基于 PyTorch CheckpointableTensor 协议设置 global_shape、global_offsets、local_offsets 和 local_sizes，并支持优化器状态坐标复制。</span>            </td>
-            <td class="num"><b>0.78</b></td>
-            <td class="num">0.60</td>
-            <td class="num">35</td>
-            <td class="num">4 files<br>+379/-8</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[feat] server_args: decide automatic kv sizing in one module with a validated allowlist (4/6)">
-            <td class="num"><span class="rank-num">29</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/55305" target="_blank" rel="noopener">[Feat] server_args: Decide automatic KV sizing in one module with a validated allowlist (4/6)</a>
-<span class="sub">SGLang 将自动 KV 内存池 sizing 决策收敛到单一模块，并引入经过验证的 allowlist（在已验证场景默认开启），属于 KV 自动 sizing 系列的第 4/6 个 PR。</span>            </td>
-            <td class="num"><b>0.78</b></td>
-            <td class="num">0.60</td>
-            <td class="num">8</td>
-            <td class="num">13 files<br>+578/-255</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="merged" data-title="[feature][spec decode] add short-form launch support for lilicorr speculators config-format">
-            <td class="num"><span class="rank-num">30</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75008" target="_blank" rel="noopener">[Feature][Spec Decode] Add short-form launch support for LiLiCorr Speculators config-format</a>
-<span class="sub">https://github.com/vllm-project/speculators/pull/1391 added support for LiLiCorr drafter training to Speculators. This pr adds lilicorr speculators config integration to allow for easier drafter serving.…</span>            </td>
-            <td class="num"><b>0.77</b></td>
-            <td class="num">—</td>
-            <td class="num">5</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] kvshard: eliminate host syncs in extend and kv write planning">
-            <td class="num"><span class="rank-num">31</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/57942" target="_blank" rel="noopener">[Perf] KVShard: Eliminate host syncs in extend and KV write planning</a>
-<span class="sub">With --enable-kv-cache-sharding, the scheduler waits for the GPU at two points in sharded prefill. Before the forward pass, begin_shard_extend reads a GPU scalar for each request and uses torch.unique, torch.bincount, an…</span>            </td>
-            <td class="num"><b>0.77</b></td>
-            <td class="num">—</td>
-            <td class="num">4</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="PyTorch" data-event="opened" data-title="speed up the call path in `nn/modules/module.py`, also accelerating direct `module(x)` invocations (contributed by benedikt johannes)">
-            <td class="num"><span class="rank-num">32</span></td>
-            <td><span class="repo-badge">PyTorch</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/pytorch/pytorch/pull/210326" target="_blank" rel="noopener">Speed up the call path in `nn/modules/module.py`, also accelerating direct `module(x)` invocations (Contributed by Benedikt Johannes)</a>
-<span class="sub">优化 nn.Module 调用路径，从 PyTorch 2.16 起移除热路径上的 tracing-state 检查，加速直接 module(x) 调用。</span>            </td>
-            <td class="num"><b>0.77</b></td>
-            <td class="num">0.80</td>
-            <td class="num">12</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add llama 3, 3.1 and 3.2 native sft recipes">
-            <td class="num"><span class="rank-num">33</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10673" target="_blank" rel="noopener">[recipes] Add Llama 3, 3.1 and 3.2 native SFT recipes</a>
-<span class="sub">What does this PR do?
-
-Add native SFT recipes for Llama 3, 3.1 and 3.2 to megatron/bridge/models/llama/recipes/h100/llama.py, next to the Llama pretraining recipes, ported from Megatron Bridge's H100 Llama SFT recipes.…</span>            </td>
-            <td class="num"><b>0.77</b></td>
-            <td class="num">—</td>
-            <td class="num">5</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add k-exaone 2.0 native sft recipe">
-            <td class="num"><span class="rank-num">34</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10677" target="_blank" rel="noopener">[recipes] Add K-EXAONE 2.0 native SFT recipe</a>
-<span class="sub">What does this PR do?
-
-Add a native Megatron-LM SFT recipe for K-EXAONE 2.0 750B-A37B, exaone_moe_2_0_750b_a37_sft_512gpu_h100_bf16_config, next to the K-EXAONE 2.0 pretraining recipe from #10452.…</span>            </td>
-            <td class="num"><b>0.77</b></td>
-            <td class="num">—</td>
-            <td class="num">5</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add glm-5 and glm-5.2 native sft recipes">
-            <td class="num"><span class="rank-num">35</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10737" target="_blank" rel="noopener">[recipes] Add GLM-5 and GLM-5.2 native SFT recipes</a>
-<span class="sub">What does this PR do?
-
-Add native Megatron-LM SFT recipes for GLM-5 and GLM-5.2, ported from Megatron Bridge's GLM-5 recipes at c935cf1354b6b5e953b5fddc2d031e6237374be6, next to the GLM pretraining recipes.…</span>            </td>
-            <td class="num"><b>0.77</b></td>
-            <td class="num">—</td>
-            <td class="num">5</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="opened" data-title="support precision-aware fp16 moments with chunked optimizer state offload">
-            <td class="num"><span class="rank-num">36</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10874" target="_blank" rel="noopener">Support precision-aware FP16 moments with chunked optimizer state offload</a>
-<span class="sub">支持 Transformer Engine FusedAdam 的 precision-aware FP16 优化器 moments（含 fp16/bf16/fp32 混合组合与 --store-param-remainders），并与 --chunked-optimizer-state-offload 组合使用。</span>            </td>
-            <td class="num"><b>0.76</b></td>
-            <td class="num">0.80</td>
-            <td class="num">15</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="merged" data-title="[recipe] add primeintellect/intellect-4">
-            <td class="num"><span class="rank-num">37</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75484" target="_blank" rel="noopener">[Recipe] Add PrimeIntellect/INTELLECT-4</a>
-<span class="sub">INTELLECT-4 (DeepseekV4ForCausalLM, 284B total / 13B active) is served by vLLM through the intellect4 tokenizer mode, reasoning parser and tool parser added in #73587.…</span>            </td>
-            <td class="num"><b>0.76</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[rocm][minimax-m3.1] add core amd_kernels target routes for single-node tp4/tp1 serving">
-            <td class="num"><span class="rank-num">38</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75784" target="_blank" rel="noopener">[ROCm][MiniMax-M3.1] Add core amd_kernels target routes for single-node TP4/TP1 serving</a>
-<span class="sub">为 ROCm 上的 MiniMax-M3.1 接入核心 amd_kernels 目标路由（gemm、moe、qkv、attention、indexer、norm），支持单节点 TP4/TP1 与 gfx950 服务。</span>            </td>
-            <td class="num"><b>0.75</b></td>
-            <td class="num">0.80</td>
-            <td class="num">8</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] kernels: blackwell cute-dsl mxfp4 moe, sm12x b12x mxfp8 linear, and nvls wide-residual push">
-            <td class="num"><span class="rank-num">39</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59476" target="_blank" rel="noopener">[Perf] kernels: Blackwell CuTe-DSL MXFP4 MoE, SM12x b12x MXFP8 linear, and NVLS wide-residual push</a>
-<span class="sub">新增与模型无关的 Blackwell/SM12x kernel 能力：flashinfer_cutedsl 中的 MXFP4 W4A8 MoE（含非门控 clamped_relu2 激活与 SM103a non-SwapAB 大 token prefill 快路径）、SM12x b12x MXFP8 linear，以及 NVLS wide-residual push 通信优化。</span>            </td>
-            <td class="num"><b>0.75</b></td>
-            <td class="num">0.80</td>
-            <td class="num">7</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] diffusion: reduce wan lora, hunyuan3d and ltx-2 denoising overhead">
-            <td class="num"><span class="rank-num">40</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59178" target="_blank" rel="noopener">[Perf] diffusion: Reduce Wan LoRA, Hunyuan3D and LTX-2 denoising overhead</a>
-<span class="sub">Reduces median request latency by 14.7% for Wan 2.1 dynamic LoRA and 4.6% for LTX-2.3 HQ on one H200.
-Reduces Hunyuan3D shape denoising time by 10.3% on the same GPU, with paint and export still enabled.
-
-These three cas…</span>            </td>
-            <td class="num"><b>0.75</b></td>
-            <td class="num">—</td>
-            <td class="num">2</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="LMCache" data-event="merged" data-title="[mp][l2] add a read-only fsck for the fs l2 directory">
-            <td class="num"><span class="rank-num">41</span></td>
-            <td><span class="repo-badge">LMCache</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/LMCache/LMCache/pull/7329" target="_blank" rel="noopener">[MP][L2] Add a read-only fsck for the FS L2 directory</a>
-<span class="sub">Implements P1 of #7086: a read-only lmcache tool fsck for an FS L2 directory. No on-disk format change, no repair.
-
-What it does: scans the direct children of an FS L2 base_path and reports
-undecodable_name — the name do…</span>            </td>
-            <td class="num"><b>0.75</b></td>
-            <td class="num">—</td>
-            <td class="num">4</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] mem_cache: pin band page ids on supported accelerators">
-            <td class="num"><span class="rank-num">42</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/55480" target="_blank" rel="noopener">[Perf] mem_cache: Pin Band page IDs on supported accelerators</a>
-<span class="sub">The Band allocator builds KV cache page IDs on the host and stages them in pinned memory only for targets with the cuda device type. Other accelerators can benefit from the performance benefits to using pinned memory as…</span>            </td>
-            <td class="num"><b>0.74</b></td>
-            <td class="num">—</td>
-            <td class="num">2</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="merged" data-title="[rocm][perf][dsv4.1] opt-in fp8 target lm head shared with the dspark">
-            <td class="num"><span class="rank-num">43</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/73133" target="_blank" rel="noopener">[ROCm][Perf][DSv4.1] Opt-in FP8 target LM head shared with the DSpark</a>
-<span class="sub">Purpose
-
-DeepSeek-V4.1-Flash with a DSpark drafter and "draft_lm_head_quantization": "fp8" already holds an FP8 copy of the target's LM head for the drafter, while the target still reads the BF16 head at every verify ste…</span>            </td>
-            <td class="num"><b>0.74</b></td>
-            <td class="num">—</td>
-            <td class="num">14</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="TransformerEngine" data-event="released" data-title="v2.22.0">
-            <td class="num"><span class="rank-num">44</span></td>
-            <td><span class="repo-badge">TransformerEngine</span></td>
-            <td><span class="row-event released">Release</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/TransformerEngine/releases/tag/v2.22.0" target="_blank" rel="noopener">v2.22.0</a>
-<span class="sub">Transformer Engine v2.22 Release Notes
-Key Features and Enhancements
-[PyTorch] Added experimental sparse attention support for DSv4 through DSv4Attention, Compressor, Indexer, dense_indexer_loss_scores, and dense_indexer…</span>            </td>
-            <td class="num"><b>0.74</b></td>
-            <td class="num">—</td>
-            <td class="num">0</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[feat] sgl-router: consume per-rank concrete kv-event endpoints for multi-node dp discovery">
-            <td class="num"><span class="rank-num">45</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59488" target="_blank" rel="noopener">[Feat] sgl-router: Consume per-rank concrete KV-event endpoints for multi-node DP discovery</a>
-<span class="sub">In multi-node data-parallel serving, each DP rank's ZMQ KV-event / load publisher binds on the node that hosts the rank, while /server_info is served by one node and advertises a single scalar endpoint_host plus *_port_b…</span>            </td>
-            <td class="num"><b>0.73</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="merged" data-title="[renderer][entrypoint] separate rawchatparams from chatparams">
-            <td class="num"><span class="rank-num">46</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75523" target="_blank" rel="noopener">[Renderer][Entrypoint] Separate RawChatParams from ChatParams</a>
-<span class="sub">Introduce RawChatParams to distinguish raw request parameters from effective ChatParams. Centralize default resolution and parameter precedence in BaseRenderer.resolve_chat_params().
-
-Part of #73320
-
-This refactoring pre…</span>            </td>
-            <td class="num"><b>0.72</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[model] mistral5: implement compute_logits_local for batch-sharded sampling">
-            <td class="num"><span class="rank-num">47</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75713" target="_blank" rel="noopener">[Model] Mistral5: implement compute_logits_local for batch-sharded sampling</a>
-<span class="sub">batch_sharded_sampling_enabled gates --enable-batch-sharded-sampling on hasattr(target_model, "compute_logits_local"). Because neither MistralLarge5ForCausalLM nor MistralLarge5ForConditionalGeneration implements compute…</span>            </td>
-            <td class="num"><b>0.71</b></td>
-            <td class="num">—</td>
-            <td class="num">2</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="opened" data-title="[bridge] add kimi-linear (kimilinearforcausallm) conversion">
-            <td class="num"><span class="rank-num">48</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10868" target="_blank" rel="noopener">[Bridge] Add Kimi-Linear (KimiLinearForCausalLM) conversion</a>
-<span class="sub">What does this PR do?
-
-Adds Hugging Face ↔ Megatron conversion for Kimi-Linear (KimiLinearForCausalLM, e.g. moonshotai/Kimi-Linear-48B-A3B-Instruct) as a Megatron Core HybridModel.
-Issue tracking
-
-Linked issue: #10867
-Ch…</span>            </td>
-            <td class="num"><b>0.71</b></td>
-            <td class="num">—</td>
-            <td class="num">7</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="Megatron-LM" data-event="merged" data-title="[recipes] add exaone 4.5 vl 33b native sft recipe">
-            <td class="num"><span class="rank-num">49</span></td>
-            <td><span class="repo-badge">Megatron-LM</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/NVIDIA/Megatron-LM/pull/10736" target="_blank" rel="noopener">[recipes] Add EXAONE 4.5 VL 33B native SFT recipe</a>
-<span class="sub">新增 EXAONE 4.5 VL 33B 的原生 Megatron-LM SFT recipe 及对应 processor 的 collator，在 16 张 H100 上以 TP4/PP4、BF16 混合精度训练语言模型、视觉塔、视觉投影和 MTP 层。</span>            </td>
-            <td class="num"><b>0.70</b></td>
-            <td class="num">0.40</td>
-            <td class="num">12</td>
-            <td class="num">8 files<br>+1111/-19</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][kvconnector] opt in to pre_forward async kv loads">
-            <td class="num"><span class="rank-num">50</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75726" target="_blank" rel="noopener">[Perf][KVConnector] Opt in to pre_forward async KV loads</a>
-<span class="sub">Follow-up to #53333. Adds a read-only opt-in property KVConnectorBase_V1.start_load_kv_before_forward (default False, zero user config) so connectors whose start_load_kv() only enqueues onto background loops/queues ( boo…</span>            </td>
-            <td class="num"><b>0.70</b></td>
-            <td class="num">—</td>
-            <td class="num">5</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[feat] diffusion: add allocation limits, a step-count fit, and measured h2d bandwidth to the residency planner">
-            <td class="num"><span class="rank-num">51</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/58535" target="_blank" rel="noopener">[Feat] diffusion: Add allocation limits, a step-count fit, and measured H2D bandwidth to the residency planner</a>
-<span class="sub">Depends on #58166 (residency planner test coverage), which is already in main; this branch is synced with main, so the diff against main is solely this PR's changes (2 files, +793/-62).
-Adds frozen allocation limits to t…</span>            </td>
-            <td class="num"><b>0.70</b></td>
-            <td class="num">—</td>
-            <td class="num">0</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] diffusion: replay one-pass rmsnorm and fused anima rmsnorm + rope launches">
-            <td class="num"><span class="rank-num">52</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59257" target="_blank" rel="noopener">[Perf] diffusion: Replay one-pass RMSNorm and fused Anima RMSNorm + RoPE launches</a>
-<span class="sub">This PR targets the branch for #59183 (codex/diffusion-eager-dispatch-1217 at 8b15c7bada) and adds launch replay for two more Anima hot paths.
-
-A warm Triton JIT cache still leaves Python dispatch on every eager call.…</span>            </td>
-            <td class="num"><b>0.70</b></td>
-            <td class="num">—</td>
-            <td class="num">0</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="merged" data-title="[perf] logprob: stage the token-id index through pinned memory">
-            <td class="num"><span class="rank-num">53</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event merged">已合入</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59491" target="_blank" rel="noopener">[Perf] logprob: Stage the token-id index through pinned memory</a>
-<span class="sub">get_token_ids_logprobs_chunk gathers the requested token-id columns of a request's logprob rows by indexing the device tensor with the request's Python list of token ids.…</span>            </td>
-            <td class="num"><b>0.70</b></td>
-            <td class="num">—</td>
-            <td class="num">0</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[feat] deepseek: accept the deepseek api spelling of chat prefix completion">
-            <td class="num"><span class="rank-num">54</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59665" target="_blank" rel="noopener">[Feat] deepseek: Accept the DeepSeek API spelling of chat prefix completion</a>
-<span class="sub">SGLang 的 DeepSeek 接口现在接受 DeepSeek API 文档中的 chat prefix completion 写法（末尾 assistant 消息带 prefix: true），并将其映射为 continue_final_message=True。</span>            </td>
-            <td class="num"><b>0.70</b></td>
-            <td class="num">0.60</td>
-            <td class="num">14</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] [amd] minimax: speed up index scoring and capture the dspark draft graph on gfx942">
-            <td class="num"><span class="rank-num">55</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59596" target="_blank" rel="noopener">[Perf] [AMD] minimax: Speed up index scoring and capture the DSpark draft graph on gfx942</a>
-<span class="sub">> Everything below was run on 4x MI300X with the rocm/sgl-dev:v1.0.1-rocm10-mi30x-20261219 daily image (SGLang 7ee124b527, the AITER of #59386) and this PR's runtime files over it, unless a line names another image;…</span>            </td>
-            <td class="num"><b>0.69</b></td>
-            <td class="num">—</td>
-            <td class="num">4</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[feat] muse-glimmer: add muse glimmer 1.5 support">
-            <td class="num"><span class="rank-num">56</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59635" target="_blank" rel="noopener">[Feat] muse-glimmer: Add Muse Glimmer 1.5 support</a>
-<span class="sub">Tracking / integration PR for Muse Glimmer 1.5 support (muse-glimmer-1.5 -> main).
-Included / Stacked PRs
-
----
-CI States
-
-Latest PR Test (Base): ⊘ Skipped -- a maintainer comments /tag-and-rerun-ci to run CI tests.
-Lates…</span>            </td>
-            <td class="num"><b>0.69</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] [nvidia] moe: add sm100/sm103 jit mxfp4 prefill moe kernel behind sglang_use_cuda_mxfp4_prefill_moe">
-            <td class="num"><span class="rank-num">57</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59662" target="_blank" rel="noopener">[Perf] [NVIDIA] moe: Add SM100/SM103 JIT MXFP4 prefill MoE kernel behind SGLANG_USE_CUDA_MXFP4_PREFILL_MOE</a>
-<span class="sub">> (auto generated by Claude)
-> (auto generated by MyGO (Make your GPU-kernel Optimal) agent)
-
-Adds a self-contained SM100 / SM103 JIT CUDA prefill routed MoE kernel (mxfp4_prefill_moe) for full-expert (TP=1/EP=1 and DWDP…</span>            </td>
-            <td class="num"><b>0.69</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] [nvidia] moe: add l20 block-fp8 triton configs for qwen4-35b-a3b (tp1/tp2/tp4)">
-            <td class="num"><span class="rank-num">58</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59549" target="_blank" rel="noopener">[Perf] [NVIDIA] moe: Add L20 block-FP8 Triton configs for Qwen4-35B-A3B (TP1/TP2/TP4)</a>
-<span class="sub">Qwen/Qwen4-35B-A3B-FP8 (E=256, moe_intermediate_size=512, hidden_size=2048, top_k=8, block_shape=[128, 128]) has tuned Triton 3.8.0 block-FP8 MoE configs for NVIDIA_H20 (#56573), NVIDIA_H20-3e (#56981), and NVIDIA_B200,…</span>            </td>
-            <td class="num"><b>0.69</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf] add sm90 skinny gemm plans for muse glimmer">
-            <td class="num"><span class="rank-num">59</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75675" target="_blank" rel="noopener">[Perf] Add SM90 skinny GEMM plans for Muse Glimmer</a>
-<span class="sub">The CuTe DSL skinny GEMM (cuda_skinny_unquantized_gemm) is chosen per weight shape and token count from SKINNY_GEMM_PLANS_BY_CAPABILITY.…</span>            </td>
-            <td class="num"><b>0.69</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] deepseek: use tensor all-gather for equal-sized cuda moe output shards">
-            <td class="num"><span class="rank-num">60</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59461" target="_blank" rel="noopener">[Perf] DeepSeek: Use tensor all-gather for equal-sized CUDA MoE output shards</a>
-<span class="sub">After MoE computation, MoeRowTransport.return_output gathers the attention-TP shards back into token order. On CUDA, the scatter-return path allocates one tensor per rank, gathers into that list with ProcessGroupNCCL, th…</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[feat] distributed: add hostshmallreduce jit fallback for non-p2p rocm and cuda multi-gpu">
-            <td class="num"><span class="rank-num">61</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59606" target="_blank" rel="noopener">[Feat] distributed: Add HostShmAllreduce JIT fallback for non-P2P ROCm and CUDA multi-GPU</a>
-<span class="sub">Implements the HostShmAllreduce fallback proposed in #59387 (related to #46900, #43676, #49657, #28815, and prior art #39605).
-
-When direct GPU P2P / XGMI / NVLink IPC is unavailable (P2P = False — e.g., consumer/worksta…</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] [gh200] deepseek-v4.1-flash-1214: support pinned cpu memory for moe weight staging and engram copies">
-            <td class="num"><span class="rank-num">62</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59642" target="_blank" rel="noopener">[Perf] [GH200] DeepSeek-v4.1-Flash-1214: Support pinned CPU memory for MoE weight staging and Engram copies</a>
-<span class="sub">Model loading time on Nvidia GH200 GPUs improves 100x with pinned memory buffers.
-
-Co-authored-by: GPT-6.3 Astra
-
-Loading FP8 weights took 5,529.98 seconds across four GH200 GPUs.…</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] serving: fast tekken/meteorjson streaming, batched itl metrics, and reasoning_effort">
-            <td class="num"><span class="rank-num">63</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59475" target="_blank" rel="noopener">[Perf] serving: Fast Tekken/meteorjson streaming, batched ITL metrics, and reasoning_effort</a>
-<span class="sub">SGLang 服务侧改进：为 Tekken/mistral_common 分词器加入快速 Rust 增量解码路径、支持 reasoning_effort 映射，并加入批量 ITL 指标等模型无关的流式与投机解码基础设施优化。</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">0.60</td>
-            <td class="num">8</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] step5: fuse silu_clamp_and_mul and attention head sigmoid gate">
-            <td class="num"><span class="rank-num">64</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59578" target="_blank" rel="noopener">[Perf] step5: Fuse silu_clamp_and_mul and attention head sigmoid gate</a>
-<span class="sub">在 sglang.kernels.ops.activation.silu_clamp_and_mul 中新增融合 Triton kernel silu_clamp_and_mul 与 apply_head_sigmoid_gate，并用其替换 Step5MLP.forward 中的 eager PyTorch 激活/clamp 操作及 Step5Attention.forward 中的逐 head sigmoid 门控，同时补充 GPU 数值一致性测试。</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">0.60</td>
-            <td class="num">8</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[feat] scheduler: add opt-in ignore_stop_in_reasoning (anthropic default) with exact stop trim">
-            <td class="num"><span class="rank-num">65</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59451" target="_blank" rel="noopener">[Feat] scheduler: Add opt-in ignore_stop_in_reasoning (Anthropic default) with exact stop trim</a>
-<span class="sub">Related to #55915 (and earlier #47863 / #33151 / #33152).
-
-When a reasoning model quotes a caller's stop / stop_sequences inside ... , two different API contracts collide:
-OpenAI /v1/chat/completions callers and vLLM exp…</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">—</td>
-            <td class="num">2</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="PyTorch" data-event="opened" data-title="[stable abi] use a typed c shim for torch::stable::empty">
-            <td class="num"><span class="rank-num">66</span></td>
-            <td><span class="repo-badge">PyTorch</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/pytorch/pytorch/pull/210261" target="_blank" rel="noopener">[Stable ABI] Use a typed C shim for torch::stable::empty</a>
-<span class="sub">empty is a hot op for many custom ops, so provide a shim for it that'd avoid boxing overhead. This is a performance update, empty is already supported through torch_call_dispatcher.
-Agent details (AI-generated)
-
-torch::s…</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="PyTorch" data-event="opened" data-title="[distributed] allow runtimeestimator to use a gpu datasheet on cpu-only machines">
-            <td class="num"><span class="rank-num">67</span></td>
-            <td><span class="repo-badge">PyTorch</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/pytorch/pytorch/pull/210269" target="_blank" rel="noopener">[distributed] Allow RuntimeEstimator to use a GPU datasheet on CPU-only machines</a>
-<span class="sub">Linked issue or supporting maintainer
-
-Fixes #204700
-BC-breaking?
-
-No.
-
-PyTorch requires a GPU to estimate runtime even when the GPU model is specified.…</span>            </td>
-            <td class="num"><b>0.68</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="PyTorch" data-event="opened" data-title="[c10d][fr] support partial-rank matching and majority culprit attribution">
-            <td class="num"><span class="rank-num">68</span></td>
-            <td><span class="repo-badge">PyTorch</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/pytorch/pytorch/pull/210251" target="_blank" rel="noopener">[c10d][fr] Support partial-rank matching and majority culprit attribution</a>
-<span class="sub">Skip corrupt or temp dumps in fr_trace, handle missing ranks cleanly with --allow-incomplete-ranks without false mismatches and attribute culprits by majority instead of always trusting rank 0</span>            </td>
-            <td class="num"><b>0.67</b></td>
-            <td class="num">—</td>
-            <td class="num">2</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][qwen4exp] add sm86 skinny gemm plans for qwen4-35b-a3b">
-            <td class="num"><span class="rank-num">69</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75631" target="_blank" rel="noopener">[Perf][Qwen4Exp] Add SM86 skinny GEMM plans for Qwen4-35B-A3B</a>
-<span class="sub">vllm/models/qwen4_exp/nvidia/low_latency_gemm.py has skinny GEMM plans for Qwen4-35B-A3B on SM80 (#73057), SM89 (#73269), SM90 and newer, but (8, 6) is not in QWEN4_EXP_GEMM_PLANS_BY_CAPABILITY.…</span>            </td>
-            <td class="num"><b>0.67</b></td>
-            <td class="num">—</td>
-            <td class="num">2</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="Mooncake" data-event="opened" data-title="[perf][tent] spread large single-slice rdma requests across workers">
-            <td class="num"><span class="rank-num">70</span></td>
-            <td><span class="repo-badge">Mooncake</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/kvcache-ai/Mooncake/pull/6646" target="_blank" rel="noopener">[Perf][TENT] Spread large single-slice RDMA requests across workers</a>
-<span class="sub">On one RDMA NIC, a single 1 MiB WRITE in TENT takes 34.5 µs. By default TENT cuts it into 16 slices of 64 KiB. They all go through the same NIC, so for a single request the extra slices add work without making it faster.…</span>            </td>
-            <td class="num"><b>0.67</b></td>
-            <td class="num">—</td>
-            <td class="num">3</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[rocm][minimax-m3.1] add amd_kernels routes for single-node tp4/tp1 serving">
-            <td class="num"><span class="rank-num">71</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75777" target="_blank" rel="noopener">[ROCm][MiniMax-M3.1] Add amd_kernels routes for single-node TP4/TP1 serving</a>
-<span class="sub">Wires amd_kernels single-node routes for MiniMax-M3.1 (TP4/TP1, gfx950) on top of main's AmdKernelsRoutes (vllm/model_executor/amd_kernels_routes.py) and pinned amd-kernels (v20261219.04+092b402):
-Route registry (akr_con…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] small_copy: compile one triton kernel for every batch size">
-            <td class="num"><span class="rank-num">72</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59533" target="_blank" rel="noopener">[Perf] small_copy: Compile one Triton kernel for every batch size</a>
-<span class="sub">_small_copy_kernel (the one-launch input fill used by the CUDA graph runners) lists its sizes, cols, source_strides and dest_strides tuples in do_not_specialize and do_not_specialize_on_alignment, but Triton applies both…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="PyTorch" data-event="opened" data-title="use ldexp_self_backward with clamped fallback in frexp/ldexp derivatives">
-            <td class="num"><span class="rank-num">73</span></td>
-            <td><span class="repo-badge">PyTorch</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/pytorch/pytorch/pull/210353" target="_blank" rel="noopener">Use ldexp_self_backward with clamped fallback in frexp/ldexp derivatives</a>
-<span class="sub">Linked issue or supporting maintainer
-
-Fixes #210226
-BC-breaking?
-
-No
-Summary (human written only)
-
-See #210226 for details. torch.frexp's backward and forward-AD formulas divided by exponent.exp2(), which promoted int32…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">14</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][core] reduce ttft for back-to-back prefills on nvidia cc">
-            <td class="num"><span class="rank-num">74</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75644" target="_blank" rel="noopener">[Perf][Core] Reduce TTFT for back-to-back prefills on NVIDIA CC</a>
-<span class="sub">While benchmarking vLLM 0.34.0 on an H100 with NVIDIA Confidential Computing (CC), we noticed unexpectedly high p95 TTFT despite stable throughput.
-
-In 27 of 28 back-to-back prefill pairs, A’s first token reached the hos…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[rocm][model] support nvfp4 qwen4exp ple tables on rocm">
-            <td class="num"><span class="rank-num">75</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75659" target="_blank" rel="noopener">[ROCm][Model] Support NVFP4 Qwen4Exp PLE tables on ROCm</a>
-<span class="sub">[ROCm][Model] Support NVFP4 Qwen4Exp PLE tables on ROCm
-
-Qwen4 checkpoints whose PLE n-gram table is NVFP4 (e.g. modelopt MIXED_PRECISION exports such as
-local-inference-lab/Qwen4-35B-A3B-NVFP4) do not load on ROCm.…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[rocm][perf][inkling2] add support to use unified attention from aiter">
-            <td class="num"><span class="rank-num">76</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75687" target="_blank" rel="noopener">[ROCm][Perf][Inkling2] Add support to use Unified attention from AITER</a>
-<span class="sub">Triton relative attention function in Inkling2 model is not optimized for ROCm. Using unified attention kernel from AITER with updates to support relative bias computation improves performance for prefill, decode and mix…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][spec decode] improve acceptance estimator temperature scaling: up to 12% decode gain">
-            <td class="num"><span class="rank-num">77</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75692" target="_blank" rel="noopener">[Perf][Spec Decode] Improve acceptance estimator temperature scaling: up to 12% decode gain</a>
-<span class="sub">Adaptive verification predicts acceptance rate based on online logistic regression of the log-odds (logit) of the peak of the *temperature-scaled* draft output probability distribution.…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][quantization] add hybrid triton dequant-then-cublas fast path for marlin prefill">
-            <td class="num"><span class="rank-num">78</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75695" target="_blank" rel="noopener">[Perf][Quantization] Add hybrid Triton dequant-then-cuBLAS fast path for Marlin prefill</a>
-<span class="sub">Marlin's fused CUDA kernel (csrc/quantization/marlin/marlin.cu) is optimal for memory-bound decode, but hits a compute bottleneck on large prefill / chunked-prefill batches (M >= 768..4096): it caps M-tiling at tile_M =…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[feature] support prefix_match_unit autotune for hybrid models">
-            <td class="num"><span class="rank-num">79</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75743" target="_blank" rel="noopener">[Feature] Support prefix_match_unit Autotune for Hybrid Models</a>
-<span class="sub">45702 introduced partial cache hit for hybrid models (e.g. Kimi-Linear, Qwen3.6). --prefix-match-unit was later added in #46384 to support fine-grained prefix-cache when there are multiple cache groups.
-
-This PR enhances…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][spec decode] skip masked and zero-prefix vocab blocks in block verification residual mass kernel">
-            <td class="num"><span class="rank-num">80</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75765" target="_blank" rel="noopener">[Perf][Spec Decode] Skip masked and zero-prefix vocab blocks in block verification residual mass kernel</a>
-<span class="sub">Follow-up to #65100 (skipping masked blocks in _resample_kernel). In block verification with draft_logits, _compute_local_residual_mass_kernel still loads full 8192-token target_logits and draft_logits blocks and runs bo…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][frontend] fast-path integer array validation in validate_token_ids">
-            <td class="num"><span class="rank-num">81</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75774" target="_blank" rel="noopener">[Perf][Frontend] Fast-path integer array validation in validate_token_ids</a>
-<span class="sub">BaseRenderer.validate_token_ids currently scans token_ids with Python's max(token_ids) and min(token_ids). When passed an integer array.array buffer (including vllm.v1.token_buffer.TokenBuffer, which subclasses array('i'…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][kernel] vectorize concat_and_cache_mla and concat_and_cache_ml…">
-            <td class="num"><span class="rank-num">82</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75781" target="_blank" rel="noopener">[Perf][Kernel] Vectorize concat_and_cache_mla and concat_and_cache_ml…</a>
-<span class="sub">concat_and_cache_mla_kernel and concat_and_cache_mla_grouped_kernel in csrc/cache_kernels.cu previously copied kv_c and k_pe one scalar element per thread, dereferenced scale inside the loop, used scalar FP8 conversion (…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][kernel] read row-strided gates in triton gdn decode">
-            <td class="num"><span class="rank-num">83</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75796" target="_blank" rel="noopener">[Perf][Kernel] Read row-strided gates in Triton GDN decode</a>
-<span class="sub">Qwen3.5 splits a packed [b, a] projection into two views. Triton GDN decode copies each view with .contiguous() even when the head dimension is already contiguous.…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[rocm][perf] add tuned w8a8 block-fp8 gemm configs for amd radeon r9700 (muse-glimmer-1.5 tp=2)">
-            <td class="num"><span class="rank-num">84</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75801" target="_blank" rel="noopener">[ROCm][Perf] Add tuned W8A8 block-FP8 GEMM configs for AMD Radeon R9700 (Muse-Glimmer-1.5 TP=2)</a>
-<span class="sub">Purpose
-Add 5 autotuned Triton W8A8 block-FP8 (block_shape=[128, 128]) GEMM kernel configurations for AMD Radeon AI PRO R9700 (gfx1201, RDNA 4) covering all 5 TP=2 linear shapes of Muse-Glimmer-1.5-30B-FP8 (hidden_size=6…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][moe] increase token parallelism in deepgemm expert gather">
-            <td class="num"><span class="rank-num">85</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75830" target="_blank" rel="noopener">[Perf][MoE] Increase token parallelism in DeepGEMM expert gather</a>
-<span class="sub">The expert gather launch caps the token dimension at 1024. For larger token batches each program iterates over multiple rows, leaving less flexibility for scheduling uneven local expert work.
-
-Raise the grid Y limit to 6…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][mrv2] reuse the logprob token id kernel across top-k counts">
-            <td class="num"><span class="rank-num">86</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75842" target="_blank" rel="noopener">[Perf][MRV2] Reuse the logprob token ID kernel across top-k counts</a>
-<span class="sub">In a mixed batch, one request asks for five specific token IDs and another asks for the top two logprobs. Changing the second request to logprobs=3 leaves the output at six columns, but Triton compiles _fill_logprob_toke…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][batch invariance] pick sm89 fp8 cutlass tiles by batch size">
-            <td class="num"><span class="rank-num">87</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75845" target="_blank" rel="noopener">[Perf][Batch Invariance] Pick SM89 FP8 CUTLASS tiles by batch size</a>
-<span class="sub">With VLLM_BATCH_INVARIANT=1, per-tensor / per-channel FP8 linears on Ada (SM89: L4, L40S, RTX 4090, RTX 6000 Ada) run cutlass_scaled_mm through cutlass_gemm_sm89_fp8_batch_invariant_dispatch, which runs sm89_fp8_config_M…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[perf][tokenizer] parallelize long hf fast tokenization on added-token boundaries">
-            <td class="num"><span class="rank-num">88</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75848" target="_blank" rel="noopener">[Perf][Tokenizer] Parallelize long HF fast tokenization on added-token boundaries</a>
-<span class="sub">Tokenizing long multi-turn prompts (32k–250k+ tokens) via single-string Rust tokenizers encoding takes 100–650 ms on CPU, becoming a major request-rendering and TTFT bottleneck under high prefix-cache hit rates and multi…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="vLLM" data-event="opened" data-title="[rocm][perf] aiter fa: opt-in opus kernel for full-attention extends">
-            <td class="num"><span class="rank-num">89</span></td>
-            <td><span class="repo-badge">vLLM</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/vllm-project/vllm/pull/75766" target="_blank" rel="noopener">[ROCm][Perf] AITER FA: opt-in OPUS kernel for full-attention extends</a>
-<span class="sub">On gfx950 (MI350 / MI355), AITER's OPUS BF16 varlen kernel runs the cached-context calls of an extend faster than AITER's default kernel.…</span>            </td>
-            <td class="num"><b>0.66</b></td>
-            <td class="num">—</td>
-            <td class="num">8</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] [amd] minimax: extend two gfx950-measured rocm sparse-backend gates to gfx942">
-            <td class="num"><span class="rank-num">90</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59450" target="_blank" rel="noopener">[Perf] [AMD] minimax: Extend two gfx950-measured ROCm sparse-backend gates to gfx942</a>
-<span class="sub">MiniMaxROCmSparseAttnBackend has two gates measured on gfx950 only, leaving gfx942 on the slower/unconditional behavior:
-init_sparse_backend's _use_grouped_verify_indexer: scores a whole speculative-verify draft group th…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] sampling: fuse in-place decode sampling penalties into a cuda jit kernel">
-            <td class="num"><span class="rank-num">91</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59458" target="_blank" rel="noopener">[Perf] sampling: Fuse in-place decode sampling penalties into a CUDA JIT kernel</a>
-<span class="sub">While speculative decoding verify already uses a fused CUDA JIT kernel (sampling.verify_penalties, #52054), standard non-speculative PenaltyRows.apply() in python/sglang/srt/sampling/penalties.py still runs unfused PyTor…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] [nvidia] rmsnorm: tune 16b schedule and enable jit rmsnorm on sm89/sm90">
-            <td class="num"><span class="rank-num">92</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59489" target="_blank" rel="noopener">[Perf] [NVIDIA] rmsnorm: Tune 16B schedule and enable JIT RMSNorm on SM89/SM90</a>
-<span class="sub">RMSNorm (rmsnorm, fused_add_rmsnorm, rmsnorm_quant, fused_add_rmsnorm_quant) runs 64–160× per step on the default serving path of every Transformer / MoE / Hybrid model (bf16 / fp16, dense or FP8) across small (1B–30B) a…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] sampling: avoid materializing full-vocab logprobs on output logprob paths">
-            <td class="num"><span class="rank-num">93</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59502" target="_blank" rel="noopener">[Perf] sampling: Avoid materializing full-vocab logprobs on output logprob paths</a>
-<span class="sub">Prefill logprob computation (InputLogprobProcessor) already avoids materializing full-vocabulary [rows, V] F.log_softmax tables on CUDA by computing a per-row (row_max, row_log_sum) normalizer in a single pass via row_lo…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[perf] speculative: skip unread mask fills and bound eagle zero-step mask allocation">
-            <td class="num"><span class="rank-num">94</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59568" target="_blank" rel="noopener">[Perf] speculative: Skip unread mask fills and bound EAGLE zero-step mask allocation</a>
-<span class="sub">A zero-step EAGLE verify only needs a one-node tree. The current path fills the entire graph buffer even if the backend declares the mask unread.…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="SGLang" data-event="opened" data-title="[rocm] enable triton target-only speculative sampling on gfx942">
-            <td class="num"><span class="rank-num">95</span></td>
-            <td><span class="repo-badge">SGLang</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/sgl-project/sglang/pull/59585" target="_blank" rel="noopener">[ROCm] Enable Triton target-only speculative sampling on gfx942</a>
-<span class="sub">On MI300X, Glimmer DFlash can fall back to greedy verification when a request asks for sampling. The Triton verifier landed in #50999. Commit 1c0ae89 limited serving dispatch to gfx950 pending measurements on gfx942.…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="PyTorch" data-event="opened" data-title="[dynamo][benchmarks] add the sd3.5 medium pipeline and workload overrides">
-            <td class="num"><span class="rank-num">96</span></td>
-            <td><span class="repo-badge">PyTorch</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/pytorch/pytorch/pull/210310" target="_blank" rel="noopener">[dynamo][benchmarks] Add the SD3.5 Medium pipeline and workload overrides</a>
-<span class="sub">Stack from ghstack (oldest at bottom):
--> #210310
-#210309
-#203280
-#203617
-#210308
-#203616
-#210307
-#203615
-#210306
-Agent details (AI-generated)
-
-Add a pinned Stable Diffusion 3.5 Medium pipeline and validated batch, resol…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="verl" data-event="opened" data-title="[1/4][ckpt] feat: add vllm-free sparse_disk/2 bitwise-xor and sdz1 delta codec">
-            <td class="num"><span class="rank-num">97</span></td>
-            <td><span class="repo-badge">verl</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/verl-project/verl/pull/9366" target="_blank" rel="noopener">[1/4][ckpt] feat: add vllm-free sparse_disk/2 bitwise-XOR and SDZ1 delta codec</a>
-<span class="sub">What does this PR do?
-
-Add a pure-PyTorch, vllm-free sparse_disk/2 bitwise-XOR + SDZ1 zstd delta codec (verl/checkpoint_engine/delta_sync/sparse_disk_v2.py) that is wire-compatible with vLLM's sparse_disk/2 patch format…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="verl" data-event="opened" data-title="[2/4][rollout, trainer, cfg, ckpt] feat: support standalone external vllm rollout endpoints">
-            <td class="num"><span class="rank-num">98</span></td>
-            <td><span class="repo-badge">verl</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/verl-project/verl/pull/9367" target="_blank" rel="noopener">[2/4][rollout, trainer, cfg, ckpt] feat: support standalone external vLLM rollout endpoints</a>
-<span class="sub">What does this PR do?
-
-Allow verl trainers (RayPPOTrainer and SeparateAsyncPPOTrainer) to drive pre-launched external vLLM rollout servers over HTTP/HTTPS via actor_rollout_ref.rollout.remote.endpoints=[...] without impo…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="verl" data-event="opened" data-title="[3/4][ckpt, rollout, vllm] feat: add standalone remote rollout service and vllm_remote_delta engine">
-            <td class="num"><span class="rank-num">99</span></td>
-            <td><span class="repo-badge">verl</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/verl-project/verl/pull/9368" target="_blank" rel="noopener">[3/4][ckpt, rollout, vllm] feat: add standalone remote rollout service and vllm_remote_delta engine</a>
-<span class="sub">What does this PR do?
-
-Introduce the standalone remote vLLM rollout server (verl.workers.rollout.vllm.remote_rollout_service) and the two-stage vllm_remote_delta checkpoint engine (RemoteDeltaCheckpointEngine), enabling…</span>            </td>
-            <td class="num"><b>0.65</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-          <tr data-repo="verl" data-event="opened" data-title="[ckpt, vllm, hardware] feat: use ascend ipc for colocated weight sync on npu">
-            <td class="num"><span class="rank-num">100</span></td>
-            <td><span class="repo-badge">verl</span></td>
-            <td><span class="row-event opened">新 PR</span></td>
-            <td class="title">
-              <a href="https://github.com/verl-project/verl/pull/9370" target="_blank" rel="noopener">[ckpt, vllm, hardware] feat: use Ascend IPC for colocated weight sync on NPU</a>
-<span class="sub">What does this PR do?
-
-Resolve vllm_ipc to npu_ipc when PyTorch exposes torch.npu. Load vLLM plugins and build the Ascend trainer init info with packed transfer enabled by default.
-Checklist Before Starting
-{modules} inc…</span>            </td>
-            <td class="num"><b>0.64</b></td>
-            <td class="num">—</td>
-            <td class="num">1</td>
-            <td class="num">—</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <a class="all-link" href="all.html">查看全部 153 条关键动态（含在途 PR） →</a>
 
   <footer>
-    <p><b>Infra Feature Radar</b>：每天盯住 10 个项目/组织的 PR、Release、新开源项目和论文，用规则筛选，再用 LLM 做中文摘要和重要性精评。</p>
-    <div class="method">
-      <span>Feature 信号</span><span>阶段（合入 / Release / 新项目 / 论文 / 新 PR）</span><span>社区热度</span><span>项目优先级</span><span>改动范围</span>
-    </div>
-    <p>本次 LLM 用量：4 次调用 · 输入 7524 tokens · 输出 2423 tokens · 缓存命中 0 次。</p>
-    <p>规则 + LLM 混合排序；未配置 <code>DEEPSEEK_API_KEY</code> 时自动降级为规则排序和描述摘录。</p>
+    <p><b>Infra Feature Radar</b>：把相关 PR 聚合成关键动态；日报只保留今日必看和值得扫一眼，完整证据和全部在途动态在独立页面。</p>
+    <p>本次 LLM 用量：4 次调用 · 输入 6378 tokens · 输出 1774 tokens · 缓存命中 0 次。</p>
+    <p>规则筛选 + 关键动态级 LLM 精评；未配置 DEEPSEEK_API_KEY 时自动降级为规则排序和描述摘录。</p>
     <p><a href="https://github.com/UnpureRationalist/ai-infra-feature-radar" target="_blank" rel="noopener">https://github.com/UnpureRationalist/ai-infra-feature-radar</a></p>
   </footer>
 </div>
 <script src="../../../../backtotop.js" defer></script>
-<script>
-(function () {
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#trackingTable tbody tr'));
-  var search = document.getElementById('tableSearch');
-  var repoSelect = document.getElementById('repoSelect');
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-event-filter]'));
-  var eventFilter = 'all';
-  function apply() {
-    var query = (search && search.value || '').trim().toLowerCase();
-    var repo = repoSelect && repoSelect.value || '';
-    rows.forEach(function (row) {
-      var ok = (eventFilter === 'all' || row.getAttribute('data-event') === eventFilter);
-      if (ok && repo) ok = row.getAttribute('data-repo') === repo;
-      if (ok && query) ok = (row.getAttribute('data-title') || '').indexOf(query) >= 0;
-      row.style.display = ok ? '' : 'none';
-    });
-  }
-  if (search) search.addEventListener('input', apply);
-  if (repoSelect) repoSelect.addEventListener('change', apply);
-  buttons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      eventFilter = button.getAttribute('data-event-filter') || 'all';
-      buttons.forEach(function (b) { b.classList.toggle('active', b === button); });
-      apply();
-    });
-  });
-})();
-</script>
 </body>
 </html>

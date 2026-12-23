@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-24",
+  "window_label": "2026-12-23 00:00 – 2026-12-24 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-24 00:04",
+  "candidates": 979,
+  "feature_candidates": 211,
+  "update_count": 206,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 55,
+  "in_progress_count": 151,
+  "major_count": 30,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 5,
+  "llm_prompt_tokens": 6729,
+  "llm_completion_tokens": 2058,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] [MLU] speculative: Support speculative decoding",
+      "url": "https://github.com/sgl-project/sglang/pull/56749"
+    },
+    {
+      "rank": 2,
+      "repo": "Megatron-LM",
+      "kind": "新功能",
+      "title": "Support partial CUDA graphs and reduce eager CPU overhead for native TE MoE",
+      "url": "https://github.com/NVIDIA/Megatron-LM/pull/10329"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] [Intel] GLM-5.3-Flash: [3/N] Add silu_and_mul_clamp",
+      "url": "https://github.com/sgl-project/sglang/pull/54950"
+    }
+  ]
+}
