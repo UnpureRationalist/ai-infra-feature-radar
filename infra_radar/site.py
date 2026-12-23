@@ -366,7 +366,9 @@ def build_site(
     if weekly_issues:
         total_weekly_pages = len(weekly_issues)
         for idx, issue in enumerate(weekly_issues, 1):
-            root_prefix = "../" * idx
+            # Page 1 lives at /weekly/index.html (one level below site root).
+            # Older issues live at /weekly/page/N/index.html (three levels below).
+            root_prefix = "../" if idx == 1 else "../../../"
             if idx <= 1:
                 prev_url = ""
             else:

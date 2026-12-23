@@ -734,6 +734,8 @@ class ReportAndSiteTests(unittest.TestCase):
             weekly2 = (out / "weekly" / "page" / "2" / "index.html").read_text(encoding="utf-8")
             self.assertIn("周报归档", weekly2)
             self.assertIn("第 2 / 2 页", weekly2)
+            self.assertIn('href="../../../weekly/index.html"', weekly2)
+            self.assertIn('href="../../../"', weekly2)
             report = (out / "reports" / "2026" / "12" / "22" / "brief.html").read_text(encoding="utf-8")
             self.assertIn("今日", report)
             self.assertIn("关键动态", report)
