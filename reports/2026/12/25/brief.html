@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-25 · 今日关键动态 · Infra Feature Radar</title>
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --blue:#1d4ed8; --green:#047857; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.68;font-size:15.5px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent);border-bottom-color:rgba(180,83,9,.35)}
+  .page{max-width:960px;margin:0 auto;padding:44px 22px 80px}
+  .topbar{margin:0 0 18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+  .hero{padding:14px 0 26px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:8px}
+  h1{font-size:42px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:780}
+  .tagline{color:var(--muted);margin:10px 0 0;font-size:14px}
+  .window-line{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .stats{display:flex;gap:22px;flex-wrap:wrap}
+  .stat b{display:block;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .stat b.hl{color:var(--accent)}
+  h2.section{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:38px 0 14px;font-weight:750;display:flex;align-items:center;gap:12px}
+  h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:22px 24px 20px 68px;margin-bottom:14px;position:relative}
+  .card .rank{position:absolute;left:-1px;top:-1px;width:44px;height:44px;border-radius:16px 0 16px 0;
+    background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:760;font-size:17px;font-variant-numeric:tabular-nums}
+  .card h3{margin:0 0 7px;font-size:20px;line-height:1.42;font-weight:720;letter-spacing:-.005em}
+  .card h3 a{color:var(--ink);border-bottom:none}
+  .card h3 a:hover{color:var(--accent)}
+  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
+  .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;
+    font-weight:650;letter-spacing:.02em}
+  .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
+  .kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe7;color:var(--ink-2)}
+  .kind.release,.kind.new_repo{background:#e7f6ee;color:#047857}
+  .kind.paper{background:#eef2ff;color:#3730a3}
+  .kind.model_support{background:#eef2ff;color:#3730a3}
+  .kind.feature{background:#fff1df;color:#b45309}
+  .kind.performance{background:#e6f5f3;color:#0f5f58}
+  .status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650}
+  .status.landed{background:#e7f6ee;color:#047857}
+  .status.in_progress{background:#fff1df;color:#b45309}
+  .why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:9px 13px;margin:0 0 12px;font-size:14.5px;color:#5b3a12}
+  .summary{margin:0;color:var(--ink-2);font-size:14.8px}
+  details.evidence{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  details.evidence summary{cursor:pointer;font-weight:650}
+  details.evidence ul{margin:8px 0 0;padding-left:18px}
+  details.evidence li{margin:4px 0}
+  details.evidence .ev-kind{display:inline-block;margin-left:6px;font-size:10.5px;color:var(--muted)}
+  .scan{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .scan-item{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+  .scan-item:last-child{border-bottom:none}
+  .scan-rank{font-size:12px;color:var(--muted);width:22px;flex:none;font-variant-numeric:tabular-nums}
+  .scan-main{flex:1;min-width:0}
+  .scan-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .scan-title a{color:var(--ink);border-bottom:none}
+  .scan-title a:hover{color:var(--accent)}
+  .scan-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .track-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 20px 16px;margin-bottom:14px}
+  .track-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .track-counts{font-size:12px;color:var(--muted)}
+  .track-counts b{color:var(--ink-2)}
+  .track-item{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .track-item:last-child{border-bottom:none}
+  .track-title{font-size:14px;font-weight:650;line-height:1.45}
+  .track-title a{color:var(--ink);border-bottom:none}
+  .track-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .track-note{font-size:13px;color:var(--ink-2);margin-top:3px}
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  .all-link{display:inline-block;margin-top:18px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;font-weight:650;font-size:13.5px}
+  .all-link:hover{border-color:var(--accent)}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer p{margin:6px 0}
+  @media (max-width:680px){
+    .page{padding:28px 15px 62px}
+    h1{font-size:32px}
+    .card{padding:20px 16px 18px 56px}
+    .card .rank{width:38px;height:38px;font-size:14px;border-radius:14px 0 14px 0}
+    .hero-row{align-items:flex-start}
+    .stats{gap:15px}
+  }
+  @media print{body{background:#fff}.card,.scan,.track-card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="backhome" href="../../../../">← 返回首页</a></div>
+
+  <header class="hero">
+    <div class="kicker">Infra Feature Radar</div>
+    <div class="hero-row">
+      <h1>2026-12-25</h1>
+      <div class="stats">
+        <div class="stat"><b class="hl">3</b><span>今日必看</span></div>
+        <div class="stat"><b>242</b><span>关键动态</span></div>
+        <div class="stat"><b>64</b><span>已落地</span></div>
+        <div class="stat"><b>178</b><span>在途</span></div>
+      </div>
+    </div>
+    <p class="tagline">每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。</p>
+    <p class="window-line">追踪窗口：2026-12-24 00:00 – 2026-12-25 00:00（Asia/Shanghai） · 生成于 2026-12-25 16:38 · 模型：deepseek-chat</p>
+  </header>
+
+  <h2 class="section">今日 3 条关键动态</h2>
+  <article class="card">
+    <div class="rank">1</div>
+    <h3><a href="https://github.com/vllm-project/vllm/pull/69857" target="_blank" rel="noopener">[Perf][KVConnector] Forward-anchored producer send readiness for Mooncake & NIXL Push</a></h3>
+    <div class="meta">
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">vLLM 为 MooncakeConnector 和 NixlPushConnector 引入 Forward-Anchored Ready（FAR）机制，通过在前向完成事件上门控 RDMA WRITE 并延迟 finished_sending 提交，消除重叠执行（PP>=2 或 --async-scheduling）下跨步的 producer KV 交接停顿。</p><div class="why" style="margin-top:12px">该改动直接针对 PD 分离/流水线并行场景中 KV 传输与计算重叠时的调度停顿，对高吞吐推理服务的延迟与吞吐优化有实际价值。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/69857" target="_blank" rel="noopener">[Perf][KVConnector] Forward-anchored producer send readiness for Mooncake & NIXL Push</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">2</div>
+    <h3><a href="https://github.com/sgl-project/sglang/pull/59476" target="_blank" rel="noopener">[Perf] kernels: Blackwell CuTe-DSL MXFP4 MoE, SM12x b12x MXFP8 linear, and NVLS wide-residual push</a></h3>
+    <div class="meta">
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+<span class="status landed">重要</span><span class="context-chip">2 条证据</span>    </div>
+<p class="summary">SGLang 合入一组模型无关的性能改进：新增 Blackwell CuTe-DSL MXFP4 MoE、SM12x b12x MXFP8 线性层与 NVLS 宽残差推送内核，并优化 Tekken/meteorjson 流式解析、批量 ITL 指标和 reasoning_effort 服务能力。</p><div class="why" style="margin-top:12px">这些改动覆盖 Blackwell/SM12x 量化与通信内核以及服务端流式/指标路径，可直接影响推理吞吐、延迟和可观测性。</div>    <details class="evidence">
+      <summary>查看证据：2 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/59476" target="_blank" rel="noopener">[Perf] kernels: Blackwell CuTe-DSL MXFP4 MoE, SM12x b12x MXFP8 linear, and NVLS wide-residual push</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/sgl-project/sglang/pull/59475" target="_blank" rel="noopener">[Perf] serving: Fast Tekken/meteorjson streaming, batched ITL metrics, and reasoning_effort</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">3</div>
+    <h3><a href="https://github.com/sgl-project/sglang/pull/60985" target="_blank" rel="noopener">[Perf] [NVIDIA] fp8: Fuse RMSNorm + 1x128 UE8M0 FP8 quant on Blackwell and extend SwiGLU FP8 fusion to prefill and TP>1</a></h3>
+    <div class="meta">
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">SGLang 在 Blackwell 上融合 RMSNorm 与 1x128 UE8M0 FP8 量化，并将 SwiGLU FP8 融合扩展到 prefill 和 TP>1 场景。</p><div class="why" style="margin-top:12px">减少激活量化内核启动和 BF16 HBM 往返，对 FP8 推理的端到端延迟与带宽利用有直接收益。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/60985" target="_blank" rel="noopener">[Perf] [NVIDIA] fp8: Fuse RMSNorm + 1x128 UE8M0 FP8 quant on Blackwell and extend SwiGLU FP8 fusion to prefill and TP>1</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <h2 class="section">值得扫一眼</h2>
+  <div class="scan">
+    <div class="scan-item">
+      <div class="scan-rank">1</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/60612" target="_blank" rel="noopener">[Perf] attention/triton: Fused on-the-fly decode and row-selective extend for block-16 FP4 KV caches</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — SGLang 的 Triton 注意力后端为 block-16 FP4-MX KV cache 新增融合的即时解码与行选择性 extend，避免每步对整个 KV cache 池做批量反量化。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">2</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/53504" target="_blank" rel="noopener">[Perf] [NVIDIA] dsv41-flash: Gluon paged Indexer kernel that feeds fp4 keys straight to mma_v2</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — SGLang 合入面向 NVIDIA SM80/SM90 的 Gluon 分页 Indexer kernel，可将 fp4 keys 直接送入 mma_v2，作为此前 #53503 的后续优化。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">3</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/kvcache-ai/Mooncake/pull/6506" target="_blank" rel="noopener">[Perf][TENT] Batch the RDMA worker's device-selector bookkeeping</a></div>
+        <div class="scan-meta">Mooncake · 性能优化 — The RDMA worker updated device-selector state at three points on the per-slice path.
+Choosing a NIC. For an unassigned slice, DeviceSelector::allocate() looked up the memory by name, read each candidate’s load and sorted…</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">4</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/45823" target="_blank" rel="noopener">[Perf] moe: Fuse clamped SwiGLU and FP8 activation quantization for Triton MoE</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — In the Triton MoE execution path, models such as GLM-5.3-Flash perform clamped SwiGLU activation and FP8 per-token-group quantization in two separate kernels before the down projection.
+
+The existing implementation mater…</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">5</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/60590" target="_blank" rel="noopener">[Perf] kernels: Optimize per_token_quant_fp8 with single-pass register tiers and arch-native vector I/O</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — [Perf] [Kernel] Optimize per_token_quant_fp8 with single-pass register tiers and arch-native vector I/O
+
+Optimize the CUDA JIT per_token_quant_fp8 kernel for wide rows (K >= 4096) and cross-architecture throughput (SM90…</div>
+      </div>
+    </div>
+  </div>
+
+
+  <a class="all-link" href="all.html">查看全部 242 条关键动态（含在途 PR） →</a>
+
+  <footer>
+    <p><b>Infra Feature Radar</b>：把相关 PR 聚合成关键动态；日报只保留今日必看和值得扫一眼，完整证据和全部在途动态在独立页面。</p>
+    <p>本次 LLM 用量：4 次调用 · 输入 5567 tokens · 输出 1638 tokens · 缓存命中 0 次。</p>
+    <p>规则筛选 + 关键动态级 LLM 精评；未配置 DEEPSEEK_API_KEY 时自动降级为规则排序和描述摘录。</p>
+    <p><a href="https://github.com/UnpureRationalist/ai-infra-feature-radar" target="_blank" rel="noopener">https://github.com/UnpureRationalist/ai-infra-feature-radar</a></p>
+  </footer>
+</div>
+<script src="../../../../backtotop.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-25",
+  "window_label": "2026-12-24 00:00 – 2026-12-25 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-25 16:38",
+  "candidates": 868,
+  "feature_candidates": 246,
+  "update_count": 242,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 64,
+  "in_progress_count": 178,
+  "major_count": 20,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 4,
+  "llm_prompt_tokens": 5567,
+  "llm_completion_tokens": 1638,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "vLLM",
+      "kind": "性能优化",
+      "title": "[Perf][KVConnector] Forward-anchored producer send readiness for Mooncake & NIXL Push",
+      "url": "https://github.com/vllm-project/vllm/pull/69857"
+    },
+    {
+      "rank": 2,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] kernels: Blackwell CuTe-DSL MXFP4 MoE, SM12x b12x MXFP8 linear, and NVLS wide-residual push",
+      "url": "https://github.com/sgl-project/sglang/pull/59476"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] [NVIDIA] fp8: Fuse RMSNorm + 1x128 UE8M0 FP8 quant on Blackwell and extend SwiGLU FP8 fusion to prefill and TP>1",
+      "url": "https://github.com/sgl-project/sglang/pull/60985"
+    }
+  ]
+}
