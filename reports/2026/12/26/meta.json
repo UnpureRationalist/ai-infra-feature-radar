@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-26",
+  "window_label": "2026-12-25 00:00 – 2026-12-26 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-26 16:13",
+  "candidates": 759,
+  "feature_candidates": 180,
+  "update_count": 175,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 45,
+  "in_progress_count": 130,
+  "major_count": 25,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 5,
+  "llm_prompt_tokens": 6101,
+  "llm_completion_tokens": 1965,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] mistral_large_5: Support Mistral 5 (Nano & Flash) on Nemotron Shortcut with Sparse MQA, MX experts & fused kernels",
+      "url": "https://github.com/sgl-project/sglang/pull/60501"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] [AMD] moe: Gluon FP8 MoE kernel for gpt-oss on gfx1250",
+      "url": "https://github.com/sgl-project/sglang/pull/60764"
+    },
+    {
+      "rank": 4,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] [AMD] quantization/fp8: Fuse the fp8 quant into the block-scale GEMM for GLM-5.3 and MiniMax-M3.1-Flash decode on gfx942",
+      "url": "https://github.com/sgl-project/sglang/pull/59786"
+    }
+  ]
+}
