@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-27",
+  "window_label": "2026-12-26 00:00 – 2026-12-27 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-27 16:16",
+  "candidates": 610,
+  "feature_candidates": 164,
+  "update_count": 164,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 23,
+  "in_progress_count": 141,
+  "major_count": 11,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 4,
+  "llm_prompt_tokens": 5732,
+  "llm_completion_tokens": 1715,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] mistral_large_5: Enable text prefill BCG and Sparse MQA draft-extend CUDA graphs",
+      "url": "https://github.com/sgl-project/sglang/pull/60502"
+    },
+    {
+      "rank": 2,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] [AMD] dsa: Fuse the MLA KV store into the gfx950 FP4 indexer front",
+      "url": "https://github.com/sgl-project/sglang/pull/57953"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] quantization: Add compressed-tensors W4A8 FP8 and mixed-precision MoE schemes",
+      "url": "https://github.com/sgl-project/sglang/pull/61214"
+    }
+  ]
+}
