@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-28",
+  "window_label": "2026-12-27 00:00 – 2026-12-28 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-28 17:24",
+  "candidates": 680,
+  "feature_candidates": 138,
+  "update_count": 138,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 50,
+  "in_progress_count": 88,
+  "major_count": 9,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 5,
+  "llm_prompt_tokens": 6223,
+  "llm_completion_tokens": 1945,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] mem_cache: Keep SWA interior resume points across chunks and optimistic prefill",
+      "url": "https://github.com/sgl-project/sglang/pull/60652"
+    },
+    {
+      "rank": 2,
+      "repo": "Megatron-LM",
+      "kind": "新功能",
+      "title": "Support precision-aware FP16 moments with chunked optimizer state offload",
+      "url": "https://github.com/NVIDIA/Megatron-LM/pull/10874"
+    },
+    {
+      "rank": 5,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] DSA: shard TRT-LLM sparse prefill queries across attention ranks for Mistral Large 4",
+      "url": "https://github.com/sgl-project/sglang/pull/59285"
+    }
+  ]
+}

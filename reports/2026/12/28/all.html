@@ -1,0 +1,2606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-28 · 全部关键动态 · Infra Feature Radar</title>
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --blue:#1d4ed8; --green:#047857; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.65;font-size:15px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent)}
+  .page{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+  .topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+  .hero{padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:38px;line-height:1.12;margin:8px 0 4px;letter-spacing:-.02em;font-weight:780}
+  .sub{font-size:14px;color:var(--muted);margin:0}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+  .stat b{display:block;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted)}
+  .filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;margin-bottom:14px}
+  .filterbar input,.filterbar select{border:1px solid var(--line);border-radius:8px;background:#fbfaf7;color:var(--ink);
+    padding:7px 10px;font:inherit;font-size:12.5px;min-height:34px}
+  .filterbar input{flex:1;min-width:170px}
+  .filterbar select{max-width:170px}
+  .filter-btn{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-2);font:inherit;
+    font-size:12px;padding:5px 10px;cursor:pointer}
+  .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .audit-item{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:11px}
+  .audit-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .rank{font-weight:750;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;font-weight:650}
+  .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
+  .kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe7;color:var(--ink-2)}
+  .kind.release,.kind.new_repo{background:#e7f6ee;color:#047857}
+  .kind.paper,.kind.model_support{background:#eef2ff;color:#3730a3}
+  .kind.feature{background:#fff1df;color:#b45309}
+  .kind.performance{background:#e6f5f3;color:#0f5f58}
+  .status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650}
+  .status.landed{background:#e7f6ee;color:#047857}
+  .status.in_progress{background:#fff1df;color:#b45309}
+  .major{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650;background:#fef3c7;color:#92400e}
+  .audit-title{font-size:16.5px;font-weight:700;line-height:1.45;margin:8px 0 3px}
+  .audit-title a{color:var(--ink);border-bottom:none}
+  .audit-title a:hover{color:var(--accent)}
+  .audit-summary{font-size:13.5px;color:var(--ink-2);margin:0}
+  .audit-why{font-size:13px;color:var(--muted);margin:4px 0 0}
+  details.evidence{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+  details.evidence summary{cursor:pointer;font-weight:650}
+  details.evidence ul{margin:6px 0 0;padding-left:18px}
+  details.evidence li{margin:3px 0}
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{padding:28px 15px 60px}h1{font-size:30px}.filterbar select{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="backhome" href="../../../../">← 返回首页</a>
+    <a class="backhome" href="brief.html">← 返回今日关键动态</a>
+  </div>
+  <header class="hero">
+    <div class="kicker">Infra Feature Radar</div>
+    <h1>2026-12-28 · 全部关键动态</h1>
+    <p class="sub">追踪窗口：2026-12-27 00:00 – 2026-12-28 00:00（Asia/Shanghai） · 完整 PR / Release / 论文证据在每条动态内</p>
+    <div class="stats">
+      <div class="stat"><b>138</b><span>关键动态</span></div>
+      <div class="stat"><b>50</b><span>已落地</span></div>
+      <div class="stat"><b>88</b><span>在途</span></div>
+      <div class="stat"><b>9</b><span>重要</span></div>
+    </div>
+  </header>
+
+  <div class="filterbar">
+    <input id="search" type="search" placeholder="搜索标题 / 摘要…" aria-label="搜索">
+    <select id="repoSelect" aria-label="按项目筛选">
+      <option value="">全部项目</option>
+<option value="vLLM">vLLM</option><option value="SGLang">SGLang</option><option value="DeepSeek">DeepSeek</option><option value="Megatron-LM">Megatron-LM</option><option value="PyTorch">PyTorch</option><option value="TransformerEngine">TransformerEngine</option><option value="LMCache">LMCache</option><option value="Mooncake">Mooncake</option><option value="verl">verl</option><option value="NIXL">NIXL</option>    </select>
+    <button class="filter-btn active" type="button" data-status="all">全部</button>
+    <button class="filter-btn" type="button" data-status="landed">已落地</button>
+    <button class="filter-btn" type="button" data-status="in_progress">在途</button>
+  </div>
+
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[feat] mem_cache: keep swa interior resume points across chunks and optimistic prefill sglang 的 mem_cache 在混合全注意力与滑动窗口注意力（swa）前缀缓存中，跨 chunk 和乐观 prefill 保留 swa 内部恢复点，使后续 prompt 可在内部 fork 处恢复前缀匹配。">
+    <div class="audit-head">
+      <span class="rank">#1</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/60652" target="_blank" rel="noopener">[Feat] mem_cache: Keep SWA interior resume points across chunks and optimistic prefill</a></div>
+<p class="audit-summary">SGLang 的 mem_cache 在混合全注意力与滑动窗口注意力（SWA）前缀缓存中，跨 chunk 和乐观 prefill 保留 SWA 内部恢复点，使后续 prompt 可在内部 fork 处恢复前缀匹配。</p><p class="audit-why">该改动避免因 SWA 窗口缺失而被迫从 chunk 边界重算 prefill，对混合注意力模型的前缀缓存命中率与 prefill 成本有直接影响。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/60652" target="_blank" rel="noopener">[Feat] mem_cache: Keep SWA interior resume points across chunks and optimistic prefill</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="Megatron-LM" data-status="landed" data-title="support precision-aware fp16 moments with chunked optimizer state offload megatron-lm 合并了支持精度感知 fp16 优化器矩（含 fp16/bf16/fp32 混合组合与 --store-param-remainders）并与分块优化器状态卸载配合使用的功能。">
+    <div class="audit-head">
+      <span class="rank">#2</span>
+      <span class="repo-badge">Megatron-LM</span>
+      <span class="kind feature">新功能</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/NVIDIA/Megatron-LM/pull/10874" target="_blank" rel="noopener">Support precision-aware FP16 moments with chunked optimizer state offload</a></div>
+<p class="audit-summary">Megatron-LM 合并了支持精度感知 FP16 优化器矩（含 fp16/bf16/fp32 混合组合与 --store-param-remainders）并与分块优化器状态卸载配合使用的功能。</p><p class="audit-why">该功能让大模型训练在降低优化器状态显存占用的同时保持精度感知的 FP16 矩，对显存受限场景下的训练吞吐与稳定性有直接价值。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/10874" target="_blank" rel="noopener">Support precision-aware FP16 moments with chunked optimizer state offload</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] quark: run gfx942 w4a16 moe batches of up to 64 rows in a flydsl kernel > the kernel tests and the kernel tables below were run on one mi300x of a shared machine with the rocm/sgl-dev:v1.0.1-rocm10-mi30x-20261219 image; speed tests says how they were measured.…">
+    <div class="audit-head">
+      <span class="rank">#3</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/59788" target="_blank" rel="noopener">[Perf] [AMD] quark: Run gfx942 W4A16 MoE batches of up to 64 rows in a FlyDSL kernel</a></div>
+<p class="audit-summary">> The kernel tests and the kernel tables below were run on one MI300X of a shared machine with the rocm/sgl-dev:v1.0.1-rocm10-mi30x-20261219 image; Speed Tests says how they were measured.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/59788" target="_blank" rel="noopener">[Perf] [AMD] quark: Run gfx942 W4A16 MoE batches of up to 64 rows in a FlyDSL kernel</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] dsv4: cut hip prefill and verify host overhead on gfx1250:
+build the unified-kv prefill metadata once per forward instead of per layer
+reuse the interleave cp gather index and skip the pad copy
+store the verify kv from the strided qkv_a slice without a copy
+accuracy…">
+    <div class="audit-head">
+      <span class="rank">#4</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/48093" target="_blank" rel="noopener">[Perf] [AMD] dsv4: Cut HIP prefill and verify host overhead</a></div>
+<p class="audit-summary">On gfx1250:
+build the unified-KV prefill metadata once per forward instead of per layer
+reuse the interleave CP gather index and skip the pad copy
+store the verify kv from the strided qkv_a slice without a copy
+Accuracy…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/48093" target="_blank" rel="noopener">[Perf] [AMD] dsv4: Cut HIP prefill and verify host overhead</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] dsa: shard trt-llm sparse prefill queries across attention ranks for mistral large 4 sglang 为 mistral large 4 的 trt-llm 稀疏 prefill 引入按 attention rank 分片查询行的优化，使各 rank 只需读取一次 top-k kv 行即可服务所有 head。在并发 8 下，p90 交互性从 27.1 提升到 51.4 tokens/s/user，吞吐从 8,606 提升到 9,433 tokens/gpu-s。">
+    <div class="audit-head">
+      <span class="rank">#5</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/59285" target="_blank" rel="noopener">[Perf] DSA: shard TRT-LLM sparse prefill queries across attention ranks for Mistral Large 4</a></div>
+<p class="audit-summary">SGLang 为 Mistral Large 4 的 TRT-LLM 稀疏 prefill 引入按 attention rank 分片查询行的优化，使各 rank 只需读取一次 top-k KV 行即可服务所有 head。在并发 8 下，p90 交互性从 27.1 提升到 51.4 tokens/s/user，吞吐从 8,606 提升到 9,433 tokens/GPU-s。</p><p class="audit-why">该优化直接改善稀疏注意力 prefill 阶段的 KV 读取冗余与交互延迟，对长上下文、高并发推理服务的吞吐和用户体验有实际价值。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/59285" target="_blank" rel="noopener">[Perf] DSA: shard TRT-LLM sparse prefill queries across attention ranks for Mistral Large 4</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] quark: build the w4a16 moe expert routing in one triton kernel before its two grouped gemms, the quark mxfp4 w4a16 moe layer (_apply_triton_w4a16) builds the expert-major routing in pytorch: where, a stable argsort, div, zeros + scatter_add, and a gather of the routing weights — abo…">
+    <div class="audit-head">
+      <span class="rank">#6</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/56348" target="_blank" rel="noopener">[Perf] [AMD] quark: Build the W4A16 MoE expert routing in one Triton kernel</a></div>
+<p class="audit-summary">Before its two grouped GEMMs, the Quark MXFP4 W4A16 MoE layer (_apply_triton_w4a16) builds the expert-major routing in PyTorch: where, a stable argsort, div, zeros + scatter_add, and a gather of the routing weights — abo…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/56348" target="_blank" rel="noopener">[Perf] [AMD] quark: Build the W4A16 MoE expert routing in one Triton kernel</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[feat] mem_cache: keep mid-prompt chunk checkpoints' swa windows device-only under l1-only interior points stacked on #60653 (which sits on #60652).
+
+with sglang_swa_interior_points_l1_only enabled (#60653), an interior resume point that sits at least one sliding window before the insert's end keeps its swa window on device o…">
+    <div class="audit-head">
+      <span class="rank">#7</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/60828" target="_blank" rel="noopener">[Feat] mem_cache: Keep mid-prompt chunk checkpoints' SWA windows device-only under L1-only interior points</a></div>
+<p class="audit-summary">Stacked on #60653 (which sits on #60652).
+
+With SGLANG_SWA_INTERIOR_POINTS_L1_ONLY enabled (#60653), an interior resume point that sits at least one sliding window before the insert's end keeps its SWA window on device o…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/60828" target="_blank" rel="noopener">[Feat] mem_cache: Keep mid-prompt chunk checkpoints' SWA windows device-only under L1-only interior points</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="landed" data-title="[perf][model runner v2] skip no-op staged-write flush of blocktables.num_blocks summary / motivation
+
+blocktables.apply_staged_writes() ends with an unconditional
+num_blocks.copy_to_uva() on every step, but num_blocks.np is written only
+in append_block_ids.…">
+    <div class="audit-head">
+      <span class="rank">#8</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/65880" target="_blank" rel="noopener">[Perf][Model Runner V2] Skip no-op staged-write flush of BlockTables.num_blocks</a></div>
+<p class="audit-summary">Summary / motivation
+
+BlockTables.apply_staged_writes() ends with an unconditional
+num_blocks.copy_to_uva() on every step, but num_blocks.np is written only
+in append_block_ids.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/65880" target="_blank" rel="noopener">[Perf][Model Runner V2] Skip no-op staged-write flush of BlockTables.num_blocks</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [npu] attention: overlap deepseek v4.1 attention preparation during target verification deepseek v4.1 on ascend prepared attention on one stream during speculative target verification, even with sglang_npu_use_multi_stream=1.…">
+    <div class="audit-head">
+      <span class="rank">#9</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/59149" target="_blank" rel="noopener">[Perf] [NPU] attention: Overlap DeepSeek V4.1 attention preparation during target verification</a></div>
+<p class="audit-summary">DeepSeek V4.1 on Ascend prepared attention on one stream during speculative target verification, even with SGLANG_NPU_USE_MULTI_STREAM=1.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/59149" target="_blank" rel="noopener">[Perf] [NPU] attention: Overlap DeepSeek V4.1 attention preparation during target verification</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [cpu] flash-attn: optimize amx flash_attn_varlen_func (3.30x geomean) and align fa2/fa3 api this pr optimizes cpu amx/avx-512 flash_attn_varlen_func on intel xeon and aligns its schema and causal semantics with tri dao fa2/fa3:
+overall speedup: 3.30x geometric mean across 15 real-world model cases vs baseline (…">
+    <div class="audit-head">
+      <span class="rank">#10</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61366" target="_blank" rel="noopener">[Perf] [CPU] flash-attn: Optimize AMX flash_attn_varlen_func (3.30x geomean) and align FA2/FA3 API</a></div>
+<p class="audit-summary">This PR optimizes CPU AMX/AVX-512 flash_attn_varlen_func on Intel Xeon and aligns its schema and causal semantics with Tri Dao FA2/FA3:
+Overall speedup: 3.30x geometric mean across 15 real-world model cases vs baseline (…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61366" target="_blank" rel="noopener">[Perf] [CPU] flash-attn: Optimize AMX flash_attn_varlen_func (3.30x geomean) and align FA2/FA3 API</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] deepseek-v4.1: enable --mm-enable-dp-encoder for data-parallel image encoding deepseekv4forcausallm.get_image_feature currently ignores --mm-enable-dp-encoder, so every attention-tp rank redundantly encodes every image in a multimodal batch.…">
+    <div class="audit-head">
+      <span class="rank">#11</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/60534" target="_blank" rel="noopener">[Perf] deepseek-v4.1: Enable --mm-enable-dp-encoder for data-parallel image encoding</a></div>
+<p class="audit-summary">DeepseekV4ForCausalLM.get_image_feature currently ignores --mm-enable-dp-encoder, so every attention-TP rank redundantly encodes every image in a multimodal batch.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/60534" target="_blank" rel="noopener">[Perf] deepseek-v4.1: Enable --mm-enable-dp-encoder for data-parallel image encoding</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[feat] speculative: accept optional caller-supplied uniform samples and target probs in acceptsampling callers that execute speculative acceptance inside conditional cuda graph branches or reuse pre-normalized target probabilities need to supply pre-drawn uniform rng tensors (uniform_samples, uniform_samples_final) and op…">
+    <div class="audit-head">
+      <span class="rank">#12</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/57503" target="_blank" rel="noopener">[Feat] speculative: Accept optional caller-supplied uniform samples and target probs in AcceptSampling</a></div>
+<p class="audit-summary">Callers that execute speculative acceptance inside conditional CUDA graph branches or reuse pre-normalized target probabilities need to supply pre-drawn uniform RNG tensors (uniform_samples, uniform_samples_final) and op…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/57503" target="_blank" rel="noopener">[Feat] speculative: Accept optional caller-supplied uniform samples and target probs in AcceptSampling</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion/qwen-image: pack modelopt nvfp4 qkv projections with zero-copy strided varlen pack [perf] diffusion/qwen-image: pack modelopt nvfp4 qkv projections into single gemms with zero-copy strided varlen pack
+
+on qwen-image-2512 modelopt nvfp4 checkpoints, the image (to_q/to_k/to_v) and text (add_q_proj/add_k_…">
+    <div class="audit-head">
+      <span class="rank">#13</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61578" target="_blank" rel="noopener">[Perf] diffusion/qwen-image: Pack ModelOpt NVFP4 QKV projections with zero-copy strided varlen pack</a></div>
+<p class="audit-summary">[Perf] diffusion/qwen-image: Pack ModelOpt NVFP4 QKV projections into single GEMMs with zero-copy strided varlen pack
+
+On Qwen-Image-2512 ModelOpt NVFP4 checkpoints, the image (to_q/to_k/to_v) and text (add_q_proj/add_k_…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61578" target="_blank" rel="noopener">[Perf] diffusion/qwen-image: Pack ModelOpt NVFP4 QKV projections with zero-copy strided varlen pack</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[feat] mem_cache: keep swa interior resume points device-only (l1) during l3 backups stacked on #60652.
+
+when interior swa resume points are enabled alongside buffer-mode hicache l3 storage, every interior point's radix node writes its own swa window to l3.…">
+    <div class="audit-head">
+      <span class="rank">#14</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/60653" target="_blank" rel="noopener">[Feat] mem_cache: Keep SWA interior resume points device-only (L1) during L3 backups</a></div>
+<p class="audit-summary">Stacked on #60652.
+
+When interior SWA resume points are enabled alongside buffer-mode HiCache L3 storage, every interior point's radix node writes its own SWA window to L3.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/60653" target="_blank" rel="noopener">[Feat] mem_cache: Keep SWA interior resume points device-only (L1) during L3 backups</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] inkling2: deepen the long-kv verify attention load pipeline on gfx950 stacked on #58953: review and merge #58953 first; this pr adds only its own commits on top of #58953's head 43e4668bdf (03721adbf2, 4f3a56ee87, and the review fix e1e43d60da);…">
+    <div class="audit-head">
+      <span class="rank">#15</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/59339" target="_blank" rel="noopener">[Perf] [AMD] inkling2: Deepen the long-KV verify attention load pipeline on gfx950</a></div>
+<p class="audit-summary">Stacked on #58953: review and merge #58953 first; this PR adds only its own commits on top of #58953's head 43e4668bdf (03721adbf2, 4f3a56ee87, and the review fix e1e43d60da);…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/59339" target="_blank" rel="noopener">[Perf] [AMD] inkling2: Deepen the long-KV verify attention load pipeline on gfx950</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] dsa: faster gfx950 fused indexer logits and top-k for mtp verify rows sglang 为 amd gfx950 上的 dsa 索引器新增融合 logits 与 top-k 的 jit 内核，针对 mtp verify 行优化，并调整了持久化 rank 驻留检查与文档。">
+    <div class="audit-head">
+      <span class="rank">#16</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/47276" target="_blank" rel="noopener">[Perf] [AMD] dsa: Faster gfx950 fused indexer logits and top-k for MTP verify rows</a></div>
+<p class="audit-summary">SGLang 为 AMD gfx950 上的 DSA 索引器新增融合 logits 与 top-k 的 JIT 内核，针对 MTP verify 行优化，并调整了持久化 rank 驻留检查与文档。</p><p class="audit-why">该优化直接作用于 AMD 平台上的投机解码验证阶段，可降低索引器 logits 与 top-k 的开销，对长上下文推理吞吐有实际意义。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/47276" target="_blank" rel="noopener">[Perf] [AMD] dsa: Faster gfx950 fused indexer logits and top-k for MTP verify rows</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="landed" data-title="[perf][core] append each step's detokenized text once overview
+
+baseincrementaldetokenizer.update appends every decoded token with self.output_text += .... cpython only grows a string in place when it is a local variable, so each append copies the whole output, and detokeni…">
+    <div class="audit-head">
+      <span class="rank">#17</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/69638" target="_blank" rel="noopener">[Perf][Core] Append each step's detokenized text once</a></div>
+<p class="audit-summary">Overview
+
+BaseIncrementalDetokenizer.update appends every decoded token with self.output_text += .... CPython only grows a string in place when it is a local variable, so each append copies the whole output, and detokeni…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/69638" target="_blank" rel="noopener">[Perf][Core] Append each step's detokenized text once</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="landed" data-title="[perf][auxoutput] pack read mr by exact replica sizes purpose
+
+replace the stateful uniform _read_slot_cap guessing in mooncakeauxobjectstore with exact per-key byte-budgeted packing into pre-registered read mr slabs:
+previously, _probe_read_slot_cap sampled the first 4 key…">
+    <div class="audit-head">
+      <span class="rank">#18</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78175" target="_blank" rel="noopener">[Perf][AuxOutput] Pack Read MR by exact replica sizes</a></div>
+<p class="audit-summary">Purpose
+
+Replace the stateful uniform _read_slot_cap guessing in MooncakeAuxObjectStore with exact per-key byte-budgeted packing into pre-registered Read MR slabs:
+Previously, _probe_read_slot_cap sampled the first 4 key…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78175" target="_blank" rel="noopener">[Perf][AuxOutput] Pack Read MR by exact replica sizes</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion/ulysses: pipeline variable-length seq_lens over copy-engine ipc and add 6-group auto plan pr dossier: opt-h200-sm90-ulysses-varlen-pipeline
+recommended_repo: public (sgl-project/sglang — clean general multi-gpu copy-engine ipc ulysses variable-length seq_lens pipelining and 6-group auto head partitioning;…">
+    <div class="audit-head">
+      <span class="rank">#19</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61606" target="_blank" rel="noopener">[Perf] diffusion/ulysses: Pipeline variable-length seq_lens over copy-engine IPC and add 6-group auto plan</a></div>
+<p class="audit-summary">PR Dossier: opt-h200-sm90-ulysses-varlen-pipeline
+RECOMMENDED_REPO: PUBLIC (sgl-project/sglang — clean general multi-GPU copy-engine IPC Ulysses variable-length seq_lens pipelining and 6-group auto head partitioning;…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61606" target="_blank" rel="noopener">[Perf] diffusion/ulysses: Pipeline variable-length seq_lens over copy-engine IPC and add 6-group auto plan</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] dsa: opt-in single-pass triton top-k for long-context decode rows sglang 为 amd gfx942/gfx950 上的长上下文 decode 行新增可选的单遍 triton top-k 路径，并补充了页表 abi 断言、回退计数与 gpu 测试。">
+    <div class="audit-head">
+      <span class="rank">#20</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/47872" target="_blank" rel="noopener">[Perf] [AMD] dsa: Opt-in single-pass Triton top-k for long-context decode rows</a></div>
+<p class="audit-summary">SGLang 为 AMD gfx942/gfx950 上的长上下文 decode 行新增可选的单遍 Triton top-k 路径，并补充了页表 ABI 断言、回退计数与 GPU 测试。</p><p class="audit-why">长上下文 decode 的 top-k 是注意力索引的关键瓶颈，单遍 Triton 实现为 AMD 平台提供了可开关的性能优化路径。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/47872" target="_blank" rel="noopener">[Perf] [AMD] dsa: Opt-in single-pass Triton top-k for long-context decode rows</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] gdn: speed up qwen3.8-flash-next gdn prefill kernels on mi355x sglang 针对 mi355x 上的 qwen3.8-flash-next gdn prefill 内核优化了 chunk_h 与 chunk_o 的启动配置，以适配 16 个 q/k 头与 48 个 v 头的并行度。">
+    <div class="audit-head">
+      <span class="rank">#21</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/38806" target="_blank" rel="noopener">[Perf] [AMD] gdn: Speed up Qwen3.8-Flash-Next GDN prefill kernels on MI355X</a></div>
+<p class="audit-summary">SGLang 针对 MI355X 上的 Qwen3.8-Flash-Next GDN prefill 内核优化了 chunk_h 与 chunk_o 的启动配置，以适配 16 个 Q/K 头与 48 个 V 头的并行度。</p><p class="audit-why">GDN 层占该模型 48 层中的 36 层，内核启动配置的调整可改善 MI355X 上 prefill 阶段的 CU 利用率与头切分效率。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/38806" target="_blank" rel="noopener">[Perf] [AMD] gdn: Speed up Qwen3.8-Flash-Next GDN prefill kernels on MI355X</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] scheduler: order the merged decode batch longest kv first on sm103 trtllm_mha sglang 调度器在 sm103 trtllm_mha 上按最长 kv 优先对合并后的 decode batch 排序，以缩短长请求拖尾。">
+    <div class="audit-head">
+      <span class="rank">#22</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/37208" target="_blank" rel="noopener">[Perf] scheduler: Order the merged decode batch longest KV first on SM103 trtllm_mha</a></div>
+<p class="audit-summary">SGLang 调度器在 SM103 trtllm_mha 上按最长 KV 优先对合并后的 decode batch 排序，以缩短长请求拖尾。</p><p class="audit-why">decode 批内 KV 长度差异会导致长请求拖慢整体完成时间，该调度优化对 Blackwell 上的推理延迟与吞吐有实际意义。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/37208" target="_blank" rel="noopener">[Perf] scheduler: Order the merged decode batch longest KV first on SM103 trtllm_mha</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] batch-invariant: fuse strided input read and post-rounding bf16 bias add in small-k gemm in deterministic inference (--enable-deterministic-inference), small-k bf16 biased linear layers with strided activation inputs—such as mamba-1's dt_proj (time_step = ssm_params[:, :48], stride=(80, 1), output n=1536, bi…">
+    <div class="audit-head">
+      <span class="rank">#23</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61105" target="_blank" rel="noopener">[Perf] batch-invariant: Fuse strided input read and post-rounding BF16 bias add in small-K GEMM</a></div>
+<p class="audit-summary">In deterministic inference (--enable-deterministic-inference), small-K BF16 biased linear layers with strided activation inputs—such as Mamba-1's dt_proj (time_step = ssm_params[:, :48], stride=(80, 1), output N=1536, bi…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61105" target="_blank" rel="noopener">[Perf] batch-invariant: Fuse strided input read and post-rounding BF16 bias add in small-K GEMM</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[feat] [mlu] attention: support speculative decoding for dsa sglang 新增在 mlu 上为 deepseek sparse attention（dsa）支持投机解码，目标模型可在一次前向中验证一条草稿 token 链。">
+    <div class="audit-head">
+      <span class="rank">#24</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62045" target="_blank" rel="noopener">[Feat] [MLU] attention: Support speculative decoding for DSA</a></div>
+<p class="audit-summary">SGLang 新增在 MLU 上为 DeepSeek Sparse Attention（DSA）支持投机解码，目标模型可在一次前向中验证一条草稿 token 链。</p><p class="audit-why">将投机解码扩展到 DSA 与 MLU 后端，为稀疏注意力模型的低延迟推理提供了新的加速路径。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62045" target="_blank" rel="noopener">[Feat] [MLU] attention: Support speculative decoding for DSA</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] kda: fuse qkv preparation and qk l2 normalization sglang 将 kda prefill 中的 qkv 准备与 qk l2 归一化融合为单个 kernel，减少中间张量分配与全局内存访问。">
+    <div class="audit-head">
+      <span class="rank">#25</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/45992" target="_blank" rel="noopener">[Perf] kda: Fuse QKV preparation and QK L2 normalization</a></div>
+<p class="audit-summary">SGLang 将 KDA prefill 中的 QKV 准备与 QK L2 归一化融合为单个 kernel，减少中间张量分配与全局内存访问。</p><p class="audit-why">融合后减少 kernel 启动与显存流量，对 KDA 类注意力 prefill 阶段的 GPU 效率有直接提升。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/45992" target="_blank" rel="noopener">[Perf] kda: Fuse QKV preparation and QK L2 normalization</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] weight_cache: honor the worker p2p check policy during daemon startup tp workers skip the software gpu peer-access probe by default. the weight cache daemon initialized the same collective backends without applying that policy.…">
+    <div class="audit-head">
+      <span class="rank">#26</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62092" target="_blank" rel="noopener">[Perf] weight_cache: Honor the worker P2P check policy during daemon startup</a></div>
+<p class="audit-summary">TP workers skip the software GPU peer-access probe by default. The weight cache daemon initialized the same collective backends without applying that policy.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62092" target="_blank" rel="noopener">[Perf] weight_cache: Honor the worker P2P check policy during daemon startup</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [sm120] diffusion: route static per-tensor fp8 linears via direct flashinfer bmm_fp8 dispatch sglang 在 nvidia sm120 上为扩散模型的静态 per-tensor fp8 线性层新增直接走 flashinfer cublaslt bmm_fp8 的分发路径，覆盖 cosmos3、flux.2、qwen-image、pi0.5 及静态 comfyui fp8 等模型。">
+    <div class="audit-head">
+      <span class="rank">#27</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/60979" target="_blank" rel="noopener">[Perf] [SM120] diffusion: Route static per-tensor FP8 linears via direct FlashInfer bmm_fp8 dispatch</a></div>
+<p class="audit-summary">SGLang 在 NVIDIA SM120 上为扩散模型的静态 per-tensor FP8 线性层新增直接走 FlashInfer cuBLASLt bmm_fp8 的分发路径，覆盖 Cosmos3、FLUX.2、Qwen-Image、Pi0.5 及静态 ComfyUI FP8 等模型。</p><p class="audit-why">它把扩散模型 FP8 线性层接入更直接的底层 GEMM 分发，对 SM120 上的量化扩散推理性能优化有参考意义。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/60979" target="_blank" rel="noopener">[Perf] [SM120] diffusion: Route static per-tensor FP8 linears via direct FlashInfer bmm_fp8 dispatch</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] kernel: pack multiple rows per cta in silu_mul_clamp_kernel for small out_dim sglang 改进 silu_mul_clamp_kernel，在 out_dim 较小时将多行打包进单个 cta，避免此前每行一个 cta 导致的大量小线程块和低 hbm 带宽问题。">
+    <div class="audit-head">
+      <span class="rank">#28</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/53011" target="_blank" rel="noopener">[Perf] kernel: Pack multiple rows per CTA in silu_mul_clamp_kernel for small out_dim</a></div>
+<p class="audit-summary">SGLang 改进 silu_mul_clamp_kernel，在 out_dim 较小时将多行打包进单个 CTA，避免此前每行一个 CTA 导致的大量小线程块和低 HBM 带宽问题。</p><p class="audit-why">该 kernel 位于 MoE/MLP 后处理路径，小中间宽度场景下的 CTA 打包能减少启动开销并提升显存带宽利用率，对量化推理负载有直接收益。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/53011" target="_blank" rel="noopener">[Perf] kernel: Pack multiple rows per CTA in silu_mul_clamp_kernel for small out_dim</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] inkling2: balance long-kv verify attention on gfx950 sglang 针对 amd gfx950 上的 inkling-2 长 kv 验证注意力，改为按请求 kv 长度选择 split 数并将工作分散到各 xcd，避免长请求集中在部分 xcd 上造成负载不均。">
+    <div class="audit-head">
+      <span class="rank">#29</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/58953" target="_blank" rel="noopener">[Perf] [AMD] inkling2: Balance long-KV verify attention on gfx950</a></div>
+<p class="audit-summary">SGLang 针对 AMD gfx950 上的 Inkling-2 长 KV 验证注意力，改为按请求 KV 长度选择 split 数并将工作分散到各 XCD，避免长请求集中在部分 XCD 上造成负载不均。</p><p class="audit-why">长 KV 验证阶段的负载均衡对 AMD 多 XCD 架构上的注意力 kernel 延迟很关键，该改动提升了变长请求场景下的并行利用率。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/58953" target="_blank" rel="noopener">[Perf] [AMD] inkling2: Balance long-KV verify attention on gfx950</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] minimax: speed up index scoring and capture the dspark draft graph on gfx942 sglang 在 amd gfx942（mi300x）上为 minimax 模型加速索引打分，并捕获 dspark draft graph，涉及 7 个文件、约 364 行新增代码。">
+    <div class="audit-head">
+      <span class="rank">#30</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/59596" target="_blank" rel="noopener">[Perf] [AMD] minimax: Speed up index scoring and capture the DSpark draft graph on gfx942</a></div>
+<p class="audit-summary">SGLang 在 AMD gfx942（MI300X）上为 minimax 模型加速索引打分，并捕获 DSpark draft graph，涉及 7 个文件、约 364 行新增代码。</p><p class="audit-why">该优化针对 AMD GPU 上的推理与投机解码路径，有助于提升 MI300X 部署 minimax 模型时的性能表现。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/59596" target="_blank" rel="noopener">[Perf] [AMD] minimax: Speed up index scoring and capture the DSpark draft graph on gfx942</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion/quant: eliminate redundant output copy on single-shard bitsandbytes 4-bit linear perf(quant): eliminate redundant output copy on single-shard bitsandbytes 4-bit linear
+
+recommended_repo: public
+
+bitsandbyteslinearmethod.apply previously pre-allocated an [m, out_dim] output buffer and copied every sha…">
+    <div class="audit-head">
+      <span class="rank">#31</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61685" target="_blank" rel="noopener">[Perf] diffusion/quant: Eliminate redundant output copy on single-shard bitsandbytes 4-bit linear</a></div>
+<p class="audit-summary">perf(quant): eliminate redundant output copy on single-shard bitsandbytes 4-bit linear
+
+RECOMMENDED_REPO: PUBLIC
+
+BitsAndBytesLinearMethod.apply previously pre-allocated an [M, out_dim] output buffer and copied every sha…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61685" target="_blank" rel="noopener">[Perf] diffusion/quant: Eliminate redundant output copy on single-shard bitsandbytes 4-bit linear</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [cpu] gemm_int4: optimize int4 w4a8 dense gemm (int4_scaled_mm_cpu) for prefill and decode optimize int4_scaled_mm_cpu on intel xeon (avx-512 vnni + amx-int8) across both prefill (m > 4) and decode (m that hoists bcomp/bs/bias loads out of the m-loop and fuses the final kb epilogue (also benefiting moe_int4.cp…">
+    <div class="audit-head">
+      <span class="rank">#32</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62121" target="_blank" rel="noopener">[Perf] [CPU] gemm_int4: Optimize INT4 W4A8 Dense GEMM (int4_scaled_mm_cpu) for prefill and decode</a></div>
+<p class="audit-summary">Optimize int4_scaled_mm_cpu on Intel Xeon (AVX-512 VNNI + AMX-INT8) across both prefill (M > 4) and decode (M that hoists Bcomp/Bs/bias loads out of the M-loop and fuses the final kb epilogue (also benefiting moe_int4.cp…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62121" target="_blank" rel="noopener">[Perf] [CPU] gemm_int4: Optimize INT4 W4A8 Dense GEMM (int4_scaled_mm_cpu) for prefill and decode</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion: account for fp8 safetensors dtypes in auto-residency sizing pr ledger: opt-h200-fp8-checkpoint-auto-residency
+recommended_repo: public (sgl-project/sglang — general fp8 checkpoint header sizing & memory-safe auto-residency fix across all fp8-capable gpus, zero custom kernels)
+bas…">
+    <div class="audit-head">
+      <span class="rank">#33</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61609" target="_blank" rel="noopener">[Perf] diffusion: Account for FP8 safetensors dtypes in auto-residency sizing</a></div>
+<p class="audit-summary">PR Ledger: opt-h200-fp8-checkpoint-auto-residency
+RECOMMENDED_REPO: PUBLIC (sgl-project/sglang — general FP8 checkpoint header sizing & memory-safe auto-residency fix across all FP8-capable GPUs, zero custom kernels)
+Bas…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61609" target="_blank" rel="noopener">[Perf] diffusion: Account for FP8 safetensors dtypes in auto-residency sizing</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] scheduler: carry leader monotonic clock in requestreceiver headers extract request-frame transport into python/sglang/srt/managers/scheduler_components/request_frame.py around requestheader (clock_ns / clock_s, pack_wire / unpack_wire, pack_shm / unpack_shm) without modifying generic br…">
+    <div class="audit-head">
+      <span class="rank">#34</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61966" target="_blank" rel="noopener">[Perf] scheduler: Carry leader monotonic clock in RequestReceiver headers</a></div>
+<p class="audit-summary">Extract request-frame transport into python/sglang/srt/managers/scheduler_components/request_frame.py around RequestHeader (clock_ns / clock_s, pack_wire / unpack_wire, pack_shm / unpack_shm) without modifying generic br…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61966" target="_blank" rel="noopener">[Perf] scheduler: Carry leader monotonic clock in RequestReceiver headers</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[feat] diffusion/loader: quantize online weights on logical parameter completion quantize each diffusion transformer layer as soon as its checkpoint inputs are complete. later layers stay on the meta device until their weights arrive, reducing peak memory during non-fsdp loading.
+each quantization co…">
+    <div class="audit-head">
+      <span class="rank">#35</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/55912" target="_blank" rel="noopener">[Feat] diffusion/loader: Quantize online weights on logical parameter completion</a></div>
+<p class="audit-summary">Quantize each diffusion transformer layer as soon as its checkpoint inputs are complete. Later layers stay on the meta device until their weights arrive, reducing peak memory during non-FSDP loading.
+Each quantization co…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/55912" target="_blank" rel="noopener">[Feat] diffusion/loader: Quantize online weights on logical parameter completion</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] qwen3-vl: reduce vision scratch memory for large images for #49132, a 4096² image has 65,536 vision patches. the four bf16 embedding planes alone take 576 mib, and the mlp can keep two 538 mib tensors alive at once.…">
+    <div class="audit-head">
+      <span class="rank">#36</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61739" target="_blank" rel="noopener">[Perf] qwen3-vl: Reduce vision scratch memory for large images</a></div>
+<p class="audit-summary">For #49132, a 4096² image has 65,536 vision patches. The four BF16 embedding planes alone take 576 MiB, and the MLP can keep two 538 MiB tensors alive at once.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61739" target="_blank" rel="noopener">[Perf] qwen3-vl: Reduce vision scratch memory for large images</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion: use two-cta fa4 for packed minimax-h3 image graphs on sm103 minimax-h3-image captures one live sequence followed by alignment padding. the packed query offsets make the fa4 head-dimension-128 kernel ineligible for two-cta execution on sm103.…">
+    <div class="audit-head">
+      <span class="rank">#37</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61765" target="_blank" rel="noopener">[Perf] diffusion: Use two-CTA FA4 for packed MiniMax-H3 image graphs on SM103</a></div>
+<p class="audit-summary">MiniMax-H3-Image captures one live sequence followed by alignment padding. The packed query offsets make the FA4 head-dimension-128 kernel ineligible for two-CTA execution on SM103.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61765" target="_blank" rel="noopener">[Perf] diffusion: Use two-CTA FA4 for packed MiniMax-H3 image graphs on SM103</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion: capture dense anima and flux.2 cudnn attention on sm103 on gb300, flux.2 klein breaks the graph at 25 dense attention calls and anima breaks it at 56. the existing flux.2 capture opt-in is restricted to sm100.…">
+    <div class="audit-head">
+      <span class="rank">#38</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61754" target="_blank" rel="noopener">[Perf] diffusion: Capture dense Anima and FLUX.2 cuDNN attention on SM103</a></div>
+<p class="audit-summary">On GB300, FLUX.2 Klein breaks the graph at 25 dense attention calls and Anima breaks it at 56. The existing FLUX.2 capture opt-in is restricted to SM100.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61754" target="_blank" rel="noopener">[Perf] diffusion: Capture dense Anima and FLUX.2 cuDNN attention on SM103</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion: capture dense z-image cudnn attention in one cuda graph on sm103 z-image-turbo passes a replicated caption suffix and a sequence-parallel override to attention even on a single gpu. the attention wrapper currently places all 34 dense calls outside the dit graph.…">
+    <div class="audit-head">
+      <span class="rank">#39</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61726" target="_blank" rel="noopener">[Perf] diffusion: Capture dense Z-Image cuDNN attention in one CUDA graph on SM103</a></div>
+<p class="audit-summary">Z-Image-Turbo passes a replicated caption suffix and a sequence-parallel override to attention even on a single GPU. The attention wrapper currently places all 34 dense calls outside the DiT graph.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61726" target="_blank" rel="noopener">[Perf] diffusion: Capture dense Z-Image cuDNN attention in one CUDA graph on SM103</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [sm103] kernels: use bit-exact bv=4 tiling for triton gdn verify on b300 _select_recurrent_launch_config in fused_sigmoid_gating_recurrent.py already selects narrow v-dimension tiles for triton gdn speculative verification on sm90 (bv=4) and sm120 (bv=8/bv=16), but had no sm103 (b300, 148 sms…">
+    <div class="audit-head">
+      <span class="rank">#40</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61140" target="_blank" rel="noopener">[Perf] [SM103] kernels: Use bit-exact BV=4 tiling for Triton GDN verify on B300</a></div>
+<p class="audit-summary">_select_recurrent_launch_config in fused_sigmoid_gating_recurrent.py already selects narrow V-dimension tiles for Triton GDN speculative verification on SM90 (BV=4) and SM120 (BV=8/BV=16), but had no SM103 (B300, 148 SMs…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61140" target="_blank" rel="noopener">[Perf] [SM103] kernels: Use bit-exact BV=4 tiling for Triton GDN verify on B300</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [sm103] diffusion: accelerate the sana-video exact path on sm103 sana-video's reference path spends time on layout changes and scale broadcasts around its fp32 attention products. the 480p model uses 32,760 tokens, 20 heads and a head dimension of 112.…">
+    <div class="audit-head">
+      <span class="rank">#41</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61751" target="_blank" rel="noopener">[Perf] [SM103] diffusion: Accelerate the SANA-Video exact path on SM103</a></div>
+<p class="audit-summary">SANA-Video's reference path spends time on layout changes and scale broadcasts around its FP32 attention products. The 480p model uses 32,760 tokens, 20 heads and a head dimension of 112.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61751" target="_blank" rel="noopener">[Perf] [SM103] diffusion: Accelerate the SANA-Video exact path on SM103</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] kimi-k3.1: enable top-k v2 by default on hip on hip, kimi-k3.1 has no index_kpool, so the default is_gfx95 and index_kpool > 1 turns top-k v2 off for it, also on gfx950 where it is faster.…">
+    <div class="audit-head">
+      <span class="rank">#42</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/57950" target="_blank" rel="noopener">[Perf] [AMD] kimi-k3.1: Enable top-k v2 by default on HIP</a></div>
+<p class="audit-summary">On HIP, Kimi-K3.1 has no index_kpool, so the default is_gfx95 and index_kpool > 1 turns top-k v2 off for it, also on gfx950 where it is faster.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/57950" target="_blank" rel="noopener">[Perf] [AMD] kimi-k3.1: Enable top-k v2 by default on HIP</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [amd] dsa: read a dcp local top-k row once and finish the select in lds for kimi-k3.1 on gfx950 the dcp indexer's local top-2048 (dcp_local_candidates_hip, 24 launches per decode step on kimi-k3.1) walks a row's scores once per radix pass and twice more to emit.…">
+    <div class="audit-head">
+      <span class="rank">#43</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/55954" target="_blank" rel="noopener">[Perf] [AMD] dsa: Read a DCP local top-k row once and finish the select in LDS for Kimi-K3.1</a></div>
+<p class="audit-summary">On gfx950 the DCP indexer's local top-2048 (dcp_local_candidates_hip, 24 launches per decode step on Kimi-K3.1) walks a row's scores once per radix pass and twice more to emit.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/55954" target="_blank" rel="noopener">[Perf] [AMD] dsa: Read a DCP local top-k row once and finish the select in LDS for Kimi-K3.1</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] kernels: fuse tanh-geglu and nvfp4 input quantization for gemma 3/4 dense mlp in gemma3mlp (also aliased by gemma4mlp), nvfp4 w4a4 layers previously ran geluandmul(approximate="tanh") to materialize an [m, k] bf16 tensor (e.g., k=21,504 across 60 layers on gemma 4 31b) and then read it back in fp4…">
+    <div class="audit-head">
+      <span class="rank">#44</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61066" target="_blank" rel="noopener">[Perf] kernels: Fuse tanh-GeGLU and NVFP4 input quantization for Gemma 3/4 dense MLP</a></div>
+<p class="audit-summary">In Gemma3MLP (also aliased by Gemma4MLP), NVFP4 W4A4 layers previously ran GeluAndMul(approximate="tanh") to materialize an [M, K] BF16 tensor (e.g., K=21,504 across 60 layers on Gemma 4 31B) and then read it back in fp4…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61066" target="_blank" rel="noopener">[Perf] kernels: Fuse tanh-GeGLU and NVFP4 input quantization for Gemma 3/4 dense MLP</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion: keep components gpu-resident in auto mode for online quantization [diffusion][perf] keep components gpu-resident in auto mode for online quantization
+
+recommended_repo: public
+
+fixes an overly conservative check in serverargsautotuner._fits_all_components_resident() (python/sglang/mult…">
+    <div class="audit-head">
+      <span class="rank">#45</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61774" target="_blank" rel="noopener">[Perf] diffusion: keep components GPU-resident in auto mode for online quantization</a></div>
+<p class="audit-summary">[Diffusion][Perf] Keep components GPU-resident in auto mode for online quantization
+
+RECOMMENDED_REPO: PUBLIC
+
+Fixes an overly conservative check in ServerArgsAutoTuner._fits_all_components_resident() (python/sglang/mult…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61774" target="_blank" rel="noopener">[Perf] diffusion: keep components GPU-resident in auto mode for online quantization</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion/vae: align paralleltiledvae tiled/patch decode with _vae_decode group (1.95x decode, 100% byte-exact) pr ledger: opt-h200-parallel-tiled-vae-decode-group
+recommended_repo: public (sgl-project/sglang) — clean, surgical, 100% bit-exact multi-gpu distributed runtime fix in paralleltiledvae (vaes/common.py) aligning tiled/pa…">
+    <div class="audit-head">
+      <span class="rank">#46</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61660" target="_blank" rel="noopener">[Perf] diffusion/vae: Align ParallelTiledVAE tiled/patch decode with _VAE_DECODE group (1.95x decode, 100% byte-exact)</a></div>
+<p class="audit-summary">PR Ledger: opt-h200-parallel-tiled-vae-decode-group
+RECOMMENDED_REPO: PUBLIC (sgl-project/sglang) — Clean, surgical, 100% bit-exact multi-GPU distributed runtime fix in ParallelTiledVAE (vaes/common.py) aligning tiled/pa…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61660" target="_blank" rel="noopener">[Perf] diffusion/vae: Align ParallelTiledVAE tiled/patch decode with _VAE_DECODE group (1.95x decode, 100% byte-exact)</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [nvidia] dsa: split glm prefill indexer rows across cuda tp ranks glm moe dsa repeats prefill indexer logits and top-k on every attention-tp rank. for long contexts, each rank can score a contiguous slice of query rows and gather the selected indices over nvlink.
+
+https://github.com/zc…">
+    <div class="audit-head">
+      <span class="rank">#47</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62104" target="_blank" rel="noopener">[Perf] [NVIDIA] dsa: Split GLM prefill indexer rows across CUDA TP ranks</a></div>
+<p class="audit-summary">GLM MoE DSA repeats prefill indexer logits and top-k on every attention-TP rank. For long contexts, each rank can score a contiguous slice of query rows and gather the selected indices over NVLink.
+
+https://github.com/zc…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62104" target="_blank" rel="noopener">[Perf] [NVIDIA] dsa: Split GLM prefill indexer rows across CUDA TP ranks</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion: fuse minimax-h3 swiglu with per-token nvfp4 quantization minimax-h3 materializes the bf16 swiglu result before the online nvfp4 down projection reads it again. at 8,448 tokens and width 14,336 this intermediate occupies 231 mib.…">
+    <div class="audit-head">
+      <span class="rank">#48</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61734" target="_blank" rel="noopener">[Perf] diffusion: Fuse MiniMax-H3 SwiGLU with per-token NVFP4 quantization</a></div>
+<p class="audit-summary">MiniMax-H3 materializes the BF16 SwiGLU result before the online NVFP4 down projection reads it again. At 8,448 tokens and width 14,336 this intermediate occupies 231 MiB.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61734" target="_blank" rel="noopener">[Perf] diffusion: Fuse MiniMax-H3 SwiGLU with per-token NVFP4 quantization</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] diffusion: fuse fa4 ring attention output and lse updates on blackwell dense ring attention updates the fp32 output accumulator and log-sum-exp (lse) for every incoming kv block. pytorch's eager merger materializes multiple full-size tensors per update.…">
+    <div class="audit-head">
+      <span class="rank">#49</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61727" target="_blank" rel="noopener">[Perf] diffusion: Fuse FA4 ring attention output and LSE updates on Blackwell</a></div>
+<p class="audit-summary">Dense ring attention updates the FP32 output accumulator and log-sum-exp (LSE) for every incoming KV block. PyTorch's eager merger materializes multiple full-size tensors per update.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61727" target="_blank" rel="noopener">[Perf] diffusion: Fuse FA4 ring attention output and LSE updates on Blackwell</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="landed" data-title="[perf] [nvidia] moe: add nvidia gb300 block-fp8 triton 3.9.0 moe configs (e=256, n=512) python/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_9_0/ currently has no nvidia_gb300 block-128 fp8 (fp8_w8a8, block_shape=[128, 128]) configs for e=256, n=512.…">
+    <div class="audit-head">
+      <span class="rank">#50</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status landed">已落地</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61766" target="_blank" rel="noopener">[Perf] [NVIDIA] moe: Add NVIDIA GB300 block-FP8 Triton 3.9.0 MoE configs (E=256, N=512)</a></div>
+<p class="audit-summary">python/sglang/srt/layers/moe/moe_runner/triton_utils/configs/triton_3_9_0/ currently has no NVIDIA_GB300 block-128 FP8 (fp8_w8a8, block_shape=[128, 128]) configs for E=256, N=512.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61766" target="_blank" rel="noopener">[Perf] [NVIDIA] moe: Add NVIDIA GB300 block-FP8 Triton 3.9.0 MoE configs (E=256, N=512)</a> <span>已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[kernel] [nvidia] attention: add sm120 fa4 uniform verify scheduler and splitkv combine gate depends on #62000.
+
+during speculative target verification on sm120 with fa4, every sequence in a verify batch shares a uniform query length (q_len), yet the variable-length scheduler pays unnecessary per-cta metadata ov…">
+    <div class="audit-head">
+      <span class="rank">#51</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61998" target="_blank" rel="noopener">[Kernel] [NVIDIA] attention: Add SM120 FA4 uniform verify scheduler and SplitKV combine gate</a></div>
+<p class="audit-summary">Depends on #62000.
+
+During speculative target verification on SM120 with FA4, every sequence in a verify batch shares a uniform query length (q_len), yet the variable-length scheduler pays unnecessary per-CTA metadata ov…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61998" target="_blank" rel="noopener">[Kernel] [NVIDIA] attention: Add SM120 FA4 uniform verify scheduler and SplitKV combine gate</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="PyTorch" data-status="in_progress" data-title="[xpu] enable the persistent triton grouped_mm template for max-autotune stack from ghstack (oldest at bottom):
+-> #211276
+bc-breaking?
+
+no
+summary (human written only)
+
+xpu has no triton template for torch._grouped_mm, so max-autotune always falls back to the aten kernel.…">
+    <div class="audit-head">
+      <span class="rank">#52</span>
+      <span class="repo-badge">PyTorch</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/pytorch/pytorch/pull/211276" target="_blank" rel="noopener">[XPU] Enable the persistent Triton grouped_mm template for max-autotune</a></div>
+<p class="audit-summary">Stack from ghstack (oldest at bottom):
+-> #211276
+BC-breaking?
+
+No
+Summary (human written only)
+
+XPU has no Triton template for torch._grouped_mm, so max-autotune always falls back to the ATen kernel.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/pytorch/pytorch/pull/211276" target="_blank" rel="noopener">[XPU] Enable the persistent Triton grouped_mm template for max-autotune</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[recipe] add a deployment recipe for paddleocr-vl-1.8 the paddlepaddle recipes cover paddleocr-vl through 1.6. paddleocr-vl-1.8 has a separate checkpoint. full-page parsing also needs a v1.8 client that runs pp-doclayoutv4 and sends image size limits with each region reques…">
+    <div class="audit-head">
+      <span class="rank">#53</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78189" target="_blank" rel="noopener">[Recipe] Add a deployment recipe for PaddleOCR-VL-1.8</a></div>
+<p class="audit-summary">The PaddlePaddle recipes cover PaddleOCR-VL through 1.6. PaddleOCR-VL-1.8 has a separate checkpoint. Full-page parsing also needs a v1.8 client that runs PP-DocLayoutV4 and sends image size limits with each region reques…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78189" target="_blank" rel="noopener">[Recipe] Add a deployment recipe for PaddleOCR-VL-1.8</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[attention] enable multi-query 3d split-k for int4_per_token_head kv enable multi-query (1 seq_threshold_3d, and add a softmax_segm_max.shape[0] 3d latency benchmark (heads=16/2, head_size=128, q=4 on rtx 3080 ti):
+seqs=1, ctx=4096: 0.965 ms -> 0.487 ms (1.98x)
+seqs=1, ctx=16384: 2.898 ms…">
+    <div class="audit-head">
+      <span class="rank">#54</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78127" target="_blank" rel="noopener">[Attention] Enable multi-query 3D split-K for INT4_PER_TOKEN_HEAD KV</a></div>
+<p class="audit-summary">Enable multi-query (1 seq_threshold_3D, and add a softmax_segm_max.shape[0] 3D latency benchmark (heads=16/2, head_size=128, q=4 on RTX 3080 Ti):
+seqs=1, ctx=4096: 0.965 ms -> 0.487 ms (1.98x)
+seqs=1, ctx=16384: 2.898 ms…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78127" target="_blank" rel="noopener">[Attention] Enable multi-query 3D split-K for INT4_PER_TOKEN_HEAD KV</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] kernels: raise _verify_combine_stage2 num_warps from 1 to 8 [by claude code]
+what the pr does
+
+in verifysplitkv._run_combine_kernel (python/sglang/kernels/ops/attention/verify_splitkv.py), the second-stage triton combine kernel _verify_combine_stage2 merges split-kv prefix accumu…">
+    <div class="audit-head">
+      <span class="rank">#55</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62131" target="_blank" rel="noopener">[Perf] kernels: Raise _verify_combine_stage2 num_warps from 1 to 8</a></div>
+<p class="audit-summary">[by Claude Code]
+What the PR does
+
+In VerifySplitKV._run_combine_kernel (python/sglang/kernels/ops/attention/verify_splitkv.py), the second-stage Triton combine kernel _verify_combine_stage2 merges split-KV prefix accumu…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62131" target="_blank" rel="noopener">[Perf] kernels: Raise _verify_combine_stage2 num_warps from 1 to 8</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [nvidia] dflash: pack kv-only projection for weight-only nvfp4 draft context depends on #61997.
+
+in dflash draft attention, context tokens only project k and v (never q). previously, weight-only nvfp4 draft context projections ran through the full qkv_proj linear and discarded the q slice, doing…">
+    <div class="audit-head">
+      <span class="rank">#56</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62000" target="_blank" rel="noopener">[Perf] [NVIDIA] dflash: Pack KV-only projection for weight-only NVFP4 draft context</a></div>
+<p class="audit-summary">Depends on #61997.
+
+In DFlash draft attention, context tokens only project K and V (never Q). Previously, weight-only NVFP4 draft context projections ran through the full qkv_proj linear and discarded the Q slice, doing…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62000" target="_blank" rel="noopener">[Perf] [NVIDIA] dflash: Pack KV-only projection for weight-only NVFP4 draft context</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [nvidia] muse-glimmer: default sm12x to fa4, cutlass fp4, and humming w4a16 on sm12x (rtx 5090 / rtx pro 6000 / dgx spark), muse glimmer previously left several low-latency kernel paths disabled or gated behind manual flags: weight-only nvfp4 w4a16 gemms (humming-kernels), sm120 fa4 attention wi…">
+    <div class="audit-head">
+      <span class="rank">#57</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61997" target="_blank" rel="noopener">[Perf] [NVIDIA] muse-glimmer: Default SM12x to FA4, CUTLASS FP4, and Humming W4A16</a></div>
+<p class="audit-summary">On SM12x (RTX 5090 / RTX PRO 6000 / DGX Spark), Muse Glimmer previously left several low-latency kernel paths disabled or gated behind manual flags: weight-only NVFP4 W4A16 GEMMs (humming-kernels), SM120 FA4 attention wi…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61997" target="_blank" rel="noopener">[Perf] [NVIDIA] muse-glimmer: Default SM12x to FA4, CUTLASS FP4, and Humming W4A16</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [nvidia] attention: faster fp32 litetopk prefill candidate top-k with 3x2048 tma ring and 32-bit merging histogram > (auto generated by claude)
+> (auto generated by mygo (make your gpu-kernel optimal) agent)
+
+optimize the sm100 fp32 candidate top-k kernel (python/sglang/kernels/jit/csrc/dsa/litetopk_prefill/topk_candidates_fp32.cuh)…">
+    <div class="audit-head">
+      <span class="rank">#58</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62202" target="_blank" rel="noopener">[Perf] [NVIDIA] attention: Faster FP32 LiteTopK prefill candidate top-k with 3x2048 TMA ring and 32-bit merging histogram</a></div>
+<p class="audit-summary">> (auto generated by Claude)
+> (auto generated by MyGO (Make your GPU-kernel Optimal) agent)
+
+Optimize the SM100 FP32 candidate top-k kernel (python/sglang/kernels/jit/csrc/dsa/litetopk_prefill/topk_candidates_fp32.cuh)…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62202" target="_blank" rel="noopener">[Perf] [NVIDIA] attention: Faster FP32 LiteTopK prefill candidate top-k with 3x2048 TMA ring and 32-bit merging histogram</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="PyTorch" data-status="in_progress" data-title="[cpu] add avx-512 nvfp4 support to scaled_mm and _scaled_mm bc-breaking?
+
+no
+summary (human written only)
+
+ported local avx-512 kernels i wrote for another project to comply with repo guidelines. had gemini 4 carbon (high) do most of the leg work.…">
+    <div class="audit-head">
+      <span class="rank">#59</span>
+      <span class="repo-badge">PyTorch</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/pytorch/pytorch/pull/211222" target="_blank" rel="noopener">[CPU] Add AVX-512 NVFP4 support to scaled_mm and _scaled_mm</a></div>
+<p class="audit-summary">BC-breaking?
+
+No
+Summary (human written only)
+
+Ported local AVX-512 kernels I wrote for another project to comply with repo guidelines. Had Gemini 4 Carbon (High) do most of the leg work.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/pytorch/pytorch/pull/211222" target="_blank" rel="noopener">[CPU] Add AVX-512 NVFP4 support to scaled_mm and _scaled_mm</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="Mooncake" data-status="in_progress" data-title="[perf][tent] submit unmerged requests straight from the caller's list with one or two submitting threads, large batches of small scattered blocks still run well below classic te. the submitting thread is the limit: for a batch of 4,096 × 4 kib it needs 994 µs to submit, classic te 422 µs.…">
+    <div class="audit-head">
+      <span class="rank">#60</span>
+      <span class="repo-badge">Mooncake</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/kvcache-ai/Mooncake/pull/6967" target="_blank" rel="noopener">[Perf][TENT] Submit unmerged requests straight from the caller's list</a></div>
+<p class="audit-summary">With one or two submitting threads, large batches of small scattered blocks still run well below classic TE. The submitting thread is the limit: for a batch of 4,096 × 4 KiB it needs 994 µs to submit, classic TE 422 µs.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/kvcache-ai/Mooncake/pull/6967" target="_blank" rel="noopener">[Perf][TENT] Submit unmerged requests straight from the caller's list</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="Mooncake" data-status="in_progress" data-title="[perf][tent] build and retire rdma endpoints outside the store lock when tent connects to a new peer, transfers to the peers it already talks to stall. getorinsert() creates the queue pairs and registers a 16 mib buffer, and remove() and evictone() tear queue pairs down, all while they h…">
+    <div class="audit-head">
+      <span class="rank">#61</span>
+      <span class="repo-badge">Mooncake</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/kvcache-ai/Mooncake/pull/6965" target="_blank" rel="noopener">[Perf][TENT] Build and retire RDMA endpoints outside the store lock</a></div>
+<p class="audit-summary">When TENT connects to a new peer, transfers to the peers it already talks to stall. getOrInsert() creates the queue pairs and registers a 16 MiB buffer, and remove() and evictOne() tear queue pairs down, all while they h…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/kvcache-ai/Mooncake/pull/6965" target="_blank" rel="noopener">[Perf][TENT] Build and retire RDMA endpoints outside the store lock</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[kv offload] add posixfsoffloadingworker and fs_local_per_rank for uma/non-gds hosts purpose
+
+enable persistent filesystem-backed tier-2 kv offloading on platforms without gpudirect storage / cufile (e.g., unified-memory hosts like nvidia dgx spark gb10) and allow multi-node tp deployments to store/looku…">
+    <div class="audit-head">
+      <span class="rank">#62</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78141" target="_blank" rel="noopener">[KV Offload] Add PosixFSOffloadingWorker and fs_local_per_rank for UMA/non-GDS hosts</a></div>
+<p class="audit-summary">Purpose
+
+Enable persistent filesystem-backed Tier-2 KV offloading on platforms without GPUDirect Storage / cuFile (e.g., unified-memory hosts like NVIDIA DGX Spark GB10) and allow multi-node TP deployments to store/looku…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78141" target="_blank" rel="noopener">[KV Offload] Add PosixFSOffloadingWorker and fs_local_per_rank for UMA/non-GDS hosts</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[kernel] [nvidia] attention: add cuda jit fused qk-norm/rope/kv-store for muse glimmer sglang 为 muse glimmer 新增 cuda jit 融合内核，将 qk rmsnorm、neox/gpt-j rope 与 kv-cache 写入合并为单次执行。">
+    <div class="audit-head">
+      <span class="rank">#63</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61999" target="_blank" rel="noopener">[Kernel] [NVIDIA] attention: Add CUDA JIT fused QK-Norm/RoPE/KV-store for Muse Glimmer</a></div>
+<p class="audit-summary">SGLang 为 Muse Glimmer 新增 CUDA JIT 融合内核，将 QK RMSNorm、NeoX/GPT-J RoPE 与 KV-cache 写入合并为单次执行。</p><p class="audit-why">融合内核可减少逐层 kernel 启动开销和全局内存往返，对 decode 与投机验证阶段的延迟优化有直接价值。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61999" target="_blank" rel="noopener">[Kernel] [NVIDIA] attention: Add CUDA JIT fused QK-Norm/RoPE/KV-store for Muse Glimmer</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="PyTorch" data-status="in_progress" data-title="[mps] add metal implementation of nn.gru pytorch 为 mps 后端新增 nn.gru 的 metal 实现，并明确二阶导数、批量梯度及 autocast 行为与 mps 上 nn.lstm 保持一致。">
+    <div class="audit-head">
+      <span class="rank">#64</span>
+      <span class="repo-badge">PyTorch</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/pytorch/pytorch/pull/211218" target="_blank" rel="noopener">[MPS] Add Metal implementation of nn.GRU</a></div>
+<p class="audit-summary">PyTorch 为 MPS 后端新增 nn.GRU 的 Metal 实现，并明确二阶导数、批量梯度及 autocast 行为与 MPS 上 nn.LSTM 保持一致。</p><p class="audit-why">补齐 Apple Silicon 上 GRU 的原生 Metal 支持，使 MPS 训练与推理路径更完整，但存在少量行为变更。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/pytorch/pytorch/pull/211218" target="_blank" rel="noopener">[MPS] Add Metal implementation of nn.GRU</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] mem_cache/hicache: bound l1/l2 cold-start free-list staging and coalesce l3 backup writes this pr is a direct follow-up to my earlier free-list release optimizations:
+#33998 (logicalhostpool lazy release_slots, following #30658 for hostkvcache)
+#37146 (pagedtokentokvpoolallocator lazy staged_pages for need_so…">
+    <div class="audit-head">
+      <span class="rank">#65</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62159" target="_blank" rel="noopener">[Perf] mem_cache/hicache: Bound L1/L2 cold-start free-list staging and coalesce L3 backup writes</a></div>
+<p class="audit-summary">This PR is a direct follow-up to my earlier free-list release optimizations:
+#33998 (LogicalHostPool lazy release_slots, following #30658 for HostKVCache)
+#37146 (PagedTokenToKVPoolAllocator lazy staged_pages for need_so…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62159" target="_blank" rel="noopener">[Perf] mem_cache/hicache: Bound L1/L2 cold-start free-list staging and coalesce L3 backup writes</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="PyTorch" data-status="in_progress" data-title="[nn] support integer inputs for f.unfold and nn.unfold on cpu linked issue or supporting maintainer
+
+part of #44989
+bc-breaking?
+
+no
+summary (human written only)
+
+> f.unfold and nn.unfold can now extract patches from integer tensors on cpu without converting them to floating point.…">
+    <div class="audit-head">
+      <span class="rank">#66</span>
+      <span class="repo-badge">PyTorch</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/pytorch/pytorch/pull/211245" target="_blank" rel="noopener">[nn] Support integer inputs for F.unfold and nn.Unfold on CPU</a></div>
+<p class="audit-summary">Linked issue or supporting maintainer
+
+Part of #44989
+BC-breaking?
+
+No
+Summary (human written only)
+
+> F.unfold and nn.Unfold can now extract patches from integer tensors on CPU without converting them to floating point.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/pytorch/pytorch/pull/211245" target="_blank" rel="noopener">[nn] Support integer inputs for F.unfold and nn.Unfold on CPU</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="Megatron-LM" data-status="in_progress" data-title="add hadamard rotation config switch for csa indexer what does this pr do?
+
+add csa_indexer_rotate_activation to align csa with dsa by providing an independent switch for hadamard rotation on both q and compressed k in the csa indexer.
+
+the option defaults to true, preserv…">
+    <div class="audit-head">
+      <span class="rank">#67</span>
+      <span class="repo-badge">Megatron-LM</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/NVIDIA/Megatron-LM/pull/11039" target="_blank" rel="noopener">Add Hadamard rotation config switch for CSA indexer</a></div>
+<p class="audit-summary">What does this PR do?
+
+Add csa_indexer_rotate_activation to align CSA with DSA by providing an independent switch for Hadamard rotation on both Q and compressed K in the CSA indexer.
+
+The option defaults to True, preserv…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/11039" target="_blank" rel="noopener">Add Hadamard rotation config switch for CSA indexer</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="NIXL" data-status="in_progress" data-title="core: allow remote backends without notification support what?
+
+allow a backend to advertise remote without notif. the agent still exchanges its connection metadata and skips it when routing standalone notifications.
+why?
+
+the device-only gpunetio mode in #3035 needs remote co…">
+    <div class="audit-head">
+      <span class="rank">#68</span>
+      <span class="repo-badge">NIXL</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/ai-dynamo/nixl/pull/3049" target="_blank" rel="noopener">CORE: Allow remote backends without notification support</a></div>
+<p class="audit-summary">What?
+
+Allow a backend to advertise REMOTE without NOTIF. The agent still exchanges its connection metadata and skips it when routing standalone notifications.
+Why?
+
+The device-only GPUNETIO mode in #3035 needs remote co…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/ai-dynamo/nixl/pull/3049" target="_blank" rel="noopener">CORE: Allow remote backends without notification support</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] moe: enable flashinfer sentinel dispatch for small batches with bf16 or fp16 routing weights flashinfer's nvlink one-sided sentinel protocol requires four-byte routing weights when weights are present. bf16 or fp16 topk_weights therefore select the fence protocol even when the hidden states and token count quali…">
+    <div class="audit-head">
+      <span class="rank">#69</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62142" target="_blank" rel="noopener">[Perf] moe: Enable FlashInfer sentinel dispatch for small batches with BF16 or FP16 routing weights</a></div>
+<p class="audit-summary">FlashInfer's NVLink one-sided sentinel protocol requires four-byte routing weights when weights are present. BF16 or FP16 topk_weights therefore select the fence protocol even when the hidden states and token count quali…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62142" target="_blank" rel="noopener">[Perf] moe: Enable FlashInfer sentinel dispatch for small batches with BF16 or FP16 routing weights</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] dflash: reduce triton recompilation for mamba commit preparation dflash prepares mamba commit metadata after verification. as requests enter and leave a batch, triton can compile a new version of _prepare_dflash_mamba_commit_kernel for each distinct batch size, even when the block siz…">
+    <div class="audit-head">
+      <span class="rank">#70</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62075" target="_blank" rel="noopener">[Perf] DFlash: Reduce Triton recompilation for Mamba commit preparation</a></div>
+<p class="audit-summary">DFlash prepares Mamba commit metadata after verification. As requests enter and leave a batch, Triton can compile a new version of _prepare_dflash_mamba_commit_kernel for each distinct batch size, even when the block siz…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62075" target="_blank" rel="noopener">[Perf] DFlash: Reduce Triton recompilation for Mamba commit preparation</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][kernel] use sm90 bf16 skinny gemms for small qwen2.5-7b ffn projections on qwen2.5-7b-instruct at tp1, decoding one or two tokens per step repeats two wide bf16 projections across 28 layers. neither local weight shape had an sm90 skinny gemm plan.…">
+    <div class="audit-head">
+      <span class="rank">#71</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78101" target="_blank" rel="noopener">[Perf][Kernel] Use SM90 BF16 skinny GEMMs for small Qwen2.5-7B FFN projections</a></div>
+<p class="audit-summary">On Qwen2.5-7B-Instruct at TP1, decoding one or two tokens per step repeats two wide BF16 projections across 28 layers. Neither local weight shape had an SM90 skinny GEMM plan.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78101" target="_blank" rel="noopener">[Perf][Kernel] Use SM90 BF16 skinny GEMMs for small Qwen2.5-7B FFN projections</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][rocm][dsv4.1] widen sparse mla and mxfp4 indexer decode bounds to 4096 rows widens rocm gfx950 decode row bounds from 768 to 4096 for deepseek-v4.1 amd_kernels sparse mla and mxfp4 indexer routes (2 files, +8 / -7):
+vllm/models/deepseek_v41/amd/akr_indexer.py: raise indexer_max_rows to 4096 for…">
+    <div class="audit-head">
+      <span class="rank">#72</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78179" target="_blank" rel="noopener">[Perf][ROCm][DSv4.1] Widen sparse MLA and MXFP4 indexer decode bounds to 4096 rows</a></div>
+<p class="audit-summary">Widens ROCm gfx950 decode row bounds from 768 to 4096 for DeepSeek-V4.1 amd_kernels sparse MLA and MXFP4 indexer routes (2 files, +8 / -7):
+vllm/models/deepseek_v41/amd/akr_indexer.py: Raise INDEXER_MAX_ROWS to 4096 for…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78179" target="_blank" rel="noopener">[Perf][ROCm][DSv4.1] Widen sparse MLA and MXFP4 indexer decode bounds to 4096 rows</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][diffusiongemma] shard denoise sampler and chunk soft-embedding over tp on google/diffusiongemma-26b-a4b-it (vocab=262144, canvas_length=256, 48 denoise steps/canvas), every denoising step all-gathers full-vocabulary logits across tp ranks, materializes fp32 soft-capped logits and full-vocab…">
+    <div class="audit-head">
+      <span class="rank">#73</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78211" target="_blank" rel="noopener">[Perf][DiffusionGemma] Shard denoise sampler and chunk soft-embedding over TP</a></div>
+<p class="audit-summary">On google/diffusiongemma-26B-A4B-it (vocab=262144, canvas_length=256, 48 denoise steps/canvas), every denoising step all-gathers full-vocabulary logits across TP ranks, materializes fp32 soft-capped logits and full-vocab…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78211" target="_blank" rel="noopener">[Perf][DiffusionGemma] Shard denoise sampler and chunk soft-embedding over TP</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][kv connector] reuse mooncake offsets across identical layer geometry mooncake plans addresses and sizes for each layer before submitting a kv transfer. on long prompts, adjacent layers often share the same copy width and block strides, so the planner repeatedly computes the same offsets f…">
+    <div class="audit-head">
+      <span class="rank">#74</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78249" target="_blank" rel="noopener">[Perf][KV Connector] Reuse Mooncake offsets across identical layer geometry</a></div>
+<p class="audit-summary">Mooncake plans addresses and sizes for each layer before submitting a KV transfer. On long prompts, adjacent layers often share the same copy width and block strides, so the planner repeatedly computes the same offsets f…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78249" target="_blank" rel="noopener">[Perf][KV Connector] Reuse Mooncake offsets across identical layer geometry</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][cpu] skip prompt scoring for fully unscored prefill chunks for suffix scoring with prompt_logprob_start, the standalone cpu runner projects all scheduled prompt hidden states through the lm head and computes vocabulary scores before trimming unrequested rows.…">
+    <div class="audit-head">
+      <span class="rank">#75</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78124" target="_blank" rel="noopener">[Perf][CPU] Skip prompt scoring for fully unscored prefill chunks</a></div>
+<p class="audit-summary">For suffix scoring with prompt_logprob_start, the standalone CPU runner projects all scheduled prompt hidden states through the LM head and computes vocabulary scores before trimming unrequested rows.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78124" target="_blank" rel="noopener">[Perf][CPU] Skip prompt scoring for fully unscored prefill chunks</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[rust frontend][multimodal] support image and video inputs for muse glimmer starting the rust frontend with multimodal input enabled on muse glimmer checkpoints such as meta-models/muse-glimmer-1.5-30b-nvfp4 (model_type: "muse_glimmer") fails at launch:
+
+although muse_glimmer already has model s…">
+    <div class="audit-head">
+      <span class="rank">#76</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78132" target="_blank" rel="noopener">[Rust Frontend][Multimodal] Support image and video inputs for Muse Glimmer</a></div>
+<p class="audit-summary">Starting the Rust frontend with multimodal input enabled on Muse Glimmer checkpoints such as meta-models/Muse-Glimmer-1.5-30B-NVFP4 (model_type: "muse_glimmer") fails at launch:
+
+Although muse_glimmer already has model s…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78132" target="_blank" rel="noopener">[Rust Frontend][Multimodal] Support image and video inputs for Muse Glimmer</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][attention] size the triton 2d decode query tile to one gqa group on single-token decode, the 2d launch of the triton unified attention kernel pads every query tile to block_m = 16 rows. a decode program only has one token's gqa group live (num_queries_per_kv rows, e.g.…">
+    <div class="audit-head">
+      <span class="rank">#77</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78131" target="_blank" rel="noopener">[Perf][Attention] Size the Triton 2D decode query tile to one GQA group</a></div>
+<p class="audit-summary">On single-token decode, the 2D launch of the Triton unified attention kernel pads every query tile to BLOCK_M = 16 rows. A decode program only has one token's GQA group live (num_queries_per_kv rows, e.g.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78131" target="_blank" rel="noopener">[Perf][Attention] Size the Triton 2D decode query tile to one GQA group</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][structured output] cache successful xgrammar structural tag validation a request with an explicit structured_outputs.structural_tag can build the same xgrammar grammar twice before inference. protocol validation and sampling parameter validation both reach validate_xgrammar_grammar.…">
+    <div class="audit-head">
+      <span class="rank">#78</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78275" target="_blank" rel="noopener">[Perf][Structured Output] Cache successful XGrammar structural tag validation</a></div>
+<p class="audit-summary">A request with an explicit structured_outputs.structural_tag can build the same XGrammar grammar twice before inference. Protocol validation and sampling parameter validation both reach validate_xgrammar_grammar.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78275" target="_blank" rel="noopener">[Perf][Structured Output] Cache successful XGrammar structural tag validation</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="verl" data-status="in_progress" data-title="[rollout] feat: add typed inference service contracts, global pd router, and async decision-only external router adapter what does this pr do?
+
+implements the minimal, additive (plus 4-line handle-sync updates in add_servers/remove_servers), 0-gpu cpu-verifiable phase 1 slice for verl-project/verl#9432 ([rfc] inference engine service abstr…">
+    <div class="audit-head">
+      <span class="rank">#79</span>
+      <span class="repo-badge">verl</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/verl-project/verl/pull/9566" target="_blank" rel="noopener">[rollout] feat: add typed inference service contracts, global PD router, and async decision-only external router adapter</a></div>
+<p class="audit-summary">What does this PR do?
+
+Implements the minimal, additive (plus 4-line handle-sync updates in add_servers/remove_servers), 0-GPU CPU-verifiable Phase 1 slice for verl-project/verl#9432 ([RFC] Inference Engine Service Abstr…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/verl-project/verl/pull/9566" target="_blank" rel="noopener">[rollout] feat: add typed inference service contracts, global PD router, and async decision-only external router adapter</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="verl" data-status="in_progress" data-title="[ckpt, rollout, vllm] feat: direct server-driven shardedp2pcheckpointengine for vllm without ceworker or serveradapter what does this pr do?
+
+runs shardedp2pcheckpointengine directly inside model-owning vllm workerproc processes for both colocated/hybrid and standalone/disaggregated rollouts, eliminating the extra checkpointengineworker…">
+    <div class="audit-head">
+      <span class="rank">#80</span>
+      <span class="repo-badge">verl</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/verl-project/verl/pull/9560" target="_blank" rel="noopener">[ckpt, rollout, vllm] feat: direct server-driven ShardedP2PCheckpointEngine for vLLM without CEWorker or ServerAdapter</a></div>
+<p class="audit-summary">What does this PR do?
+
+Runs ShardedP2PCheckpointEngine directly inside model-owning vLLM WorkerProc processes for both colocated/hybrid and standalone/disaggregated rollouts, eliminating the extra CheckpointEngineWorker…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/verl-project/verl/pull/9560" target="_blank" rel="noopener">[ckpt, rollout, vllm] feat: direct server-driven ShardedP2PCheckpointEngine for vLLM without CEWorker or ServerAdapter</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] benchmark: lazily load dataset classes and defer transformers in benchmark utils related to #10492 (incremental import-time optimization).
+
+importing sglang.benchmark.datasets previously eagerly imported all 11 dataset implementations at package load time, pulling huggingface datasets (pyarrow, panda…">
+    <div class="audit-head">
+      <span class="rank">#81</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62051" target="_blank" rel="noopener">[Perf] benchmark: Lazily load dataset classes and defer transformers in benchmark utils</a></div>
+<p class="audit-summary">Related to #10492 (incremental import-time optimization).
+
+Importing sglang.benchmark.datasets previously eagerly imported all 11 dataset implementations at package load time, pulling HuggingFace datasets (pyarrow, panda…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62051" target="_blank" rel="noopener">[Perf] benchmark: Lazily load dataset classes and defer transformers in benchmark utils</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] function_call: parse streamed gemma4 tool arguments in linear time while the arguments of a gemma4 tool call are still open, gemma4detector.parse_streaming_increment searches for the closing brace and for from the start of the arguments on every chunk.…">
+    <div class="audit-head">
+      <span class="rank">#82</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62181" target="_blank" rel="noopener">[Perf] function_call: Parse streamed Gemma4 tool arguments in linear time</a></div>
+<p class="audit-summary">While the arguments of a Gemma4 tool call are still open, Gemma4Detector.parse_streaming_increment searches for the closing brace and for from the start of the arguments on every chunk.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62181" target="_blank" rel="noopener">[Perf] function_call: Parse streamed Gemma4 tool arguments in linear time</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] sampling: skip nonmatching prefix slices in ocr n-gram blocking deepseekocrnorepeatngramlogitprocessor checks the sliding window on every decode step. the previous loop allocated an array slice for every candidate start, even when the very first token ruled out a match.
+
+search outpu…">
+    <div class="audit-head">
+      <span class="rank">#83</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62072" target="_blank" rel="noopener">[Perf] sampling: Skip nonmatching prefix slices in OCR n-gram blocking</a></div>
+<p class="audit-summary">DeepseekOCRNoRepeatNGramLogitProcessor checks the sliding window on every decode step. The previous loop allocated an array slice for every candidate start, even when the very first token ruled out a match.
+
+Search outpu…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62072" target="_blank" rel="noopener">[Perf] sampling: Skip nonmatching prefix slices in OCR n-gram blocking</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] kernels: 2d-tiled disjoint q/k blocks for fused gemma qk-rmsnorm _fused_qk_gemma_rmsnorm_kernel and _fused_qk_gemma_rmsnorm_gate_kernel in python/sglang/srt/layers/qk_norm.py (used on the qwen3.5 attention hot path) currently launch 1 cta per q head (grid = (q_rows,)) with block_hd =…">
+    <div class="audit-head">
+      <span class="rank">#84</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61901" target="_blank" rel="noopener">[Perf] kernels: 2D-tiled disjoint Q/K blocks for fused Gemma QK-RMSNorm</a></div>
+<p class="audit-summary">_fused_qk_gemma_rmsnorm_kernel and _fused_qk_gemma_rmsnorm_gate_kernel in python/sglang/srt/layers/qk_norm.py (used on the Qwen3.5 attention hot path) currently launch 1 CTA per Q head (grid = (q_rows,)) with BLOCK_HD =…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61901" target="_blank" rel="noopener">[Perf] kernels: 2D-tiled disjoint Q/K blocks for fused Gemma QK-RMSNorm</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] kernels: single-pass online-softmax fused triton attnresidual kernel for cuda sm80/sm90 on cuda gpus without the sm100+ tma fast path (e.g., a100/h100/h200), kimi-k3 attnresidual.forward() currently executes up to 5 separate kernel launches per aggregation point:
+1.…">
+    <div class="audit-head">
+      <span class="rank">#85</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61900" target="_blank" rel="noopener">[Perf] kernels: single-pass online-softmax fused Triton AttnResidual kernel for CUDA SM80/SM90</a></div>
+<p class="audit-summary">On CUDA GPUs without the SM100+ TMA fast path (e.g., A100/H100/H200), Kimi-K3 AttnResidual.forward() currently executes up to 5 separate kernel launches per aggregation point:
+1.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61900" target="_blank" rel="noopener">[Perf] kernels: single-pass online-softmax fused Triton AttnResidual kernel for CUDA SM80/SM90</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[feat] mistral_large_5: honor cpu offload budgets for packed mxfp4 experts mistral 5 builds its own layer list and uses a fused wide-residual forward path. this bypasses the generic layer offloader, so setting --cpu-offload-gb still leaves every routed expert stack on the gpu.…">
+    <div class="audit-head">
+      <span class="rank">#86</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61953" target="_blank" rel="noopener">[Feat] mistral_large_5: Honor CPU offload budgets for packed MXFP4 experts</a></div>
+<p class="audit-summary">Mistral 5 builds its own layer list and uses a fused wide-residual forward path. This bypasses the generic layer offloader, so setting --cpu-offload-gb still leaves every routed expert stack on the GPU.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61953" target="_blank" rel="noopener">[Feat] mistral_large_5: Honor CPU offload budgets for packed MXFP4 experts</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[feat] [npu] model: adapt ling-3.1-flash (bailingmoev3) for ascend a3/a5 enable inclusionai/ling-3.1-flash (bailingmoev3forcausallm / bailing_hybrid, 72 main layers + 1 mtp layer, 512 routed experts, fp8 e4m3fn block-128×128, ~534 gib) on huawei ascend npu (atlas a3 / 910c and atlas a5 / 950d…">
+    <div class="audit-head">
+      <span class="rank">#87</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62130" target="_blank" rel="noopener">[Feat] [NPU] model: Adapt Ling-3.1-flash (BailingMoeV3) for Ascend A3/A5</a></div>
+<p class="audit-summary">Enable inclusionAI/Ling-3.1-flash (BailingMoeV3ForCausalLM / bailing_hybrid, 72 main layers + 1 MTP layer, 512 routed experts, FP8 E4M3FN block-128×128, ~534 GiB) on Huawei Ascend NPU (Atlas A3 / 910C and Atlas A5 / 950D…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62130" target="_blank" rel="noopener">[Feat] [NPU] model: Adapt Ling-3.1-flash (BailingMoeV3) for Ascend A3/A5</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [nvidia] diffusion/attention: reuse sm120 fp8 pack kernels across sequence lengths a diffusion worker can see many sequence lengths as resolution, duration and conditioning change. in the sm120 fp8 attention backend, two triton kernels were specializing on the padded workspace sizes.…">
+    <div class="audit-head">
+      <span class="rank">#88</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62184" target="_blank" rel="noopener">[Perf] [NVIDIA] diffusion/attention: Reuse SM120 FP8 pack kernels across sequence lengths</a></div>
+<p class="audit-summary">A diffusion worker can see many sequence lengths as resolution, duration and conditioning change. In the SM120 FP8 attention backend, two Triton kernels were specializing on the padded workspace sizes.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62184" target="_blank" rel="noopener">[Perf] [NVIDIA] diffusion/attention: Reuse SM120 FP8 pack kernels across sequence lengths</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] eplb: limit flashrebalance planning to experts held or requested by each rank for each changed layer, _run_chunk builds one transfer plan per rank. each call currently constructs edges for every pair of ranks, then reads one row and one column.…">
+    <div class="audit-head">
+      <span class="rank">#89</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61912" target="_blank" rel="noopener">[Perf] eplb: Limit FlashRebalance planning to experts held or requested by each rank</a></div>
+<p class="audit-summary">For each changed layer, _run_chunk builds one transfer plan per rank. Each call currently constructs edges for every pair of ranks, then reads one row and one column.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61912" target="_blank" rel="noopener">[Perf] eplb: Limit FlashRebalance planning to experts held or requested by each rank</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] kernels: split-k online logsumexp for small-batch large vocabularies row_logsumexp in python/sglang/srt/layers/logsumexp.py (used by logprobprocessor and beam search) currently launches 1 cta per row (grid = (num_rows,)).…">
+    <div class="audit-head">
+      <span class="rank">#90</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61902" target="_blank" rel="noopener">[Perf] kernels: Split-K online LogSumExp for small-batch large vocabularies</a></div>
+<p class="audit-summary">row_logsumexp in python/sglang/srt/layers/logsumexp.py (used by LogprobProcessor and beam search) currently launches 1 CTA per row (grid = (num_rows,)).…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61902" target="_blank" rel="noopener">[Perf] kernels: Split-K online LogSumExp for small-batch large vocabularies</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] scheduler: keep prefill admission's decode bound linear in admitted requests fixes #62087
+
+before: when one prefill pass admits many short ignore_eos requests, prefilladder._decode_bound rebuilds [*counted_reqs, req] for every candidate and rescans it in _exact_tokens, _estimated_tokens and _page…">
+    <div class="audit-head">
+      <span class="rank">#91</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62124" target="_blank" rel="noopener">[Perf] scheduler: Keep prefill admission's decode bound linear in admitted requests</a></div>
+<p class="audit-summary">Fixes #62087
+
+Before: when one prefill pass admits many short ignore_eos requests, PrefillAdder._decode_bound rebuilds [*counted_reqs, req] for every candidate and rescans it in _exact_tokens, _estimated_tokens and _page…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62124" target="_blank" rel="noopener">[Perf] scheduler: Keep prefill admission's decode bound linear in admitted requests</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[feat] [ascend] hunyuan_v4: enable hy4-preview on ascend npu add ascend npu support for tencent/hy4-preview (hyv4forcausallm, 770b total / 49b active moe with gated dsa, indexcache, ihc, learnable attention sinks, and native nextn mtp).
+
+related issue: https://github.com/ascend/sg…">
+    <div class="audit-head">
+      <span class="rank">#92</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62182" target="_blank" rel="noopener">[Feat] [Ascend] hunyuan_v4: Enable Hy4-preview on Ascend NPU</a></div>
+<p class="audit-summary">Add Ascend NPU support for tencent/Hy4-preview (HYV4ForCausalLM, 770B total / 49B active MoE with gated DSA, IndexCache, iHC, learnable attention sinks, and native NEXTN MTP).
+
+Related issue: https://github.com/Ascend/sg…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62182" target="_blank" rel="noopener">[Feat] [Ascend] hunyuan_v4: Enable Hy4-preview on Ascend NPU</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[mamba][replayssm] persistent grid for prefix materialization (tuned on gb300) with prefix caching enabled, replayssm can publish a reusable state when a request crosses a cache-block boundary. the gpu builds the list of requests that need a snapshot.…">
+    <div class="audit-head">
+      <span class="rank">#93</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind infrastructure">基础设施</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78135" target="_blank" rel="noopener">[Mamba][ReplaySSM] Persistent grid for prefix materialization (tuned on GB300)</a></div>
+<p class="audit-summary">With prefix caching enabled, ReplaySSM can publish a reusable state when a request crosses a cache-block boundary. The GPU builds the list of requests that need a snapshot.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78135" target="_blank" rel="noopener">[Mamba][ReplaySSM] Persistent grid for prefix materialization (tuned on GB300)</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="verl" data-status="in_progress" data-title="[algo, rollout, trainer] feat: center per-turn returns across independent sessions what does this pr do?
+
+implements the leave-one-out return-to-go baseline proposed by @lijuliana in #7244. when a model chooses whether to stop, subtracting one group mean for every remaining turn makes the baseline depe…">
+    <div class="audit-head">
+      <span class="rank">#94</span>
+      <span class="repo-badge">verl</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/verl-project/verl/pull/9574" target="_blank" rel="noopener">[algo, rollout, trainer] feat: center per-turn returns across independent sessions</a></div>
+<p class="audit-summary">What does this PR do?
+
+Implements the leave-one-out return-to-go baseline proposed by @lijuliana in #7244. When a model chooses whether to stop, subtracting one group mean for every remaining turn makes the baseline depe…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/verl-project/verl/pull/9574" target="_blank" rel="noopener">[algo, rollout, trainer] feat: center per-turn returns across independent sessions</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][rocm][lora] fold cdna4 split-k tuning and 2-slice capture-safe dispatch into stock triton ops refactors rocm cdna4 (gfx950) lora acceleration directly into the stock triton punica operators (vllm/lora/ops/triton_ops/{kernel_utils.py,lora_shrink_op.py,lora_expand_op.py,utils.py}), removing the standalone rocm_fuse…">
+    <div class="audit-head">
+      <span class="rank">#95</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78167" target="_blank" rel="noopener">[Perf][ROCm][LoRA] Fold CDNA4 Split-K tuning and 2-slice capture-safe dispatch into stock Triton ops</a></div>
+<p class="audit-summary">Refactors ROCm CDNA4 (gfx950) LoRA acceleration directly into the stock Triton Punica operators (vllm/lora/ops/triton_ops/{kernel_utils.py,lora_shrink_op.py,lora_expand_op.py,utils.py}), removing the standalone rocm_fuse…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78167" target="_blank" rel="noopener">[Perf][ROCm][LoRA] Fold CDNA4 Split-K tuning and 2-slice capture-safe dispatch into stock Triton ops</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][qwen4exp] add sm89 tp=2 and tp=4 skinny gemm plans for qwen4-35b-a3b 73269 added qwen4_exp_sm89_gemm_plans (rtx 4090 / sm89) with the tp=1 shapes of qwen4-35b-a3b, validated on a single 47.37 gib card. qwen4-35b-a3b-fp8 does not fit on one stock 24 gb rtx 4090, so stock cards serve it wit…">
+    <div class="audit-head">
+      <span class="rank">#96</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78223" target="_blank" rel="noopener">[Perf][Qwen4Exp] Add SM89 TP=2 and TP=4 skinny GEMM plans for Qwen4-35B-A3B</a></div>
+<p class="audit-summary">73269 added QWEN4_EXP_SM89_GEMM_PLANS (RTX 4090 / SM89) with the TP=1 shapes of Qwen4-35B-A3B, validated on a single 47.37 GiB card. Qwen4-35B-A3B-FP8 does not fit on one stock 24 GB RTX 4090, so stock cards serve it wit…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78223" target="_blank" rel="noopener">[Perf][Qwen4Exp] Add SM89 TP=2 and TP=4 skinny GEMM plans for Qwen4-35B-A3B</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[model] mimo-v2: support batch-sharded sampling batch-sharded sampling (--enable-batch-sharded-sampling, #50465, #63554) requires the target model to implement compute_logits_local so the gpu model runner can skip the full-vocabulary allgather in logitsprocessor, tran…">
+    <div class="audit-head">
+      <span class="rank">#97</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78232" target="_blank" rel="noopener">[Model] MiMo-V2: support batch-sharded sampling</a></div>
+<p class="audit-summary">Batch-sharded sampling (--enable-batch-sharded-sampling, #50465, #63554) requires the target model to implement compute_logits_local so the GPU model runner can skip the full-vocabulary AllGather in LogitsProcessor, tran…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78232" target="_blank" rel="noopener">[Model] MiMo-V2: support batch-sharded sampling</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][core] reuse complete block-hash spans across repeated long text prompts for long text-only prompts the engine can rebuild thousands of block hashes before it checks whether the kv blocks are still present. on the benchmark machine, rebuilding the chain for a repeated 512k prompt took ~25 ms…">
+    <div class="audit-head">
+      <span class="rank">#98</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78263" target="_blank" rel="noopener">[Perf][Core] Reuse complete block-hash spans across repeated long text prompts</a></div>
+<p class="audit-summary">For long text-only prompts the engine can rebuild thousands of block hashes before it checks whether the KV blocks are still present. On the benchmark machine, rebuilding the chain for a repeated 512K prompt took ~25 ms…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78263" target="_blank" rel="noopener">[Perf][Core] Reuse complete block-hash spans across repeated long text prompts</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][dsa] align deepseek v4.1 prefill windows to sm90 mqa waves a large cached prefix can stall active decode streams while one new prefill is scored. the dense deepseek v4.1 indexer fills each logits window up to its memory limit.…">
+    <div class="audit-head">
+      <span class="rank">#99</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78105" target="_blank" rel="noopener">[Perf][DSA] Align DeepSeek V4.1 prefill windows to SM90 MQA waves</a></div>
+<p class="audit-summary">A large cached prefix can stall active decode streams while one new prefill is scored. The dense DeepSeek V4.1 indexer fills each logits window up to its memory limit.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78105" target="_blank" rel="noopener">[Perf][DSA] Align DeepSeek V4.1 prefill windows to SM90 MQA waves</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[feat] [npu] inkling2: enable inkling-2 inference support on ascend npu inkling-2 / inkling-2-mini combines hybrid sliding-window / global relative-bias attention (gate_sink, qk_l2_clip, log-scaling tau), static and dynamic per-head short convolutions (inklingconvstateshape), block attention…">
+    <div class="audit-head">
+      <span class="rank">#100</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62154" target="_blank" rel="noopener">[Feat] [NPU] inkling2: Enable Inkling-2 inference support on Ascend NPU</a></div>
+<p class="audit-summary">Inkling-2 / Inkling-2-Mini combines hybrid sliding-window / global relative-bias attention (gate_sink, qk_l2_clip, log-scaling tau), static and dynamic per-head short convolutions (InklingConvStateShape), Block Attention…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62154" target="_blank" rel="noopener">[Feat] [NPU] inkling2: Enable Inkling-2 inference support on Ascend NPU</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] logprob: batch per-position token id gathers across requests with token_ids_logprob_rows (#51725), a distillation client can ask the teacher to score a different set of candidates at each prompt position.…">
+    <div class="audit-head">
+      <span class="rank">#101</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61920" target="_blank" rel="noopener">[Perf] logprob: Batch per-position token ID gathers across requests</a></div>
+<p class="audit-summary">With token_ids_logprob_rows (#51725), a distillation client can ask the teacher to score a different set of candidates at each prompt position.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61920" target="_blank" rel="noopener">[Perf] logprob: Batch per-position token ID gathers across requests</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] scheduler: bound bootstrap queue iteration during waiting prefix refresh the bootstrap refresh added in #46812 copies the entire prefill bootstrap queue before slicing it to the configured limit. at the default limit of 512, a queue of 100,000 requests still incurs a 100,000-element copy on e…">
+    <div class="audit-head">
+      <span class="rank">#102</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61956" target="_blank" rel="noopener">[Perf] scheduler: Bound bootstrap queue iteration during waiting prefix refresh</a></div>
+<p class="audit-summary">The bootstrap refresh added in #46812 copies the entire prefill bootstrap queue before slicing it to the configured limit. At the default limit of 512, a queue of 100,000 requests still incurs a 100,000-element copy on e…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61956" target="_blank" rel="noopener">[Perf] scheduler: Bound bootstrap queue iteration during waiting prefix refresh</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] profiler: bound event memory when merging multi-rank chrome traces profilemerger retains every processed rank and then materializes the entire merged json string and its utf-8 copy. this makes host memory grow with the sum of all ranks even though the merger already visits them in outpu…">
+    <div class="audit-head">
+      <span class="rank">#103</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62150" target="_blank" rel="noopener">[Perf] profiler: Bound event memory when merging multi-rank Chrome traces</a></div>
+<p class="audit-summary">ProfileMerger retains every processed rank and then materializes the entire merged JSON string and its UTF-8 copy. This makes host memory grow with the sum of all ranks even though the merger already visits them in outpu…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62150" target="_blank" rel="noopener">[Perf] profiler: Bound event memory when merging multi-rank Chrome traces</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] tokenizer: batch warmups for deterministic parallel sampling for best-of-n generation or multiple rollouts per prompt, a batch of 32 prompts with n=2 waits for 32 scheduler round trips before it can issue the first of 64 samples.…">
+    <div class="audit-head">
+      <span class="rank">#104</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61993" target="_blank" rel="noopener">[Perf] tokenizer: Batch warmups for deterministic parallel sampling</a></div>
+<p class="audit-summary">For best-of-n generation or multiple rollouts per prompt, a batch of 32 prompts with n=2 waits for 32 scheduler round trips before it can issue the first of 64 samples.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61993" target="_blank" rel="noopener">[Perf] tokenizer: Batch warmups for deterministic parallel sampling</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] diffusion/ming-image: build the encoder rope cos/sin table once per block stack the ming-image text encoder (mingimageencoder) runs a bailing multimodal llm stack followed by a query-connector stack. its mingattention.forward rebuilt the rotary cos/sin table on every attention-layer call, even thoug…">
+    <div class="audit-head">
+      <span class="rank">#105</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61918" target="_blank" rel="noopener">[Perf] diffusion/ming-image: Build the encoder RoPE cos/sin table once per block stack</a></div>
+<p class="audit-summary">The Ming-Image text encoder (MingImageEncoder) runs a Bailing multimodal LLM stack followed by a query-connector stack. Its MingAttention.forward rebuilt the rotary cos/sin table on every attention-layer call, even thoug…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61918" target="_blank" rel="noopener">[Perf] diffusion/ming-image: Build the encoder RoPE cos/sin table once per block stack</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] kernels: prefetch static weights before pdl wait in fused qk-norm [by claude code]
+what the pr does
+
+in python/sglang/kernels/jit/csrc/elementwise/qknorm.cuh, all three fused qk-norm kernels (fused_qknorm_warp, fused_qknorm_half_warp, and fused_qknorm_cta) currently call pdlwaitprimary…">
+    <div class="audit-head">
+      <span class="rank">#106</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62162" target="_blank" rel="noopener">[Perf] kernels: Prefetch static weights before PDL wait in fused QK-norm</a></div>
+<p class="audit-summary">[by Claude Code]
+What the PR does
+
+In python/sglang/kernels/jit/csrc/elementwise/qknorm.cuh, all three fused QK-norm kernels (fused_qknorm_warp, fused_qknorm_half_warp, and fused_qknorm_cta) currently call PDLWaitPrimary…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62162" target="_blank" rel="noopener">[Perf] kernels: Prefetch static weights before PDL wait in fused QK-norm</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] benchmark: bucket steady-state tokens without retaining per-chunk events steady-state reporting retains one (timestamp, weight) tuple per in-window chunk, then walks the list again just to fill the peak throughput histogram.…">
+    <div class="audit-head">
+      <span class="rank">#107</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62149" target="_blank" rel="noopener">[Perf] benchmark: Bucket steady-state tokens without retaining per-chunk events</a></div>
+<p class="audit-summary">Steady-state reporting retains one (timestamp, weight) tuple per in-window chunk, then walks the list again just to fill the peak throughput histogram.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62149" target="_blank" rel="noopener">[Perf] benchmark: Bucket steady-state tokens without retaining per-chunk events</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [nvidia] flashinfer: skip kv cache writes for multi-item scoring multi-item scoring (mis) processes a query and its candidate items in one prefill. flashinfer's paged attention normally reads k/v from the cache pool, so every layer first copies its projected k/v into the assigned slot…">
+    <div class="audit-head">
+      <span class="rank">#108</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61949" target="_blank" rel="noopener">[Perf] [NVIDIA] flashinfer: Skip KV cache writes for multi-item scoring</a></div>
+<p class="audit-summary">Multi-item scoring (MIS) processes a query and its candidate items in one prefill. FlashInfer's paged attention normally reads K/V from the cache pool, so every layer first copies its projected K/V into the assigned slot…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61949" target="_blank" rel="noopener">[Perf] [NVIDIA] flashinfer: Skip KV cache writes for multi-item scoring</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] sampling: copy contiguous logit bias runs without staging indices when a new admission would overrun logitbiasstore, compaction builds an int64 position for every surviving entry, copies those positions to the device and gathers both rows of the store.…">
+    <div class="audit-head">
+      <span class="rank">#109</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61926" target="_blank" rel="noopener">[Perf] sampling: Copy contiguous logit bias runs without staging indices</a></div>
+<p class="audit-summary">When a new admission would overrun LogitBiasStore, compaction builds an int64 position for every surviving entry, copies those positions to the device and gathers both rows of the store.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61926" target="_blank" rel="noopener">[Perf] sampling: Copy contiguous logit bias runs without staging indices</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[feat] simulator: add multi-instance clusterbenchmarkrunner for co-located serving clusters adds clusterbenchmarkrunner (clusterrouter + recordedclusterrouter) for offline simulation of multi-replica co-located sglang serving clusters (#55340), sharing common multi-instance execution helpers with pddisaggbenchm…">
+    <div class="audit-head">
+      <span class="rank">#110</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62178" target="_blank" rel="noopener">[Feat] simulator: Add multi-instance ClusterBenchmarkRunner for co-located serving clusters</a></div>
+<p class="audit-summary">Adds ClusterBenchmarkRunner (ClusterRouter + RecordedClusterRouter) for OFFLINE simulation of multi-replica co-located SGLang serving clusters (#55340), sharing common multi-instance execution helpers with PDDisaggBenchm…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62178" target="_blank" rel="noopener">[Feat] simulator: Add multi-instance ClusterBenchmarkRunner for co-located serving clusters</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] mem_cache: fuse mla kv slot moves across layers, including fp4 scales relocating accepted tokens and filling draft prefix tails currently require a gather and an indexed write per mla layer. fp4 adds a second pass for block scales.
+
+for small moves with non-conflicting destinations, a sing…">
+    <div class="audit-head">
+      <span class="rank">#111</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/61911" target="_blank" rel="noopener">[Perf] mem_cache: Fuse MLA KV slot moves across layers, including FP4 scales</a></div>
+<p class="audit-summary">Relocating accepted tokens and filling draft prefix tails currently require a gather and an indexed write per MLA layer. FP4 adds a second pass for block scales.
+
+For small moves with non-conflicting destinations, a sing…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/61911" target="_blank" rel="noopener">[Perf] mem_cache: Fuse MLA KV slot moves across layers, including FP4 scales</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[feat] rust-server: run launcher crash diagnostics during crashdumpgrace and coordinate drain wait in rust-server mode, sglang_pyspy_dump_before_crash, sglang_cuda_coredump_before_crash, and sglang_cuda_coredump_before_crash_wait_secs were listed as known parity gaps in rust_server/parity.py because launcher-side cras…">
+    <div class="audit-head">
+      <span class="rank">#112</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62098" target="_blank" rel="noopener">[Feat] rust-server: Run launcher crash diagnostics during CrashDumpGrace and coordinate drain wait</a></div>
+<p class="audit-summary">In Rust-server mode, SGLANG_PYSPY_DUMP_BEFORE_CRASH, SGLANG_CUDA_COREDUMP_BEFORE_CRASH, and SGLANG_CUDA_COREDUMP_BEFORE_CRASH_WAIT_SECS were listed as known parity gaps in rust_server/parity.py because launcher-side cras…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62098" target="_blank" rel="noopener">[Feat] rust-server: Run launcher crash diagnostics during CrashDumpGrace and coordinate drain wait</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] diffusion: start the workers before the launcher imports the model stack part of the work on diffusion cold start (#51383), following #57483.
+
+the launcher only needs to parse its arguments before it starts a worker.…">
+    <div class="audit-head">
+      <span class="rank">#113</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62070" target="_blank" rel="noopener">[Perf] diffusion: Start the workers before the launcher imports the model stack</a></div>
+<p class="audit-summary">Part of the work on diffusion cold start (#51383), following #57483.
+
+The launcher only needs to parse its arguments before it starts a worker.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62070" target="_blank" rel="noopener">[Perf] diffusion: Start the workers before the launcher imports the model stack</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] dflash: support top-p and half-precision lm heads in the sparse verify sglang_opt_dflash_sparse_verify (#50244, off by default) lets a sampled dflash verify accept on each row's top-k support instead of gathering the full logits from all tp ranks. for muse glimmer 1.5 nvfp4 it never runs.…">
+    <div class="audit-head">
+      <span class="rank">#114</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62199" target="_blank" rel="noopener">[Perf] dflash: Support top-p and half-precision LM heads in the sparse verify</a></div>
+<p class="audit-summary">SGLANG_OPT_DFLASH_SPARSE_VERIFY (#50244, off by default) lets a sampled DFLASH verify accept on each row's top-k support instead of gathering the full logits from all TP ranks. For Muse Glimmer 1.5 NVFP4 it never runs.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62199" target="_blank" rel="noopener">[Perf] dflash: Support top-p and half-precision LM heads in the sparse verify</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] sampling: skip vocabulary counts for min_new_tokens alone a batch of 512 requests using only min_new_tokens reserves 296.75 mib per sampling rank just to count token ids on qwen2.5-0.5b. the stopping rule needs the accepted length and the stop ids.…">
+    <div class="audit-head">
+      <span class="rank">#115</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62137" target="_blank" rel="noopener">[Perf] sampling: Skip vocabulary counts for min_new_tokens alone</a></div>
+<p class="audit-summary">A batch of 512 requests using only min_new_tokens reserves 296.75 MiB per sampling rank just to count token IDs on Qwen2.5-0.5B. The stopping rule needs the accepted length and the stop IDs.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62137" target="_blank" rel="noopener">[Perf] sampling: Skip vocabulary counts for min_new_tokens alone</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] disaggregation: reuse mooncake mamba state slice ranges in heterogeneous-tp p/d, mooncake recalculates convolution and recurrent-state byte ranges for every mamba/gdn layer. many layers share the same state geometry, so this repeats cpu work before the batch can be sent.
+
+reu…">
+    <div class="audit-head">
+      <span class="rank">#116</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62139" target="_blank" rel="noopener">[Perf] disaggregation: Reuse Mooncake Mamba state slice ranges</a></div>
+<p class="audit-summary">In heterogeneous-TP P/D, Mooncake recalculates convolution and recurrent-state byte ranges for every Mamba/GDN layer. Many layers share the same state geometry, so this repeats CPU work before the batch can be sent.
+
+Reu…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62139" target="_blank" rel="noopener">[Perf] disaggregation: Reuse Mooncake Mamba state slice ranges</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] mem_cache: project prefix token counts in rust for prefill admission when an exact-length request fails the conservative memory check, prefilladder projects when running requests will release their shared prefixes.…">
+    <div class="audit-head">
+      <span class="rank">#117</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62136" target="_blank" rel="noopener">[Perf] mem_cache: Project prefix token counts in Rust for prefill admission</a></div>
+<p class="audit-summary">When an exact-length request fails the conservative memory check, PrefillAdder projects when running requests will release their shared prefixes.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62136" target="_blank" rel="noopener">[Perf] mem_cache: Project prefix token counts in Rust for prefill admission</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] startup: query cuda device name and capability via nvml before cuda init [by claude code]
+what the pr does
+
+sglang.srt.utils.device.get_device_sm() already queries nvml (pynvml) when not torch.cuda.is_initialized() so import-time checks do not create a cuda context on gpu 0.…">
+    <div class="audit-head">
+      <span class="rank">#118</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62146" target="_blank" rel="noopener">[Perf] startup: Query CUDA device name and capability via NVML before CUDA init</a></div>
+<p class="audit-summary">[by Claude Code]
+What the PR does
+
+sglang.srt.utils.device.get_device_sm() already queries NVML (pynvml) when not torch.cuda.is_initialized() so import-time checks do not create a CUDA context on GPU 0.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62146" target="_blank" rel="noopener">[Perf] startup: Query CUDA device name and capability via NVML before CUDA init</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] weight_cache: overlap scheduler imports with embedded daemon startup with an embedded weight cache, the default engine waits for all local daemons to publish their shards before starting any scheduler processes.…">
+    <div class="audit-head">
+      <span class="rank">#119</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62134" target="_blank" rel="noopener">[Perf] weight_cache: Overlap scheduler imports with embedded daemon startup</a></div>
+<p class="audit-summary">With an embedded weight cache, the default engine waits for all local daemons to publish their shards before starting any scheduler processes.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62134" target="_blank" rel="noopener">[Perf] weight_cache: Overlap scheduler imports with embedded daemon startup</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="DeepSeek" data-status="landed" data-title="v0.4.0-rc.1 deepseek 发布 v0.4.0-rc.1，汇总自 v0.3.0-rc.5 以来的变更，新增会话全文搜索、辅助模型配置和多本地目录工作区，并改善长会话流畅度与后台任务列表。">
+    <div class="audit-head">
+      <span class="rank">#120</span>
+      <span class="repo-badge">DeepSeek</span>
+<span class="context-chip">deepseek-harness</span>      <span class="kind release">Release</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1" target="_blank" rel="noopener">v0.4.0-rc.1</a></div>
+<p class="audit-summary">DeepSeek 发布 v0.4.0-rc.1，汇总自 v0.3.0-rc.5 以来的变更，新增会话全文搜索、辅助模型配置和多本地目录工作区，并改善长会话流畅度与后台任务列表。</p><p class="audit-why">这是该系列首个 0.4.0 候选版本，涉及搜索、模型配置和长会话性能等用户与开发者相关能力。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1" target="_blank" rel="noopener">v0.4.0-rc.1</a> <span>Release</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="DeepSeek" data-status="landed" data-title="v0.4.0-alpha.3 deepseek 发布 v0.4.0-alpha.3，优化长会话界面在输入、加载和切换侧栏时的流畅度，修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题，并将 messagesourcemap 的来源声明合并迁移至 @deepseek-ai/dsh-llm/types。">
+    <div class="audit-head">
+      <span class="rank">#121</span>
+      <span class="repo-badge">DeepSeek</span>
+<span class="context-chip">deepseek-harness</span>      <span class="kind release">Release</span>
+      <span class="status landed">已落地</span>
+<span class="major">重要</span>      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3" target="_blank" rel="noopener">v0.4.0-alpha.3</a></div>
+<p class="audit-summary">DeepSeek 发布 v0.4.0-alpha.3，优化长会话界面在输入、加载和切换侧栏时的流畅度，修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题，并将 MessageSourceMap 的来源声明合并迁移至 @deepseek-ai/dsh-llm/types。</p><p class="audit-why">提示缓存失效修复与长会话交互流畅度优化直接影响推理成本与用户体验，且 MessageSourceMap 的迁移属于需要关注的破坏性变更。</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3" target="_blank" rel="noopener">v0.4.0-alpha.3</a> <span>Release</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="Mooncake" data-status="in_progress" data-title="[perf][store-rs] batch packed block and mixed fallback reads in extentstore ﻿## description
+
+when extentstoreengine::get_batch_into reads a batch containing packed blocks, two paths currently degrade to serial queue-depth-1 disk reads:
+
+1. packed span and packed block reads serialize i/o.…">
+    <div class="audit-head">
+      <span class="rank">#122</span>
+      <span class="repo-badge">Mooncake</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/kvcache-ai/Mooncake/pull/6956" target="_blank" rel="noopener">[Perf][Store-RS] Batch packed block and mixed fallback reads in ExtentStore</a></div>
+<p class="audit-summary">﻿## Description
+
+When ExtentStoreEngine::get_batch_into reads a batch containing packed blocks, two paths currently degrade to serial queue-depth-1 disk reads:
+
+1. Packed span and packed block reads serialize I/O.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/kvcache-ai/Mooncake/pull/6956" target="_blank" rel="noopener">[Perf][Store-RS] Batch packed block and mixed fallback reads in ExtentStore</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="LMCache" data-status="in_progress" data-title="perf(token_hasher): bulk-pack blake3 chunk hashes and add numpy fast path to pack_token_ids prefix chunk hashing sits on the scheduler critical path for kv-cache lookup/store. currently:
+1. tokenhasher.compute_chunk_hashes loops chunk-by-chunk over token_ids and calls hash_tokens(token_ids[i:i+chunk_size], pref…">
+    <div class="audit-head">
+      <span class="rank">#123</span>
+      <span class="repo-badge">LMCache</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/LMCache/LMCache/pull/7798" target="_blank" rel="noopener">perf(token_hasher): bulk-pack blake3 chunk hashes and add numpy fast path to pack_token_ids</a></div>
+<p class="audit-summary">Prefix chunk hashing sits on the scheduler critical path for KV-cache lookup/store. Currently:
+1. TokenHasher.compute_chunk_hashes loops chunk-by-chunk over token_ids and calls hash_tokens(token_ids[i:i+chunk_size], pref…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/LMCache/LMCache/pull/7798" target="_blank" rel="noopener">perf(token_hasher): bulk-pack blake3 chunk hashes and add numpy fast path to pack_token_ids</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="Mooncake" data-status="in_progress" data-title="[perf][store-rs] batch local copy preparation and remote transfers in get_into_ranges ﻿## description
+
+get_into_ranges is the multi-buffer, multi-key range-read path used by layer-wise and tp-split kv cache loading, where a single call can span hundreds or thousands of fragments across many objects.
+
+prev…">
+    <div class="audit-head">
+      <span class="rank">#124</span>
+      <span class="repo-badge">Mooncake</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/kvcache-ai/Mooncake/pull/6957" target="_blank" rel="noopener">[Perf][Store-RS] Batch local copy preparation and remote transfers in get_into_ranges</a></div>
+<p class="audit-summary">﻿## Description
+
+get_into_ranges is the multi-buffer, multi-key range-read path used by layer-wise and TP-split KV Cache loading, where a single call can span hundreds or thousands of fragments across many objects.
+
+Prev…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/kvcache-ai/Mooncake/pull/6957" target="_blank" rel="noopener">[Perf][Store-RS] Batch local copy preparation and remote transfers in get_into_ranges</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][spec decode] avoid temporary allocations for shared vocabulary weights the loader binds shared input embeddings and output projections after draft construction. until then, the draft holds two temporary weight tensors.…">
+    <div class="audit-head">
+      <span class="rank">#125</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78180" target="_blank" rel="noopener">[Perf][Spec Decode] Avoid temporary allocations for shared vocabulary weights</a></div>
+<p class="audit-summary">The loader binds shared input embeddings and output projections after draft construction. Until then, the draft holds two temporary weight tensors.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78180" target="_blank" rel="noopener">[Perf][Spec Decode] Avoid temporary allocations for shared vocabulary weights</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="verl" data-status="in_progress" data-title="[rollout, trainer] feat: add standalone drafter lifecycle state machine and spec-decode monitor what does this pr do?
+
+related to #9497 (phase 1). this pr adds two standalone, pure-stdlib modules—a declarative drafter lifecycle contract with a deterministic runtime state machine (verl/workers/rollout/drafter_lifecy…">
+    <div class="audit-head">
+      <span class="rank">#126</span>
+      <span class="repo-badge">verl</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/verl-project/verl/pull/9565" target="_blank" rel="noopener">[rollout, trainer] feat: add standalone drafter lifecycle state machine and spec-decode monitor</a></div>
+<p class="audit-summary">What does this PR do?
+
+Related to #9497 (Phase 1). This PR adds two standalone, pure-stdlib modules—a declarative drafter lifecycle contract with a deterministic runtime state machine (verl/workers/rollout/drafter_lifecy…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/verl-project/verl/pull/9565" target="_blank" rel="noopener">[rollout, trainer] feat: add standalone drafter lifecycle state machine and spec-decode monitor</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[kernel] [nvidia] embeddings: add generic cuda jit nvfp4 embedding gather modeloptnvfp4embeddingmethod.embedding currently gathers packed uint8 nvfp4 rows and dequantizes them in eager pytorch using an e2m1 lookup table and multiple temporary tensors.…">
+    <div class="audit-head">
+      <span class="rank">#127</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62001" target="_blank" rel="noopener">[Kernel] [NVIDIA] embeddings: Add generic CUDA JIT NVFP4 embedding gather</a></div>
+<p class="audit-summary">ModelOptNvFp4EmbeddingMethod.embedding currently gathers packed uint8 NVFP4 rows and dequantizes them in eager PyTorch using an E2M1 lookup table and multiple temporary tensors.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62001" target="_blank" rel="noopener">[Kernel] [NVIDIA] embeddings: Add generic CUDA JIT NVFP4 embedding gather</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [nvidia] quantization: extend sm12x cutlass fp4 autotuning to large prefill buckets on sm12x gpus, the default flashinfer cutlass fp4 autotuner only covers decode and verify batch sizes (m up to the verify ceiling). larger prefill shapes (m = 1280..4096) fall back to untuned default gemm tactics, leavin…">
+    <div class="audit-head">
+      <span class="rank">#128</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62003" target="_blank" rel="noopener">[Perf] [NVIDIA] quantization: Extend SM12x CUTLASS FP4 autotuning to large prefill buckets</a></div>
+<p class="audit-summary">On SM12x GPUs, the default FlashInfer CUTLASS FP4 autotuner only covers decode and verify batch sizes (M up to the verify ceiling). Larger prefill shapes (M = 1280..4096) fall back to untuned default GEMM tactics, leavin…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62003" target="_blank" rel="noopener">[Perf] [NVIDIA] quantization: Extend SM12x CUTLASS FP4 autotuning to large prefill buckets</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] speculative: trim discarded dflash draft ring rows before context projection when a prefill sequence exceeds the dflash draft kv ring capacity, tokens that will immediately be evicted to the ring sink were still projected through every draft layer's context kv projection before being discarded.
+p…">
+    <div class="audit-head">
+      <span class="rank">#129</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62002" target="_blank" rel="noopener">[Perf] speculative: Trim discarded DFlash draft ring rows before context projection</a></div>
+<p class="audit-summary">When a prefill sequence exceeds the DFlash draft KV ring capacity, tokens that will immediately be evicted to the ring sink were still projected through every draft layer's context KV projection before being discarded.
+P…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62002" target="_blank" rel="noopener">[Perf] speculative: Trim discarded DFlash draft ring rows before context projection</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] openai: convert plain token-id completions inline without executor round trip openai /v1/completions requests supplying pre-tokenized list[int] prompts (with no chat template or response_format schema compilation) still dispatched request conversion onto the background thread-pool executor.…">
+    <div class="audit-head">
+      <span class="rank">#130</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62004" target="_blank" rel="noopener">[Perf] openai: Convert plain token-ID completions inline without executor round trip</a></div>
+<p class="audit-summary">OpenAI /v1/completions requests supplying pre-tokenized list[int] prompts (with no chat template or response_format schema compilation) still dispatched request conversion onto the background thread-pool executor.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62004" target="_blank" rel="noopener">[Perf] openai: Convert plain token-ID completions inline without executor round trip</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][qwen4exp] add a mixed prefill+decode mode to the ple short-conv op overview
+
+the ple short-conv op (ple_conv) had three host-dispatched modes: prefill (variable-length rows, one program per token), decode (one token per request) and spec (uniform speculative-verify chunk).…">
+    <div class="audit-head">
+      <span class="rank">#131</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78193" target="_blank" rel="noopener">[Perf][Qwen4Exp] Add a mixed prefill+decode mode to the PLE short-conv op</a></div>
+<p class="audit-summary">Overview
+
+The PLE short-conv op (ple_conv) had three host-dispatched modes: prefill (variable-length rows, one program per token), decode (one token per request) and spec (uniform speculative-verify chunk).…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78193" target="_blank" rel="noopener">[Perf][Qwen4Exp] Add a mixed prefill+decode mode to the PLE short-conv op</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][gdn] run mixed prefill+decode batches in one full cuda graph overview
+
+a gdn hybrid layer runs two different routines for a batch. non-speculative tokens (prefill and plain decode) go through the fused prefill convolution gdn_prefill_conv followed by flashinfer's chunked gated-del…">
+    <div class="audit-head">
+      <span class="rank">#132</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78194" target="_blank" rel="noopener">[Perf][GDN] Run mixed prefill+decode batches in one FULL CUDA graph</a></div>
+<p class="audit-summary">Overview
+
+A GDN hybrid layer runs two different routines for a batch. Non-speculative tokens (prefill and plain decode) go through the fused prefill convolution gdn_prefill_conv followed by FlashInfer's chunked gated-del…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78194" target="_blank" rel="noopener">[Perf][GDN] Run mixed prefill+decode batches in one FULL CUDA graph</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[perf][qwen4exp] run mixed prefill+decode batches in one full cuda graph for qsa overview
+
+a token-keyed full cuda graph (framework pr #78190) replays any prefill/decode composition of one token buffer through a single captured routine. qsa could not be captured that way.…">
+    <div class="audit-head">
+      <span class="rank">#133</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78192" target="_blank" rel="noopener">[Perf][Qwen4Exp] Run mixed prefill+decode batches in one FULL CUDA graph for QSA</a></div>
+<p class="audit-summary">Overview
+
+A token-keyed FULL CUDA graph (framework PR #78190) replays any prefill/decode composition of one token buffer through a single captured routine. QSA could not be captured that way.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78192" target="_blank" rel="noopener">[Perf][Qwen4Exp] Run mixed prefill+decode batches in one FULL CUDA graph for QSA</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [amd] muse-spark: add a flydsl small-batch mxfp4 expert kernel for gfx942 gfx942 (mi300x / mi325x) has no fp4 matrix instructions, so muse spark's mxfp4 experts run there with bf16 activations through muse_moe_triton.…">
+    <div class="audit-head">
+      <span class="rank">#134</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62186" target="_blank" rel="noopener">[Perf] [AMD] muse-spark: Add a FlyDSL small-batch MXFP4 expert kernel for gfx942</a></div>
+<p class="audit-summary">gfx942 (MI300X / MI325X) has no FP4 matrix instructions, so Muse Spark's MXFP4 experts run there with BF16 activations through muse_moe_triton.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62186" target="_blank" rel="noopener">[Perf] [AMD] muse-spark: Add a FlyDSL small-batch MXFP4 expert kernel for gfx942</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [amd] quark: tune gfx942 w4a16 moe tiles for qwen3.8-flash-next qwen3.8-flash-next-quark-mxfp4 runs its moe through the quark w4a16 triton_kernels path on gfx942. the model has 512 routed experts plus a shared expert, and the shared expert is fused into the moe, so the layer has 513…">
+    <div class="audit-head">
+      <span class="rank">#135</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62163" target="_blank" rel="noopener">[Perf] [AMD] quark: Tune gfx942 W4A16 MoE tiles for Qwen3.8-Flash-Next</a></div>
+<p class="audit-summary">Qwen3.8-Flash-Next-Quark-MXFP4 runs its MoE through the Quark W4A16 triton_kernels path on gfx942. The model has 512 routed experts plus a shared expert, and the shared expert is fused into the MoE, so the layer has 513…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62163" target="_blank" rel="noopener">[Perf] [AMD] quark: Tune gfx942 W4A16 MoE tiles for Qwen3.8-Flash-Next</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="SGLang" data-status="in_progress" data-title="[perf] [amd] hyperconnection: speed up the hc mix on gfx942 every gated hyper-connection boundary of qwen3.8-flash-next runs a low-rank mix: \(x\,[m, 10240] \to 320 \to 10240\), then a sigmoid gate and the stream mean. a decode step runs about 97 of them.…">
+    <div class="audit-head">
+      <span class="rank">#136</span>
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/sgl-project/sglang/pull/62183" target="_blank" rel="noopener">[Perf] [AMD] hyperconnection: Speed up the HC mix on gfx942</a></div>
+<p class="audit-summary">Every gated hyper-connection boundary of Qwen3.8-Flash-Next runs a low-rank mix: \(x\,[M, 10240] \to 320 \to 10240\), then a sigmoid gate and the stream mean. A decode step runs about 97 of them.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/62183" target="_blank" rel="noopener">[Perf] [AMD] hyperconnection: Speed up the HC mix on gfx942</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="Megatron-LM" data-status="in_progress" data-title="log the learning rate used by the current optimizer step what does this pr do?
+
+fixes #11002. the iteration log was one scheduler step ahead of the loss and gradient norm. capture the canonical learning rate before train_step advances the scheduler and pass that value to the e…">
+    <div class="audit-head">
+      <span class="rank">#137</span>
+      <span class="repo-badge">Megatron-LM</span>
+      <span class="kind infrastructure">基础设施</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/NVIDIA/Megatron-LM/pull/11030" target="_blank" rel="noopener">Log the learning rate used by the current optimizer step</a></div>
+<p class="audit-summary">What does this PR do?
+
+Fixes #11002. The iteration log was one scheduler step ahead of the loss and gradient norm. Capture the canonical learning rate before train_step advances the scheduler and pass that value to the e…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/11030" target="_blank" rel="noopener">Log the learning rate used by the current optimizer step</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="audit-item" data-repo="vLLM" data-status="in_progress" data-title="[kv offload] run an offloadingmanager in a child process the offloading manager and the scheduler share a python interpreter in enginecore. this pr adds a runtime for calling a cpu manager in a child process.…">
+    <div class="audit-head">
+      <span class="rank">#138</span>
+      <span class="repo-badge">vLLM</span>
+      <span class="kind infrastructure">基础设施</span>
+      <span class="status in_progress">在途</span>
+      <span>1 条证据</span>
+    </div>
+    <div class="audit-title"><a href="https://github.com/vllm-project/vllm/pull/78256" target="_blank" rel="noopener">[KV Offload] Run an OffloadingManager in a child process</a></div>
+<p class="audit-summary">The offloading manager and the scheduler share a Python interpreter in EngineCore. This PR adds a runtime for calling a CPU manager in a child process.…</p>    <details class="evidence">
+      <summary>查看证据：1 条</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78256" target="_blank" rel="noopener">[KV Offload] Run an OffloadingManager in a child process</a> <span>新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <footer>
+    <p>全部关键动态由 PR / Release / 论文 / 新仓库证据聚合而来；日报默认只展示必看和扫一眼，完整审计留在此页。</p>
+    <p><a href="https://github.com/UnpureRationalist/ai-infra-feature-radar" target="_blank" rel="noopener">https://github.com/UnpureRationalist/ai-infra-feature-radar</a></p>
+  </footer>
+</div>
+<script src="../../../../backtotop.js" defer></script>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.audit-item'));
+  var search = document.getElementById('search');
+  var repo = document.getElementById('repoSelect');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-status]'));
+  var status = 'all';
+  function apply() {
+    var q = (search && search.value || '').trim().toLowerCase();
+    var r = repo && repo.value || '';
+    items.forEach(function (el) {
+      var ok = (status === 'all' || el.getAttribute('data-status') === status);
+      if (ok && r) ok = el.getAttribute('data-repo') === r;
+      if (ok && q) ok = (el.getAttribute('data-title') || '').indexOf(q) >= 0;
+      el.style.display = ok ? '' : 'none';
+    });
+  }
+  if (search) search.addEventListener('input', apply);
+  if (repo) repo.addEventListener('change', apply);
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      status = button.getAttribute('data-status') || 'all';
+      buttons.forEach(function (b) { b.classList.toggle('active', b === button); });
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>
