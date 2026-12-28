@@ -1,7 +1,7 @@
 # 2026-12-28 · Infra Feature Radar · 今日关键动态
 
 > 追踪窗口：2026-12-27 00:00 – 2026-12-28 00:00（Asia/Shanghai）
-> 关键动态 138 条（已落地 50 / 在途 88）· 今日必看 3 条 · 值得扫一眼 5 条
+> 关键动态 149 条（已落地 50 / 在途 99）· 今日必看 3 条 · 值得扫一眼 5 条
 
 ## 今日必看
 
@@ -23,7 +23,7 @@ Megatron-LM 合并了支持精度感知 FP16 优化器矩（含 fp16/bf16/fp32 �
 
 证据：[Support precision-aware FP16 moments with chunked optimizer state offload](https://github.com/NVIDIA/Megatron-LM/pull/10874)
 
-### 5. [[Perf] DSA: shard TRT-LLM sparse prefill queries across attention ranks for Mistral Large 4](https://github.com/sgl-project/sglang/pull/59285)
+### 6. [[Perf] DSA: shard TRT-LLM sparse prefill queries across attention ranks for Mistral Large 4](https://github.com/sgl-project/sglang/pull/59285)
 `SGLang` · 性能优化 · 已落地
 
 SGLang 为 Mistral Large 4 的 TRT-LLM 稀疏 prefill 引入按 attention rank 分片查询行的优化，使各 rank 只需读取一次 top-k KV 行即可服务所有 head。在并发 8 下，p90 交互性从 27.1 提升到 51.4 tokens/s/user，吞吐从 8,606 提升到 9,433 tokens/GPU-s。
@@ -42,13 +42,33 @@ SGLang 为 Mistral Large 4 的 TRT-LLM 稀疏 prefill 引入按 attention rank �
 
 ## DeepSeek 动态
 
-- [deepseek-harness] Release · v0.4.0-rc.1 — DeepSeek 发布 v0.4.0-rc.1，汇总自 v0.3.0-rc.5 以来的变更，新增会话全文搜索、辅助模型配置和多本地目录工作区，并改善长会话流畅度与后台任务列表。
-- [deepseek-harness] Release · v0.4.0-alpha.3 — DeepSeek 发布 v0.4.0-alpha.3，优化长会话界面在输入、加载和切换侧栏时的流畅度，修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题，并将 MessageSourceMap 的来源声明合并迁移至 @deepseek-ai/dsh-llm/types。
+- [deepseek-harness] Release · v0.4.0-rc.1 — 中文 | English
 
-完整关键动态（含在途）：[138](all.html)
+作为 0.4.0 系列的首个候选版本，本版本汇总了自 v0.3.0-rc.5 以来的主要用户和开发者相关变更。
+
+新增功能
+新增会话全文搜索：侧边栏可搜索会话标题、正文、思考和工具调用内容，并接入模型搜索工具。 @Magolor
+新增辅助模型配置，可在标题、翻译、时间线和自动审查功能中按任务选择模型，迁移方式见升级指南。 @tianyicui
+工作区支持配置多个本地目录。…
+- [deepseek-harness] Release · v0.4.0-alpha.3 — 中文 | English
+
+体验优化
+改善长会话界面在输入、加载、切换侧栏时的流畅度。 @imccyu
+问题修复
+修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题。 @grllll
+其他变更
+调整自定义消息来源 MessageSourceMap 合并声明来源为 @deepseek-ai/dsh-llm/types，请按升级指南迁移。…
+
+## Strata 动态
+
+- 基础设施 · [Engine] ncx(hip): LDS-cache IQ2/IQ3 grid LUTs + persistent grid-stride fast3k GEMV — Strata 的 ncx HIP 引擎集中优化 RDNA2 上的量化推理：将 IQ2/IQ3 网格 LUT 缓存到 LDS、加入持久化 grid-stride fast3k GEMV、融合 lm_head 贪心 argmax、流水化 256 MiB 固定内存 O_DIRECT 专家加载、双缓冲 2D 分组 MoE prefill 以及多块 expert combine。
+- 新功能 · [Engine] glimmer(sycl): enable --parallel > 1 paged batching with --gpus 2 and Split-KV global attention — Strata 的 glimmer SYCL 引擎在 Intel Arc 双 GPU 上启用 --parallel > 1 的分页批处理，并引入 Split-KV 全局注意力以改善长上下文解码时的 GPU 利用率。
+- 新功能 · [Engine] ncx: enable pp_begin / layer-major prefill_super and auto keep_homeless in --peer-pool mode — Strata 引擎在双 GPU 的 --peer-pool 模式下启用了借用大块 prefill（pp_begin，4096 块）和按层主序的 super-batch prefill（prefill_super，最高 32K super-batch），并在本地 RAM 无法覆盖全部非 peer 专家时自动开启 keep_homeless；同时将 peer 落地与暂存缓冲区改为双缓冲。
+
+完整关键动态（含在途）：[149](all.html)
 
 ---
 
 本页只展示今日阅读重点；全部证据与在途动态在完整页面。
 
-本次 LLM 用量：5 次调用 · 输入 6223 tokens · 输出 1945 tokens · 缓存命中 0 次。
+本次 LLM 用量：2 次调用 · 输入 2694 tokens · 输出 693 tokens · 缓存命中 13 次。

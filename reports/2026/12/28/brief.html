@@ -117,13 +117,13 @@
       <h1>2026-12-28</h1>
       <div class="stats">
         <div class="stat"><b class="hl">3</b><span>今日必看</span></div>
-        <div class="stat"><b>138</b><span>关键动态</span></div>
+        <div class="stat"><b>149</b><span>关键动态</span></div>
         <div class="stat"><b>50</b><span>已落地</span></div>
-        <div class="stat"><b>88</b><span>在途</span></div>
+        <div class="stat"><b>99</b><span>在途</span></div>
       </div>
     </div>
     <p class="tagline">每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。</p>
-    <p class="window-line">追踪窗口：2026-12-27 00:00 – 2026-12-28 00:00（Asia/Shanghai） · 生成于 2026-12-28 17:24 · 模型：deepseek-chat</p>
+    <p class="window-line">追踪窗口：2026-12-27 00:00 – 2026-12-28 00:00（Asia/Shanghai） · 生成于 2026-12-28 22:58 · 模型：deepseek-chat</p>
   </header>
 
   <h2 class="section">今日 3 条关键动态</h2>
@@ -234,18 +234,57 @@ in append_block_ids.…</div>
     <div class="track-item">
       <div class="track-title"><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1" target="_blank" rel="noopener">v0.4.0-rc.1</a></div>
       <span class="track-meta">deepseek-harness · Release · 已落地</span>
-<div class="track-note">DeepSeek 发布 v0.4.0-rc.1，汇总自 v0.3.0-rc.5 以来的变更，新增会话全文搜索、辅助模型配置和多本地目录工作区，并改善长会话流畅度与后台任务列表。</div>    </div>
+<div class="track-note">中文 | English
+
+作为 0.4.0 系列的首个候选版本，本版本汇总了自 v0.3.0-rc.5 以来的主要用户和开发者相关变更。
+
+新增功能
+新增会话全文搜索：侧边栏可搜索会话标题、正文、思考和工具调用内容，并接入模型搜索工具。 @Magolor
+新增辅助模型配置，可在标题、翻译、时间线和自动审查功能中按任务选择模型，迁移方式见升级指南。 @tianyicui
+工作区支持配置多个本地目录。…</div>    </div>
     <div class="track-item">
       <div class="track-title"><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3" target="_blank" rel="noopener">v0.4.0-alpha.3</a></div>
       <span class="track-meta">deepseek-harness · Release · 已落地</span>
-<div class="track-note">DeepSeek 发布 v0.4.0-alpha.3，优化长会话界面在输入、加载和切换侧栏时的流畅度，修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题，并将 MessageSourceMap 的来源声明合并迁移至 @deepseek-ai/dsh-llm/types。</div>    </div>
+<div class="track-note">中文 | English
+
+体验优化
+改善长会话界面在输入、加载、切换侧栏时的流畅度。 @imccyu
+问题修复
+修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题。 @grllll
+其他变更
+调整自定义消息来源 MessageSourceMap 合并声明来源为 @deepseek-ai/dsh-llm/types，请按升级指南迁移。…</div>    </div>
+  </section>
+  <h2 class="section">Strata 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">Strata</span>
+      <span class="track-counts">
+        关键动态 <b>11</b> ·
+        已落地 <b>0</b> ·
+        在途 <b>11</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
+    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/11932" target="_blank" rel="noopener">[Engine] ncx(hip): LDS-cache IQ2/IQ3 grid LUTs + persistent grid-stride fast3k GEMV</a></div>
+      <span class="track-meta">Strata · 基础设施 · 在途 · 7 条证据</span>
+<div class="track-note">Strata 的 ncx HIP 引擎集中优化 RDNA2 上的量化推理：将 IQ2/IQ3 网格 LUT 缓存到 LDS、加入持久化 grid-stride fast3k GEMV、融合 lm_head 贪心 argmax、流水化 256 MiB 固定内存 O_DIRECT 专家加载、双缓冲 2D 分组 MoE prefill 以及多块 expert combine。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/11903" target="_blank" rel="noopener">[Engine] glimmer(sycl): enable --parallel > 1 paged batching with --gpus 2 and Split-KV global attention</a></div>
+      <span class="track-meta">Strata · 新功能 · 在途</span>
+<div class="track-note">Strata 的 glimmer SYCL 引擎在 Intel Arc 双 GPU 上启用 --parallel > 1 的分页批处理，并引入 Split-KV 全局注意力以改善长上下文解码时的 GPU 利用率。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/11905" target="_blank" rel="noopener">[Engine] ncx: enable pp_begin / layer-major prefill_super and auto keep_homeless in --peer-pool mode</a></div>
+      <span class="track-meta">Strata · 新功能 · 在途</span>
+<div class="track-note">Strata 引擎在双 GPU 的 --peer-pool 模式下启用了借用大块 prefill（pp_begin，4096 块）和按层主序的 super-batch prefill（prefill_super，最高 32K super-batch），并在本地 RAM 无法覆盖全部非 peer 专家时自动开启 keep_homeless；同时将 peer 落地与暂存缓冲区改为双缓冲。</div>    </div>
   </section>
 
-  <a class="all-link" href="all.html">查看全部 138 条关键动态（含在途 PR） →</a>
+  <a class="all-link" href="all.html">查看全部 149 条关键动态（含在途 PR） →</a>
 
   <footer>
     <p><b>Infra Feature Radar</b>：把相关 PR 聚合成关键动态；日报只保留今日必看和值得扫一眼，完整证据和全部在途动态在独立页面。</p>
-    <p>本次 LLM 用量：5 次调用 · 输入 6223 tokens · 输出 1945 tokens · 缓存命中 0 次。</p>
+    <p>本次 LLM 用量：2 次调用 · 输入 2694 tokens · 输出 693 tokens · 缓存命中 13 次。</p>
     <p>规则筛选 + 关键动态级 LLM 精评；未配置 DEEPSEEK_API_KEY 时自动降级为规则排序和描述摘录。</p>
     <p><a href="https://github.com/UnpureRationalist/ai-infra-feature-radar" target="_blank" rel="noopener">https://github.com/UnpureRationalist/ai-infra-feature-radar</a></p>
   </footer>

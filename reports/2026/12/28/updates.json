@@ -50,8 +50,32 @@
       "member_count": 1
     },
     {
-      "id": "update:12e6307edad3",
+      "id": "update:5ef96efc6491",
       "rank": 3,
+      "title": "[Feat] [MLU] attention: Support speculative decoding for DSA",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "SGLang 为 MLU 平台上的 DeepSeek Sparse Attention（DSA）新增投机解码支持，使 DeepSeek-V3.2 与 GLM-5.2 的 BF16 目标模型可在一次前向中验证一条草稿 token 链，同时将每个查询限制在其位置可见的 KV 条目内。",
+      "why_zh": "该改动将投机解码扩展到稀疏注意力与国产 MLU 后端，对降低长上下文推理延迟、提升吞吐的部署方案有直接参考价值。",
+      "major": true,
+      "final": 0.849,
+      "topics": [
+        "Kernel/编译",
+        "模型/架构",
+        "推理/服务",
+        "KV Cache/显存"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/62045",
+      "member_count": 1
+    },
+    {
+      "id": "update:12e6307edad3",
+      "rank": 4,
       "title": "[Perf] [AMD] quark: Run gfx942 W4A16 MoE batches of up to 64 rows in a FlyDSL kernel",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -75,7 +99,7 @@
     },
     {
       "id": "update:865d6d3e9321",
-      "rank": 4,
+      "rank": 5,
       "title": "[Perf] [AMD] dsv4: Cut HIP prefill and verify host overhead",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -99,7 +123,7 @@
     },
     {
       "id": "update:7098a3a9a1d5",
-      "rank": 5,
+      "rank": 6,
       "title": "[Perf] DSA: shard TRT-LLM sparse prefill queries across attention ranks for Mistral Large 4",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -123,7 +147,7 @@
     },
     {
       "id": "update:9113159c38c6",
-      "rank": 6,
+      "rank": 7,
       "title": "[Perf] [AMD] quark: Build the W4A16 MoE expert routing in one Triton kernel",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -147,7 +171,7 @@
     },
     {
       "id": "update:9394e82d4166",
-      "rank": 7,
+      "rank": 8,
       "title": "[Feat] mem_cache: Keep mid-prompt chunk checkpoints' SWA windows device-only under L1-only interior points",
       "kind": "feature",
       "kind_label": "新功能",
@@ -170,7 +194,7 @@
     },
     {
       "id": "update:a27d16d874ba",
-      "rank": 8,
+      "rank": 9,
       "title": "[Perf][Model Runner V2] Skip no-op staged-write flush of BlockTables.num_blocks",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -194,7 +218,7 @@
     },
     {
       "id": "update:e14c76363a0c",
-      "rank": 9,
+      "rank": 10,
       "title": "[Perf] [NPU] attention: Overlap DeepSeek V4.1 attention preparation during target verification",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -218,7 +242,7 @@
     },
     {
       "id": "update:bd7e192f0c11",
-      "rank": 10,
+      "rank": 11,
       "title": "[Perf] [CPU] flash-attn: Optimize AMX flash_attn_varlen_func (3.30x geomean) and align FA2/FA3 API",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -241,7 +265,7 @@
     },
     {
       "id": "update:ff626e71575d",
-      "rank": 11,
+      "rank": 12,
       "title": "[Perf] deepseek-v4.1: Enable --mm-enable-dp-encoder for data-parallel image encoding",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -264,7 +288,7 @@
     },
     {
       "id": "update:768dac0ae920",
-      "rank": 12,
+      "rank": 13,
       "title": "[Feat] speculative: Accept optional caller-supplied uniform samples and target probs in AcceptSampling",
       "kind": "feature",
       "kind_label": "新功能",
@@ -286,7 +310,7 @@
     },
     {
       "id": "update:ec8931b5c0ea",
-      "rank": 13,
+      "rank": 14,
       "title": "[Perf] diffusion/qwen-image: Pack ModelOpt NVFP4 QKV projections with zero-copy strided varlen pack",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -310,7 +334,7 @@
     },
     {
       "id": "update:0126873b72a8",
-      "rank": 14,
+      "rank": 15,
       "title": "[Feat] mem_cache: Keep SWA interior resume points device-only (L1) during L3 backups",
       "kind": "feature",
       "kind_label": "新功能",
@@ -332,7 +356,7 @@
     },
     {
       "id": "update:265a433c81b3",
-      "rank": 15,
+      "rank": 16,
       "title": "[Perf] [AMD] inkling2: Deepen the long-KV verify attention load pipeline on gfx950",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -355,7 +379,7 @@
     },
     {
       "id": "update:a488e11b7417",
-      "rank": 16,
+      "rank": 17,
       "title": "[Perf] [AMD] dsa: Faster gfx950 fused indexer logits and top-k for MTP verify rows",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -378,7 +402,7 @@
     },
     {
       "id": "update:084962b0735e",
-      "rank": 17,
+      "rank": 18,
       "title": "[Perf][Core] Append each step's detokenized text once",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -399,7 +423,7 @@
     },
     {
       "id": "update:5d865f0657a0",
-      "rank": 18,
+      "rank": 19,
       "title": "[Perf][AuxOutput] Pack Read MR by exact replica sizes",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -420,7 +444,7 @@
     },
     {
       "id": "update:d0563426ab32",
-      "rank": 19,
+      "rank": 20,
       "title": "[Perf] diffusion/ulysses: Pipeline variable-length seq_lens over copy-engine IPC and add 6-group auto plan",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -444,7 +468,7 @@
     },
     {
       "id": "update:a856d299ce7f",
-      "rank": 20,
+      "rank": 21,
       "title": "[Perf] [AMD] dsa: Opt-in single-pass Triton top-k for long-context decode rows",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -467,7 +491,7 @@
     },
     {
       "id": "update:4b098ed3f01e",
-      "rank": 21,
+      "rank": 22,
       "title": "[Perf] [AMD] gdn: Speed up Qwen3.8-Flash-Next GDN prefill kernels on MI355X",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -490,7 +514,7 @@
     },
     {
       "id": "update:e8d7580b6e38",
-      "rank": 22,
+      "rank": 23,
       "title": "[Perf] scheduler: Order the merged decode batch longest KV first on SM103 trtllm_mha",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -513,7 +537,7 @@
     },
     {
       "id": "update:d4e582e2b02d",
-      "rank": 23,
+      "rank": 24,
       "title": "[Perf] batch-invariant: Fuse strided input read and post-rounding BF16 bias add in small-K GEMM",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -533,30 +557,6 @@
         "模型/架构"
       ],
       "url": "https://github.com/sgl-project/sglang/pull/61105",
-      "member_count": 1
-    },
-    {
-      "id": "update:5ef96efc6491",
-      "rank": 24,
-      "title": "[Feat] [MLU] attention: Support speculative decoding for DSA",
-      "kind": "feature",
-      "kind_label": "新功能",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
-      "context": "",
-      "summary_zh": "SGLang 新增在 MLU 上为 DeepSeek Sparse Attention（DSA）支持投机解码，目标模型可在一次前向中验证一条草稿 token 链。",
-      "why_zh": "将投机解码扩展到 DSA 与 MLU 后端，为稀疏注意力模型的低延迟推理提供了新的加速路径。",
-      "major": false,
-      "final": 0.779,
-      "topics": [
-        "Kernel/编译",
-        "模型/架构",
-        "推理/服务",
-        "KV Cache/显存"
-      ],
-      "url": "https://github.com/sgl-project/sglang/pull/62045",
       "member_count": 1
     },
     {
@@ -1075,8 +1075,31 @@
       "member_count": 1
     },
     {
-      "id": "update:f16d590094b1",
+      "id": "update:0e0ff551a275",
       "rank": 47,
+      "title": "[MPS] Add Metal implementation of nn.GRU",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "PyTorch",
+      "track": "",
+      "context": "",
+      "summary_zh": "Linked issue or supporting maintainer\n\nSupported by @malfet (see #123148)\nBC-breaking?\n\nYes, but only for nn.GRU on MPS, while nn.LSTM on MPS already behaves this way:\nSecond derivatives: now raise an error.…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.708,
+      "topics": [
+        "训练系统",
+        "Kernel/编译",
+        "RL/后训练"
+      ],
+      "url": "https://github.com/pytorch/pytorch/pull/211218",
+      "member_count": 1
+    },
+    {
+      "id": "update:f16d590094b1",
+      "rank": 48,
       "title": "[Perf] [NVIDIA] dsa: Split GLM prefill indexer rows across CUDA TP ranks",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1100,7 +1123,7 @@
     },
     {
       "id": "update:7fc413842196",
-      "rank": 48,
+      "rank": 49,
       "title": "[Perf] diffusion: Fuse MiniMax-H3 SwiGLU with per-token NVFP4 quantization",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1123,7 +1146,7 @@
     },
     {
       "id": "update:d02790e33db8",
-      "rank": 49,
+      "rank": 50,
       "title": "[Perf] diffusion: Fuse FA4 ring attention output and LSE updates on Blackwell",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1147,7 +1170,7 @@
     },
     {
       "id": "update:d79533cbc955",
-      "rank": 50,
+      "rank": 51,
       "title": "[Perf] [NVIDIA] moe: Add NVIDIA GB300 block-FP8 Triton 3.9.0 MoE configs (E=256, N=512)",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1169,8 +1192,80 @@
       "member_count": 1
     },
     {
+      "id": "update:ca6d8c7059ee",
+      "rank": 52,
+      "title": "[Perf] kernels: Raise _verify_combine_stage2 num_warps from 1 to 8",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "[by Claude Code]\nWhat the PR does\n\nIn VerifySplitKV._run_combine_kernel (python/sglang/kernels/ops/attention/verify_splitkv.py), the second-stage Triton combine kernel _verify_combine_stage2 merges split-KV prefix accumu…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.7,
+      "topics": [
+        "Kernel/编译",
+        "KV Cache/显存",
+        "推理/服务",
+        "模型/架构"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/62131",
+      "member_count": 1
+    },
+    {
+      "id": "update:b6375c6bec30",
+      "rank": 53,
+      "title": "[Engine] ncx(hip): LDS-cache IQ2/IQ3 grid LUTs + persistent grid-stride fast3k GEMV",
+      "kind": "infrastructure",
+      "kind_label": "基础设施",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Strata 的 ncx HIP 引擎集中优化 RDNA2 上的量化推理：将 IQ2/IQ3 网格 LUT 缓存到 LDS、加入持久化 grid-stride fast3k GEMV、融合 lm_head 贪心 argmax、流水化 256 MiB 固定内存 O_DIRECT 专家加载、双缓冲 2D 分组 MoE prefill 以及多块 expert combine。",
+      "why_zh": "这些改动针对 AMD RDNA2 的 L1/LDS 抖动、显存带宽与专家加载瓶颈，对消费级 AMD GPU 上的量化 MoE 推理性能有直接提升。",
+      "major": true,
+      "final": 0.698,
+      "topics": [
+        "推理/服务",
+        "Kernel/编译",
+        "KV Cache/显存",
+        "量化"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11932",
+      "member_count": 7
+    },
+    {
+      "id": "update:e39d0e9aad9c",
+      "rank": 54,
+      "title": "[Rust Frontend][Multimodal] Support image and video inputs for Muse Glimmer",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "vLLM",
+      "track": "",
+      "context": "",
+      "summary_zh": "Starting the Rust frontend with multimodal input enabled on Muse Glimmer checkpoints such as meta-models/Muse-Glimmer-1.5-30B-NVFP4 (model_type: \"muse_glimmer\") fails at launch:\n\nAlthough muse_glimmer already has model s…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.693,
+      "topics": [
+        "模型/架构",
+        "量化",
+        "RL/后训练",
+        "训练系统"
+      ],
+      "url": "https://github.com/vllm-project/vllm/pull/78132",
+      "member_count": 1
+    },
+    {
       "id": "update:ab14b9e89659",
-      "rank": 51,
+      "rank": 55,
       "title": "[Kernel] [NVIDIA] attention: Add SM120 FA4 uniform verify scheduler and SplitKV combine gate",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1193,8 +1288,32 @@
       "member_count": 1
     },
     {
+      "id": "update:cbd69ee3b235",
+      "rank": 56,
+      "title": "[Perf] [NVIDIA] attention: Faster FP32 LiteTopK prefill candidate top-k with 3x2048 TMA ring and 32-bit merging histogram",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "> (auto generated by Claude)\n> (auto generated by MyGO (Make your GPU-kernel Optimal) agent)\n\nOptimize the SM100 FP32 candidate top-k kernel (python/sglang/kernels/jit/csrc/dsa/litetopk_prefill/topk_candidates_fp32.cuh)…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.692,
+      "topics": [
+        "Kernel/编译",
+        "推理/服务",
+        "模型/架构",
+        "量化"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/62202",
+      "member_count": 1
+    },
+    {
       "id": "update:19c5130ce5d3",
-      "rank": 52,
+      "rank": 57,
       "title": "[XPU] Enable the persistent Triton grouped_mm template for max-autotune",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1214,32 +1333,8 @@
       "member_count": 1
     },
     {
-      "id": "update:4a771e30befd",
-      "rank": 53,
-      "title": "[Recipe] Add a deployment recipe for PaddleOCR-VL-1.8",
-      "kind": "feature",
-      "kind_label": "新功能",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "vLLM",
-      "track": "",
-      "context": "",
-      "summary_zh": "The PaddlePaddle recipes cover PaddleOCR-VL through 1.6. PaddleOCR-VL-1.8 has a separate checkpoint. Full-page parsing also needs a v1.8 client that runs PP-DocLayoutV4 and sends image size limits with each region reques…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.686,
-      "topics": [
-        "RL/后训练",
-        "分布式/通信",
-        "推理/服务",
-        "模型/架构"
-      ],
-      "url": "https://github.com/vllm-project/vllm/pull/78189",
-      "member_count": 1
-    },
-    {
       "id": "update:6ffb0b4d47de",
-      "rank": 54,
+      "rank": 58,
       "title": "[Attention] Enable multi-query 3D split-K for INT4_PER_TOKEN_HEAD KV",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1261,32 +1356,8 @@
       "member_count": 1
     },
     {
-      "id": "update:ca6d8c7059ee",
-      "rank": 55,
-      "title": "[Perf] kernels: Raise _verify_combine_stage2 num_warps from 1 to 8",
-      "kind": "performance",
-      "kind_label": "性能优化",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
-      "context": "",
-      "summary_zh": "[by Claude Code]\nWhat the PR does\n\nIn VerifySplitKV._run_combine_kernel (python/sglang/kernels/ops/attention/verify_splitkv.py), the second-stage Triton combine kernel _verify_combine_stage2 merges split-KV prefix accumu…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.683,
-      "topics": [
-        "Kernel/编译",
-        "KV Cache/显存",
-        "推理/服务",
-        "模型/架构"
-      ],
-      "url": "https://github.com/sgl-project/sglang/pull/62131",
-      "member_count": 1
-    },
-    {
       "id": "update:1cda00a81edf",
-      "rank": 56,
+      "rank": 59,
       "title": "[Perf] [NVIDIA] dflash: Pack KV-only projection for weight-only NVFP4 draft context",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1310,7 +1381,7 @@
     },
     {
       "id": "update:b8002e7630f1",
-      "rank": 57,
+      "rank": 60,
       "title": "[Perf] [NVIDIA] muse-glimmer: Default SM12x to FA4, CUTLASS FP4, and Humming W4A16",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1333,32 +1404,8 @@
       "member_count": 1
     },
     {
-      "id": "update:cbd69ee3b235",
-      "rank": 58,
-      "title": "[Perf] [NVIDIA] attention: Faster FP32 LiteTopK prefill candidate top-k with 3x2048 TMA ring and 32-bit merging histogram",
-      "kind": "performance",
-      "kind_label": "性能优化",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
-      "context": "",
-      "summary_zh": "> (auto generated by Claude)\n> (auto generated by MyGO (Make your GPU-kernel Optimal) agent)\n\nOptimize the SM100 FP32 candidate top-k kernel (python/sglang/kernels/jit/csrc/dsa/litetopk_prefill/topk_candidates_fp32.cuh)…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.679,
-      "topics": [
-        "Kernel/编译",
-        "推理/服务",
-        "模型/架构",
-        "量化"
-      ],
-      "url": "https://github.com/sgl-project/sglang/pull/62202",
-      "member_count": 1
-    },
-    {
       "id": "update:7eeeea2a826a",
-      "rank": 59,
+      "rank": 61,
       "title": "[CPU] Add AVX-512 NVFP4 support to scaled_mm and _scaled_mm",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1381,7 +1428,7 @@
     },
     {
       "id": "update:daa63d47718d",
-      "rank": 60,
+      "rank": 62,
       "title": "[Perf][TENT] Submit unmerged requests straight from the caller's list",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1403,7 +1450,7 @@
     },
     {
       "id": "update:f07a6b153b3a",
-      "rank": 61,
+      "rank": 63,
       "title": "[Perf][TENT] Build and retire RDMA endpoints outside the store lock",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1427,7 +1474,7 @@
     },
     {
       "id": "update:6b05f74cc0e5",
-      "rank": 62,
+      "rank": 64,
       "title": "[KV Offload] Add PosixFSOffloadingWorker and fs_local_per_rank for UMA/non-GDS hosts",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1450,8 +1497,32 @@
       "member_count": 1
     },
     {
+      "id": "update:4a771e30befd",
+      "rank": 65,
+      "title": "[Recipe] Add a deployment recipe for PaddleOCR-VL-1.8",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "vLLM",
+      "track": "",
+      "context": "",
+      "summary_zh": "vLLM 新增 PaddleOCR-VL-1.8 的部署 recipe，基于现有模型实现给出单 GPU BF16、TP=1、16,384 token 服务上限的配置，并说明如何向 OpenAI 兼容端点发送裁剪图像及配合 PaddleOCR 3.8 客户端。",
+      "why_zh": "为多模态 OCR 负载提供了可直接复用的 vLLM 服务配置与客户端调用方式，便于快速落地文档解析场景。",
+      "major": false,
+      "final": 0.671,
+      "topics": [
+        "RL/后训练",
+        "分布式/通信",
+        "推理/服务",
+        "模型/架构"
+      ],
+      "url": "https://github.com/vllm-project/vllm/pull/78189",
+      "member_count": 1
+    },
+    {
       "id": "update:6118ce35a154",
-      "rank": 63,
+      "rank": 66,
       "title": "[Kernel] [NVIDIA] attention: Add CUDA JIT fused QK-Norm/RoPE/KV-store for Muse Glimmer",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1474,31 +1545,32 @@
       "member_count": 1
     },
     {
-      "id": "update:0e0ff551a275",
-      "rank": 64,
-      "title": "[MPS] Add Metal implementation of nn.GRU",
+      "id": "update:68ac3f4a62c0",
+      "rank": 67,
+      "title": "[Feat] mistral_large_5: Honor CPU offload budgets for packed MXFP4 experts",
       "kind": "feature",
       "kind_label": "新功能",
       "status": "in_progress",
       "status_label": "在途",
-      "repo_label": "PyTorch",
+      "repo_label": "SGLang",
       "track": "",
       "context": "",
-      "summary_zh": "PyTorch 为 MPS 后端新增 nn.GRU 的 Metal 实现，并明确二阶导数、批量梯度及 autocast 行为与 MPS 上 nn.LSTM 保持一致。",
-      "why_zh": "补齐 Apple Silicon 上 GRU 的原生 Metal 支持，使 MPS 训练与推理路径更完整，但存在少量行为变更。",
+      "summary_zh": "Mistral 5 builds its own layer list and uses a fused wide-residual forward path. This bypasses the generic layer offloader, so setting --cpu-offload-gb still leaves every routed expert stack on the GPU.…",
+      "why_zh": "",
       "major": false,
       "final": 0.67,
       "topics": [
-        "训练系统",
         "Kernel/编译",
-        "RL/后训练"
+        "量化",
+        "KV Cache/显存",
+        "推理/服务"
       ],
-      "url": "https://github.com/pytorch/pytorch/pull/211218",
+      "url": "https://github.com/sgl-project/sglang/pull/61953",
       "member_count": 1
     },
     {
       "id": "update:f71e6baef6c4",
-      "rank": 65,
+      "rank": 68,
       "title": "[Perf] mem_cache/hicache: Bound L1/L2 cold-start free-list staging and coalesce L3 backup writes",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1521,7 +1593,7 @@
     },
     {
       "id": "update:16e0c1f9deb5",
-      "rank": 66,
+      "rank": 69,
       "title": "[nn] Support integer inputs for F.unfold and nn.Unfold on CPU",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1544,7 +1616,7 @@
     },
     {
       "id": "update:c709ff61dc6d",
-      "rank": 67,
+      "rank": 70,
       "title": "Add Hadamard rotation config switch for CSA indexer",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1568,7 +1640,7 @@
     },
     {
       "id": "update:c9564d5cb4a8",
-      "rank": 68,
+      "rank": 71,
       "title": "CORE: Allow remote backends without notification support",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1590,7 +1662,7 @@
     },
     {
       "id": "update:2c7e4bd3ef86",
-      "rank": 69,
+      "rank": 72,
       "title": "[Perf] moe: Enable FlashInfer sentinel dispatch for small batches with BF16 or FP16 routing weights",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1614,7 +1686,7 @@
     },
     {
       "id": "update:64634075291e",
-      "rank": 70,
+      "rank": 73,
       "title": "[Perf] DFlash: Reduce Triton recompilation for Mamba commit preparation",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1636,7 +1708,7 @@
     },
     {
       "id": "update:231ab80f5657",
-      "rank": 71,
+      "rank": 74,
       "title": "[Perf][Kernel] Use SM90 BF16 skinny GEMMs for small Qwen2.5-7B FFN projections",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1660,7 +1732,7 @@
     },
     {
       "id": "update:4807561e8b9c",
-      "rank": 72,
+      "rank": 75,
       "title": "[Perf][ROCm][DSv4.1] Widen sparse MLA and MXFP4 indexer decode bounds to 4096 rows",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1684,7 +1756,7 @@
     },
     {
       "id": "update:53e2da3a7f58",
-      "rank": 73,
+      "rank": 76,
       "title": "[Perf][DiffusionGemma] Shard denoise sampler and chunk soft-embedding over TP",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1708,7 +1780,7 @@
     },
     {
       "id": "update:cdaa466ec4b3",
-      "rank": 74,
+      "rank": 77,
       "title": "[Perf][KV Connector] Reuse Mooncake offsets across identical layer geometry",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1730,7 +1802,7 @@
     },
     {
       "id": "update:da080b412da0",
-      "rank": 75,
+      "rank": 78,
       "title": "[Perf][CPU] Skip prompt scoring for fully unscored prefill chunks",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1752,32 +1824,8 @@
       "member_count": 1
     },
     {
-      "id": "update:e39d0e9aad9c",
-      "rank": 76,
-      "title": "[Rust Frontend][Multimodal] Support image and video inputs for Muse Glimmer",
-      "kind": "feature",
-      "kind_label": "新功能",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "vLLM",
-      "track": "",
-      "context": "",
-      "summary_zh": "Starting the Rust frontend with multimodal input enabled on Muse Glimmer checkpoints such as meta-models/Muse-Glimmer-1.5-30B-NVFP4 (model_type: \"muse_glimmer\") fails at launch:\n\nAlthough muse_glimmer already has model s…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.655,
-      "topics": [
-        "模型/架构",
-        "量化",
-        "RL/后训练",
-        "训练系统"
-      ],
-      "url": "https://github.com/vllm-project/vllm/pull/78132",
-      "member_count": 1
-    },
-    {
       "id": "update:eb4a5ee44853",
-      "rank": 77,
+      "rank": 79,
       "title": "[Perf][Attention] Size the Triton 2D decode query tile to one GQA group",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1800,7 +1848,7 @@
     },
     {
       "id": "update:ee21917146a9",
-      "rank": 78,
+      "rank": 80,
       "title": "[Perf][Structured Output] Cache successful XGrammar structural tag validation",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1821,7 +1869,7 @@
     },
     {
       "id": "update:bc19c7262766",
-      "rank": 79,
+      "rank": 81,
       "title": "[rollout] feat: add typed inference service contracts, global PD router, and async decision-only external router adapter",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1830,7 +1878,7 @@
       "repo_label": "verl",
       "track": "",
       "context": "",
-      "summary_zh": "What does this PR do?\n\nImplements the minimal, additive (plus 4-line handle-sync updates in add_servers/remove_servers), 0-GPU CPU-verifiable Phase 1 slice for verl-project/verl#9432 ([RFC] Inference Engine Service Abstr…",
+      "summary_zh": "What does this PR do?\n\nImplements the additive, 0-GPU CPU-verifiable Phase 1 slice for verl-project/verl#9432 ([RFC] Inference Engine Service Abstraction in verl), rebased cleanly onto upstream/main (5b337616684d54adbece…",
       "why_zh": "",
       "major": false,
       "final": 0.655,
@@ -1845,7 +1893,7 @@
     },
     {
       "id": "update:f9973bbf3695",
-      "rank": 80,
+      "rank": 82,
       "title": "[ckpt, rollout, vllm] feat: direct server-driven ShardedP2PCheckpointEngine for vLLM without CEWorker or ServerAdapter",
       "kind": "feature",
       "kind_label": "新功能",
@@ -1869,7 +1917,7 @@
     },
     {
       "id": "update:0c0410d051cc",
-      "rank": 81,
+      "rank": 83,
       "title": "[Perf] benchmark: Lazily load dataset classes and defer transformers in benchmark utils",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1889,8 +1937,32 @@
       "member_count": 1
     },
     {
+      "id": "update:119a41e9413a",
+      "rank": 84,
+      "title": "[Feat] [NPU] inkling2: Enable Inkling-2 inference support on Ascend NPU",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "Inkling-2 / Inkling-2-Mini combines hybrid sliding-window / global relative-bias attention (gate_sink, qk_l2_clip, log-scaling tau), static and dynamic per-head short convolutions (InklingConvStateShape), Block Attention…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.652,
+      "topics": [
+        "模型/架构",
+        "KV Cache/显存",
+        "Kernel/编译",
+        "量化"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/62154",
+      "member_count": 1
+    },
+    {
       "id": "update:12cdc576a920",
-      "rank": 82,
+      "rank": 85,
       "title": "[Perf] function_call: Parse streamed Gemma4 tool arguments in linear time",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1912,7 +1984,7 @@
     },
     {
       "id": "update:26f884a910c3",
-      "rank": 83,
+      "rank": 86,
       "title": "[Perf] sampling: Skip nonmatching prefix slices in OCR n-gram blocking",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1936,7 +2008,7 @@
     },
     {
       "id": "update:2e8f480c1c26",
-      "rank": 84,
+      "rank": 87,
       "title": "[Perf] kernels: 2D-tiled disjoint Q/K blocks for fused Gemma QK-RMSNorm",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1958,7 +2030,7 @@
     },
     {
       "id": "update:5058290e61cf",
-      "rank": 85,
+      "rank": 88,
       "title": "[Perf] kernels: single-pass online-softmax fused Triton AttnResidual kernel for CUDA SM80/SM90",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -1980,32 +2052,8 @@
       "member_count": 1
     },
     {
-      "id": "update:68ac3f4a62c0",
-      "rank": 86,
-      "title": "[Feat] mistral_large_5: Honor CPU offload budgets for packed MXFP4 experts",
-      "kind": "feature",
-      "kind_label": "新功能",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
-      "context": "",
-      "summary_zh": "Mistral 5 builds its own layer list and uses a fused wide-residual forward path. This bypasses the generic layer offloader, so setting --cpu-offload-gb still leaves every routed expert stack on the GPU.…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.652,
-      "topics": [
-        "Kernel/编译",
-        "量化",
-        "KV Cache/显存",
-        "推理/服务"
-      ],
-      "url": "https://github.com/sgl-project/sglang/pull/61953",
-      "member_count": 1
-    },
-    {
       "id": "update:691d6e65826d",
-      "rank": 87,
+      "rank": 89,
       "title": "[Feat] [NPU] model: Adapt Ling-3.1-flash (BailingMoeV3) for Ascend A3/A5",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2028,8 +2076,32 @@
       "member_count": 1
     },
     {
+      "id": "update:6f17d7d2476e",
+      "rank": 90,
+      "title": "[Perf] [NVIDIA] flashinfer: Skip KV cache writes for multi-item scoring",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "Multi-item scoring (MIS) processes a query and its candidate items in one prefill. FlashInfer's paged attention normally reads K/V from the cache pool, so every layer first copies its projected K/V into the assigned slot…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.652,
+      "topics": [
+        "KV Cache/显存",
+        "Kernel/编译",
+        "推理/服务",
+        "模型/架构"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/61949",
+      "member_count": 1
+    },
+    {
       "id": "update:8317c0a63339",
-      "rank": 88,
+      "rank": 91,
       "title": "[Perf] [NVIDIA] diffusion/attention: Reuse SM120 FP8 pack kernels across sequence lengths",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2053,7 +2125,7 @@
     },
     {
       "id": "update:8773a4839c9a",
-      "rank": 89,
+      "rank": 92,
       "title": "[Perf] eplb: Limit FlashRebalance planning to experts held or requested by each rank",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2075,7 +2147,7 @@
     },
     {
       "id": "update:a3049cb7b18b",
-      "rank": 90,
+      "rank": 93,
       "title": "[Perf] kernels: Split-K online LogSumExp for small-batch large vocabularies",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2097,7 +2169,7 @@
     },
     {
       "id": "update:f47c9a3149e5",
-      "rank": 91,
+      "rank": 94,
       "title": "[Perf] scheduler: Keep prefill admission's decode bound linear in admitted requests",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2119,7 +2191,7 @@
     },
     {
       "id": "update:f47e5efac9aa",
-      "rank": 92,
+      "rank": 95,
       "title": "[Feat] [Ascend] hunyuan_v4: Enable Hy4-preview on Ascend NPU",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2143,7 +2215,7 @@
     },
     {
       "id": "update:419136898e31",
-      "rank": 93,
+      "rank": 96,
       "title": "[Mamba][ReplaySSM] Persistent grid for prefix materialization (tuned on GB300)",
       "kind": "infrastructure",
       "kind_label": "基础设施",
@@ -2165,8 +2237,77 @@
       "member_count": 1
     },
     {
+      "id": "update:0d7e0f7556ce",
+      "rank": 97,
+      "title": "[Engine] glimmer(sycl): enable --parallel > 1 paged batching with --gpus 2 and Split-KV global attention",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Strata 的 glimmer SYCL 引擎在 Intel Arc 双 GPU 上启用 --parallel > 1 的分页批处理，并引入 Split-KV 全局注意力以改善长上下文解码时的 GPU 利用率。",
+      "why_zh": "该改动解决了多 GPU 下连续批处理被禁用及长上下文解码并行度不足的问题，对 Intel GPU 推理部署有实际意义。",
+      "major": false,
+      "final": 0.638,
+      "topics": [
+        "推理/服务",
+        "Kernel/编译",
+        "KV Cache/显存",
+        "模型/架构"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11903",
+      "member_count": 1
+    },
+    {
+      "id": "update:17ab61e12f6e",
+      "rank": 98,
+      "title": "[Perf][Store-RS] Batch packed block and mixed fallback reads in ExtentStore",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Mooncake",
+      "track": "",
+      "context": "",
+      "summary_zh": "﻿## Description\n\nWhen ExtentStoreEngine::get_batch_into reads a batch containing packed blocks, two paths currently degrade to serial queue-depth-1 disk reads:\n\n1. Packed span and packed block reads serialize I/O.…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.637,
+      "topics": [
+        "推理/服务",
+        "Kernel/编译"
+      ],
+      "url": "https://github.com/kvcache-ai/Mooncake/pull/6956",
+      "member_count": 1
+    },
+    {
+      "id": "update:89b9c4351a10",
+      "rank": 99,
+      "title": "[Perf][Store-RS] Batch local copy preparation and remote transfers in get_into_ranges",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Mooncake",
+      "track": "",
+      "context": "",
+      "summary_zh": "﻿## Description\n\nget_into_ranges is the multi-buffer, multi-key range-read path used by layer-wise and TP-split KV Cache loading, where a single call can span hundreds or thousands of fragments across many objects.\n\nPrev…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.637,
+      "topics": [
+        "分布式/通信",
+        "KV Cache/显存",
+        "Kernel/编译"
+      ],
+      "url": "https://github.com/kvcache-ai/Mooncake/pull/6957",
+      "member_count": 1
+    },
+    {
       "id": "update:f00b4a306a7f",
-      "rank": 94,
+      "rank": 100,
       "title": "[algo, rollout, trainer] feat: center per-turn returns across independent sessions",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2188,8 +2329,70 @@
       "member_count": 1
     },
     {
+      "id": "update:008b42f0f044",
+      "rank": 101,
+      "title": "v0.4.0-rc.1",
+      "kind": "release",
+      "kind_label": "Release",
+      "status": "landed",
+      "status_label": "已落地",
+      "repo_label": "DeepSeek",
+      "track": "DeepSeek",
+      "context": "deepseek-harness",
+      "summary_zh": "中文 | English\n\n作为 0.4.0 系列的首个候选版本，本版本汇总了自 v0.3.0-rc.5 以来的主要用户和开发者相关变更。\n\n新增功能\n新增会话全文搜索：侧边栏可搜索会话标题、正文、思考和工具调用内容，并接入模型搜索工具。 @Magolor\n新增辅助模型配置，可在标题、翻译、时间线和自动审查功能中按任务选择模型，迁移方式见升级指南。 @tianyicui\n工作区支持配置多个本地目录。…",
+      "why_zh": "",
+      "major": true,
+      "final": 0.631,
+      "topics": [],
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+      "member_count": 1
+    },
+    {
+      "id": "update:3750e4a5ee83",
+      "rank": 102,
+      "title": "v0.4.0-alpha.3",
+      "kind": "release",
+      "kind_label": "Release",
+      "status": "landed",
+      "status_label": "已落地",
+      "repo_label": "DeepSeek",
+      "track": "DeepSeek",
+      "context": "deepseek-harness",
+      "summary_zh": "中文 | English\n\n体验优化\n改善长会话界面在输入、加载、切换侧栏时的流畅度。 @imccyu\n问题修复\n修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题。 @grllll\n其他变更\n调整自定义消息来源 MessageSourceMap 合并声明来源为 @deepseek-ai/dsh-llm/types，请按升级指南迁移。…",
+      "why_zh": "",
+      "major": true,
+      "final": 0.631,
+      "topics": [],
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3",
+      "member_count": 1
+    },
+    {
+      "id": "update:96c5f5eb4ce7",
+      "rank": 103,
+      "title": "[Engine] ncx: enable pp_begin / layer-major prefill_super and auto keep_homeless in --peer-pool mode",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Strata 引擎在双 GPU 的 --peer-pool 模式下启用了借用大块 prefill（pp_begin，4096 块）和按层主序的 super-batch prefill（prefill_super，最高 32K super-batch），并在本地 RAM 无法覆盖全部非 peer 专家时自动开启 keep_homeless；同时将 peer 落地与暂存缓冲区改为双缓冲。",
+      "why_zh": "该改动扩展了跨 GPU peer-pool 场景下的大块与分层 prefill 调度能力，并自动处理专家内存不足的兜底策略，对多卡推理引擎的显存/内存协同调度有参考价值。",
+      "major": false,
+      "final": 0.626,
+      "topics": [
+        "Kernel/编译",
+        "RL/后训练",
+        "推理/服务",
+        "KV Cache/显存"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11905",
+      "member_count": 1
+    },
+    {
       "id": "update:6de41d65dcd8",
-      "rank": 95,
+      "rank": 104,
       "title": "[Perf][ROCm][LoRA] Fold CDNA4 Split-K tuning and 2-slice capture-safe dispatch into stock Triton ops",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2213,7 +2416,7 @@
     },
     {
       "id": "update:974972eb86ab",
-      "rank": 96,
+      "rank": 105,
       "title": "[Perf][Qwen4Exp] Add SM89 TP=2 and TP=4 skinny GEMM plans for Qwen4-35B-A3B",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2236,7 +2439,7 @@
     },
     {
       "id": "update:a45a5d344edb",
-      "rank": 97,
+      "rank": 106,
       "title": "[Model] MiMo-V2: support batch-sharded sampling",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2258,7 +2461,7 @@
     },
     {
       "id": "update:c1e994c1b138",
-      "rank": 98,
+      "rank": 107,
       "title": "[Perf][Core] Reuse complete block-hash spans across repeated long text prompts",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2282,7 +2485,7 @@
     },
     {
       "id": "update:e6e4698d679b",
-      "rank": 99,
+      "rank": 108,
       "title": "[Perf][DSA] Align DeepSeek V4.1 prefill windows to SM90 MQA waves",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2305,32 +2508,8 @@
       "member_count": 1
     },
     {
-      "id": "update:119a41e9413a",
-      "rank": 100,
-      "title": "[Feat] [NPU] inkling2: Enable Inkling-2 inference support on Ascend NPU",
-      "kind": "feature",
-      "kind_label": "新功能",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
-      "context": "",
-      "summary_zh": "Inkling-2 / Inkling-2-Mini combines hybrid sliding-window / global relative-bias attention (gate_sink, qk_l2_clip, log-scaling tau), static and dynamic per-head short convolutions (InklingConvStateShape), Block Attention…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.622,
-      "topics": [
-        "模型/架构",
-        "KV Cache/显存",
-        "Kernel/编译",
-        "量化"
-      ],
-      "url": "https://github.com/sgl-project/sglang/pull/62154",
-      "member_count": 1
-    },
-    {
       "id": "update:12889efd9a3f",
-      "rank": 101,
+      "rank": 109,
       "title": "[Perf] logprob: Batch per-position token ID gathers across requests",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2354,7 +2533,7 @@
     },
     {
       "id": "update:208f23488900",
-      "rank": 102,
+      "rank": 110,
       "title": "[Perf] scheduler: Bound bootstrap queue iteration during waiting prefix refresh",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2376,7 +2555,7 @@
     },
     {
       "id": "update:2299fde49f2a",
-      "rank": 103,
+      "rank": 111,
       "title": "[Perf] profiler: Bound event memory when merging multi-rank Chrome traces",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2397,7 +2576,7 @@
     },
     {
       "id": "update:27a7ae204a99",
-      "rank": 104,
+      "rank": 112,
       "title": "[Perf] tokenizer: Batch warmups for deterministic parallel sampling",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2420,7 +2599,7 @@
     },
     {
       "id": "update:470395e4135e",
-      "rank": 105,
+      "rank": 113,
       "title": "[Perf] diffusion/ming-image: Build the encoder RoPE cos/sin table once per block stack",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2443,7 +2622,7 @@
     },
     {
       "id": "update:4a7a6da94a52",
-      "rank": 106,
+      "rank": 114,
       "title": "[Perf] kernels: Prefetch static weights before PDL wait in fused QK-norm",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2467,7 +2646,7 @@
     },
     {
       "id": "update:5de13eee5ba4",
-      "rank": 107,
+      "rank": 115,
       "title": "[Perf] benchmark: Bucket steady-state tokens without retaining per-chunk events",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2489,32 +2668,8 @@
       "member_count": 1
     },
     {
-      "id": "update:6f17d7d2476e",
-      "rank": 108,
-      "title": "[Perf] [NVIDIA] flashinfer: Skip KV cache writes for multi-item scoring",
-      "kind": "performance",
-      "kind_label": "性能优化",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
-      "context": "",
-      "summary_zh": "Multi-item scoring (MIS) processes a query and its candidate items in one prefill. FlashInfer's paged attention normally reads K/V from the cache pool, so every layer first copies its projected K/V into the assigned slot…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.622,
-      "topics": [
-        "KV Cache/显存",
-        "Kernel/编译",
-        "推理/服务",
-        "模型/架构"
-      ],
-      "url": "https://github.com/sgl-project/sglang/pull/61949",
-      "member_count": 1
-    },
-    {
       "id": "update:718156e46dbe",
-      "rank": 109,
+      "rank": 116,
       "title": "[Perf] sampling: Copy contiguous logit bias runs without staging indices",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2535,8 +2690,32 @@
       "member_count": 1
     },
     {
+      "id": "update:75a4017badfe",
+      "rank": 117,
+      "title": "[Perf] [AMD] muse-spark: Add a FlyDSL small-batch MXFP4 expert kernel for gfx942",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "gfx942 (MI300X / MI325X) has no FP4 matrix instructions, so Muse Spark's MXFP4 experts run there with BF16 activations through muse_moe_triton.…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.622,
+      "topics": [
+        "Kernel/编译",
+        "量化",
+        "训练系统",
+        "推理/服务"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/62186",
+      "member_count": 1
+    },
+    {
       "id": "update:7c9496bbcb8d",
-      "rank": 110,
+      "rank": 118,
       "title": "[Feat] simulator: Add multi-instance ClusterBenchmarkRunner for co-located serving clusters",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2545,7 +2724,7 @@
       "repo_label": "SGLang",
       "track": "",
       "context": "",
-      "summary_zh": "Adds ClusterBenchmarkRunner (ClusterRouter + RecordedClusterRouter) for OFFLINE simulation of multi-replica co-located SGLang serving clusters (#55340), sharing common multi-instance execution helpers with PDDisaggBenchm…",
+      "summary_zh": "Adds ClusterBenchmarkRunner (ClusterRouter + RecordedClusterRouter) for OFFLINE simulation of multi-replica co-located SGLang serving clusters (#55340), sharing common multi-instance execution and multi-round HiCache L3…",
       "why_zh": "",
       "major": false,
       "final": 0.622,
@@ -2559,7 +2738,7 @@
     },
     {
       "id": "update:7d618886e914",
-      "rank": 111,
+      "rank": 119,
       "title": "[Perf] mem_cache: Fuse MLA KV slot moves across layers, including FP4 scales",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2583,7 +2762,7 @@
     },
     {
       "id": "update:9c5cbcf91cdb",
-      "rank": 112,
+      "rank": 120,
       "title": "[Feat] rust-server: Run launcher crash diagnostics during CrashDumpGrace and coordinate drain wait",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2604,8 +2783,32 @@
       "member_count": 1
     },
     {
+      "id": "update:b1a90f13150e",
+      "rank": 121,
+      "title": "[Perf] [AMD] quark: Tune gfx942 W4A16 MoE tiles for Qwen3.8-Flash-Next",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "Qwen3.8-Flash-Next-Quark-MXFP4 runs its MoE through the Quark W4A16 triton_kernels path on gfx942. The model has 512 routed experts plus a shared expert, and the shared expert is fused into the MoE, so the layer has 513…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.622,
+      "topics": [
+        "Kernel/编译",
+        "推理/服务",
+        "量化",
+        "模型/架构"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/62163",
+      "member_count": 1
+    },
+    {
       "id": "update:b4a65135580c",
-      "rank": 113,
+      "rank": 122,
       "title": "[Perf] diffusion: Start the workers before the launcher imports the model stack",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2628,7 +2831,7 @@
     },
     {
       "id": "update:ca9f99df6cc1",
-      "rank": 114,
+      "rank": 123,
       "title": "[Perf] dflash: Support top-p and half-precision LM heads in the sparse verify",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2652,7 +2855,7 @@
     },
     {
       "id": "update:cb21b53e3314",
-      "rank": 115,
+      "rank": 124,
       "title": "[Perf] sampling: Skip vocabulary counts for min_new_tokens alone",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2674,8 +2877,31 @@
       "member_count": 1
     },
     {
+      "id": "update:d06066f670db",
+      "rank": 125,
+      "title": "[Perf] [AMD] hyperconnection: Speed up the HC mix on gfx942",
+      "kind": "performance",
+      "kind_label": "性能优化",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "SGLang",
+      "track": "",
+      "context": "",
+      "summary_zh": "Every gated hyper-connection boundary of Qwen3.8-Flash-Next runs a low-rank mix: \\(x\\,[M, 10240] \\to 320 \\to 10240\\), then a sigmoid gate and the stream mean. A decode step runs about 97 of them.…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.622,
+      "topics": [
+        "Kernel/编译",
+        "推理/服务",
+        "RL/后训练"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/62183",
+      "member_count": 1
+    },
+    {
       "id": "update:dc8dd0f236ed",
-      "rank": 116,
+      "rank": 126,
       "title": "[Perf] disaggregation: Reuse Mooncake Mamba state slice ranges",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2697,7 +2923,7 @@
     },
     {
       "id": "update:e34392053f30",
-      "rank": 117,
+      "rank": 127,
       "title": "[Perf] mem_cache: Project prefix token counts in Rust for prefill admission",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2720,7 +2946,7 @@
     },
     {
       "id": "update:e8cd132bfd2b",
-      "rank": 118,
+      "rank": 128,
       "title": "[Perf] startup: Query CUDA device name and capability via NVML before CUDA init",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2744,7 +2970,7 @@
     },
     {
       "id": "update:f7dba4407f68",
-      "rank": 119,
+      "rank": 129,
       "title": "[Perf] weight_cache: Overlap scheduler imports with embedded daemon startup",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2766,68 +2992,55 @@
       "member_count": 1
     },
     {
-      "id": "update:008b42f0f044",
-      "rank": 120,
-      "title": "v0.4.0-rc.1",
-      "kind": "release",
-      "kind_label": "Release",
-      "status": "landed",
-      "status_label": "已落地",
-      "repo_label": "DeepSeek",
-      "track": "DeepSeek",
-      "context": "deepseek-harness",
-      "summary_zh": "DeepSeek 发布 v0.4.0-rc.1，汇总自 v0.3.0-rc.5 以来的变更，新增会话全文搜索、辅助模型配置和多本地目录工作区，并改善长会话流畅度与后台任务列表。",
-      "why_zh": "这是该系列首个 0.4.0 候选版本，涉及搜索、模型配置和长会话性能等用户与开发者相关能力。",
-      "major": true,
-      "final": 0.621,
-      "topics": [],
-      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
-      "member_count": 1
-    },
-    {
-      "id": "update:3750e4a5ee83",
-      "rank": 121,
-      "title": "v0.4.0-alpha.3",
-      "kind": "release",
-      "kind_label": "Release",
-      "status": "landed",
-      "status_label": "已落地",
-      "repo_label": "DeepSeek",
-      "track": "DeepSeek",
-      "context": "deepseek-harness",
-      "summary_zh": "DeepSeek 发布 v0.4.0-alpha.3，优化长会话界面在输入、加载和切换侧栏时的流畅度，修复上下文压缩摘要请求未沿用当前会话推理档位导致提示缓存失效的问题，并将 MessageSourceMap 的来源声明合并迁移至 @deepseek-ai/dsh-llm/types。",
-      "why_zh": "提示缓存失效修复与长会话交互流畅度优化直接影响推理成本与用户体验，且 MessageSourceMap 的迁移属于需要关注的破坏性变更。",
-      "major": true,
-      "final": 0.621,
-      "topics": [],
-      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3",
-      "member_count": 1
-    },
-    {
-      "id": "update:17ab61e12f6e",
-      "rank": 122,
-      "title": "[Perf][Store-RS] Batch packed block and mixed fallback reads in ExtentStore",
-      "kind": "performance",
-      "kind_label": "性能优化",
+      "id": "update:85a536c61de6",
+      "rank": 130,
+      "title": "[Engine] session files: enable F_NOCACHE on macOS and posix_fadvise fallback on Linux",
+      "kind": "feature",
+      "kind_label": "新功能",
       "status": "in_progress",
       "status_label": "在途",
-      "repo_label": "Mooncake",
-      "track": "",
+      "repo_label": "Strata",
+      "track": "Strata",
       "context": "",
-      "summary_zh": "﻿## Description\n\nWhen ExtentStoreEngine::get_batch_into reads a batch containing packed blocks, two paths currently degrade to serial queue-depth-1 disk reads:\n\n1. Packed span and packed block reads serialize I/O.…",
+      "summary_zh": "Problem and result\nOn POSIX, engine/src/core/conversation_file.cpp uses O_DIRECT for multi-GB .session payloads so saving/restoring parked sessions does not evict hot files from the OS page cache or charge memory cgroups…",
       "why_zh": "",
       "major": false,
-      "final": 0.607,
+      "final": 0.61,
       "topics": [
-        "推理/服务",
-        "Kernel/编译"
+        "KV Cache/显存",
+        "RL/后训练",
+        "推理/服务"
       ],
-      "url": "https://github.com/kvcache-ai/Mooncake/pull/6956",
+      "url": "https://github.com/Niko1221/Strata/pull/11858",
+      "member_count": 1
+    },
+    {
+      "id": "update:d8c8bbec68ff",
+      "rank": 131,
+      "title": "[TUI] add Qoder to strata connect",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Problem and result\n\nstrata connect lists OpenCode, Codex CLI, Claude Code, Cline, oh-my-pi, pi, Hermes Agent, OpenClaw and the built-in DeepSeek Harness, but has no Qoder setup.…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.61,
+      "topics": [
+        "Kernel/编译",
+        "RL/后训练",
+        "推理/服务",
+        "量化"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11948",
       "member_count": 1
     },
     {
       "id": "update:728c10ec58f6",
-      "rank": 123,
+      "rank": 132,
       "title": "perf(token_hasher): bulk-pack blake3 chunk hashes and add numpy fast path to pack_token_ids",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2849,31 +3062,8 @@
       "member_count": 1
     },
     {
-      "id": "update:89b9c4351a10",
-      "rank": 124,
-      "title": "[Perf][Store-RS] Batch local copy preparation and remote transfers in get_into_ranges",
-      "kind": "performance",
-      "kind_label": "性能优化",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "Mooncake",
-      "track": "",
-      "context": "",
-      "summary_zh": "﻿## Description\n\nget_into_ranges is the multi-buffer, multi-key range-read path used by layer-wise and TP-split KV Cache loading, where a single call can span hundreds or thousands of fragments across many objects.\n\nPrev…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.607,
-      "topics": [
-        "分布式/通信",
-        "KV Cache/显存",
-        "Kernel/编译"
-      ],
-      "url": "https://github.com/kvcache-ai/Mooncake/pull/6957",
-      "member_count": 1
-    },
-    {
       "id": "update:74b697a5261a",
-      "rank": 125,
+      "rank": 133,
       "title": "[Perf][Spec Decode] Avoid temporary allocations for shared vocabulary weights",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2896,8 +3086,56 @@
       "member_count": 1
     },
     {
+      "id": "update:e2eb2b561ab7",
+      "rank": 134,
+      "title": "[Benchmark] Qwen4-35B-A3B UD-IQ4_XS results on 2x RTX 5060 Ti 16GB (Strata 0.2.44 / q4_lite 0.1.94 CUDA)",
+      "kind": "infrastructure",
+      "kind_label": "基础设施",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Problem and result\n\nThis PR adds a community benchmark report for Qwen4-35B-A3B UD-IQ4_XS on a **dual RTX 5060 Ti\n16 GB (sm_120) workstation** — the HAL-ENGINE-003 / HAL9000 dual RTX 5060 Ti Qwen4 benchmark\ncontribution.…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.583,
+      "topics": [
+        "推理/服务",
+        "Kernel/编译",
+        "模型/架构",
+        "量化"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11887",
+      "member_count": 1
+    },
+    {
+      "id": "update:7f59168c660b",
+      "rank": 135,
+      "title": "[Engine] ncx: enable P15 prefill on image turns, LRU image cache, and vision STOP checks",
+      "kind": "feature",
+      "kind_label": "新功能",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Problem and result\n\nRelates to #11813.\n\nAuditing the logs in #11813 (v0.2.44 / engine 0.1.96, RTX 3080 10 GB, --vision-mode cpu, resumed 200K-token coding session with read_image tool calls) reveals two distinct bottlene…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.578,
+      "topics": [
+        "推理/服务",
+        "模型/架构",
+        "KV Cache/显存",
+        "训练系统"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11861",
+      "member_count": 1
+    },
+    {
       "id": "update:57b66b54cf02",
-      "rank": 126,
+      "rank": 136,
       "title": "[rollout, trainer] feat: add standalone drafter lifecycle state machine and spec-decode monitor",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2921,7 +3159,7 @@
     },
     {
       "id": "update:00de3d6e1c08",
-      "rank": 127,
+      "rank": 137,
       "title": "[Kernel] [NVIDIA] embeddings: Add generic CUDA JIT NVFP4 embedding gather",
       "kind": "feature",
       "kind_label": "新功能",
@@ -2945,7 +3183,7 @@
     },
     {
       "id": "update:08a1d4d29bc4",
-      "rank": 128,
+      "rank": 138,
       "title": "[Perf] [NVIDIA] quantization: Extend SM12x CUTLASS FP4 autotuning to large prefill buckets",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2969,7 +3207,7 @@
     },
     {
       "id": "update:35aba7e6361f",
-      "rank": 129,
+      "rank": 139,
       "title": "[Perf] speculative: Trim discarded DFlash draft ring rows before context projection",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -2991,7 +3229,7 @@
     },
     {
       "id": "update:e0667332fd26",
-      "rank": 130,
+      "rank": 140,
       "title": "[Perf] openai: Convert plain token-ID completions inline without executor round trip",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -3014,7 +3252,7 @@
     },
     {
       "id": "update:704ed02944d7",
-      "rank": 131,
+      "rank": 141,
       "title": "[Perf][Qwen4Exp] Add a mixed prefill+decode mode to the PLE short-conv op",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -3038,7 +3276,7 @@
     },
     {
       "id": "update:b0738fe33834",
-      "rank": 132,
+      "rank": 142,
       "title": "[Perf][GDN] Run mixed prefill+decode batches in one FULL CUDA graph",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -3062,7 +3300,7 @@
     },
     {
       "id": "update:b8b93a61d6c2",
-      "rank": 133,
+      "rank": 143,
       "title": "[Perf][Qwen4Exp] Run mixed prefill+decode batches in one FULL CUDA graph for QSA",
       "kind": "performance",
       "kind_label": "性能优化",
@@ -3085,79 +3323,54 @@
       "member_count": 1
     },
     {
-      "id": "update:75a4017badfe",
-      "rank": 134,
-      "title": "[Perf] [AMD] muse-spark: Add a FlyDSL small-batch MXFP4 expert kernel for gfx942",
-      "kind": "performance",
-      "kind_label": "性能优化",
+      "id": "update:f10d5dc5bfd0",
+      "rank": 144,
+      "title": "[TUI] monitor: align LOAD/RECENT bars, show prefill rate in SLOT/s, add status icons",
+      "kind": "feature",
+      "kind_label": "新功能",
       "status": "in_progress",
       "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
+      "repo_label": "Strata",
+      "track": "Strata",
       "context": "",
-      "summary_zh": "gfx942 (MI300X / MI325X) has no FP4 matrix instructions, so Muse Spark's MXFP4 experts run there with BF16 activations through muse_moe_triton.…",
+      "summary_zh": "Problem and result\nThree small readability issues in terminal/strata_cli/detail_dashboard.py on the TUI monitor:\n1. On [5] Hardware, the LOAD bar and RECENT sparkline had mismatched widths, and _spark(...) grew rightward…",
       "why_zh": "",
       "major": false,
-      "final": 0.552,
+      "final": 0.54,
       "topics": [
-        "Kernel/编译",
-        "量化",
-        "训练系统",
-        "推理/服务"
+        "推理/服务",
+        "KV Cache/显存"
       ],
-      "url": "https://github.com/sgl-project/sglang/pull/62186",
+      "url": "https://github.com/Niko1221/Strata/pull/11927",
       "member_count": 1
     },
     {
-      "id": "update:b1a90f13150e",
-      "rank": 135,
-      "title": "[Perf] [AMD] quark: Tune gfx942 W4A16 MoE tiles for Qwen3.8-Flash-Next",
-      "kind": "performance",
-      "kind_label": "性能优化",
+      "id": "update:b15de77c29f5",
+      "rank": 145,
+      "title": "[Engine] nemochonk(sycl): opt-in 2-stage pipelined dual-GPU prefill (NCSY_PIPE_PP=1)",
+      "kind": "infrastructure",
+      "kind_label": "基础设施",
       "status": "in_progress",
       "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
+      "repo_label": "Strata",
+      "track": "Strata",
       "context": "",
-      "summary_zh": "Qwen3.8-Flash-Next-Quark-MXFP4 runs its MoE through the Quark W4A16 triton_kernels path on gfx942. The model has 512 routed experts plus a shared expert, and the shared expert is fused into the MoE, so the layer has 513…",
+      "summary_zh": "Problem and result\n\nIn the dual-GPU SYCL NemoChonk engine (ncsy), both run_serve_dual (--parallel 1) and run_serve_multi (--parallel N) executed prompt prefill serially on one host thread: e0.forward_stage0(...) ran laye…",
       "why_zh": "",
       "major": false,
-      "final": 0.552,
+      "final": 0.535,
       "topics": [
-        "Kernel/编译",
         "推理/服务",
-        "量化",
-        "模型/架构"
-      ],
-      "url": "https://github.com/sgl-project/sglang/pull/62163",
-      "member_count": 1
-    },
-    {
-      "id": "update:d06066f670db",
-      "rank": 136,
-      "title": "[Perf] [AMD] hyperconnection: Speed up the HC mix on gfx942",
-      "kind": "performance",
-      "kind_label": "性能优化",
-      "status": "in_progress",
-      "status_label": "在途",
-      "repo_label": "SGLang",
-      "track": "",
-      "context": "",
-      "summary_zh": "Every gated hyper-connection boundary of Qwen3.8-Flash-Next runs a low-rank mix: \\(x\\,[M, 10240] \\to 320 \\to 10240\\), then a sigmoid gate and the stream mean. A decode step runs about 97 of them.…",
-      "why_zh": "",
-      "major": false,
-      "final": 0.552,
-      "topics": [
         "Kernel/编译",
-        "推理/服务",
-        "RL/后训练"
+        "模型/架构",
+        "训练系统"
       ],
-      "url": "https://github.com/sgl-project/sglang/pull/62183",
+      "url": "https://github.com/Niko1221/Strata/pull/11876",
       "member_count": 1
     },
     {
       "id": "update:bb22dc32d85d",
-      "rank": 137,
+      "rank": 146,
       "title": "Log the learning rate used by the current optimizer step",
       "kind": "infrastructure",
       "kind_label": "基础设施",
@@ -3179,7 +3392,7 @@
     },
     {
       "id": "update:65ebc4c36a15",
-      "rank": 138,
+      "rank": 147,
       "title": "[KV Offload] Run an OffloadingManager in a child process",
       "kind": "infrastructure",
       "kind_label": "基础设施",
@@ -3199,6 +3412,51 @@
         "模型/架构"
       ],
       "url": "https://github.com/vllm-project/vllm/pull/78256",
+      "member_count": 1
+    },
+    {
+      "id": "update:0677cb675c0b",
+      "rank": 148,
+      "title": "[Engine] NemoChonk ncx: opt-in expert helper on a second card, also of another make (Linux)",
+      "kind": "infrastructure",
+      "kind_label": "基础设施",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Problem and result\n\nncx can split the experts over two cards only when both use the same runtime (--peer-device). In a PC with an NVIDIA and an AMD card, one of them stays idle.\n\nThis PR adds an opt-in helper: a second n…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.465,
+      "topics": [
+        "KV Cache/显存",
+        "推理/服务"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11949",
+      "member_count": 1
+    },
+    {
+      "id": "update:1380429ceb01",
+      "rank": 149,
+      "title": "[Engine] gfx1010 (RDNA1): opt-in native v_pk_fma_f16 prefill GEMM and Wave32/SDWA/LDS primitives",
+      "kind": "infrastructure",
+      "kind_label": "基础设施",
+      "status": "in_progress",
+      "status_label": "在途",
+      "repo_label": "Strata",
+      "track": "Strata",
+      "context": "",
+      "summary_zh": "Problem and result\nROCm ships no tuned Tensile GEMM kernels for RDNA1 (gfx1010), so every 16-bit prompt projection (HS/BS) falls back to slow generic kernels (~3.1 s warm-up and low prefill throughput), while RDNA1 devic…",
+      "why_zh": "",
+      "major": false,
+      "final": 0.465,
+      "topics": [
+        "Kernel/编译",
+        "推理/服务",
+        "量化"
+      ],
+      "url": "https://github.com/Niko1221/Strata/pull/11854",
       "member_count": 1
     }
   ]
