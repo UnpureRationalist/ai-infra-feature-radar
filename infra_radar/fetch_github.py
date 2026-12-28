@@ -25,6 +25,8 @@ def _repo_map(cfg: Config) -> Dict[str, Dict[str, Any]]:
             "full_name": full,
             "label": str(repo.get("label") or full.split("/")[-1]),
             "priority": float(repo.get("priority", 0.8) or 0.8),
+            "track": str(repo.get("track") or ""),
+            "context": str(repo.get("context") or ""),
         }
     return out
 
@@ -272,7 +274,9 @@ def fetch_candidates(
     changes: List[Change] = []
     repo_stats: Dict[str, Dict[str, Any]] = {}
     for full, meta in repos.items():
-        repo_stats[full] = _blank_stats(full, meta["label"], meta["priority"])
+        key = str(meta.get("track") or full)
+        if key not in repo_stats:
+            repo_stats[key] = _blank_stats(full, meta["label"], meta["priority"])
     for org in orgs:
         label = str(org.get("label") or org.get("org"))
         repo_stats[label] = _blank_stats(
@@ -289,7 +293,7 @@ def fetch_candidates(
 
     # Explicitly followed repositories (vLLM, SGLang, ...).
     for full, meta in repos.items():
-        stats = repo_stats[full]
+        stats = repo_stats[str(meta.get("track") or full)]
         repo = dict(meta)
         repo["include_prereleases"] = include_prereleases
         log("扫描 %s" % full)

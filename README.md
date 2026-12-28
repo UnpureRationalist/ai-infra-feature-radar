@@ -18,6 +18,7 @@
 - [NIXL](https://github.com/ai-dynamo/nixl)
 - [PyTorch](https://github.com/pytorch/pytorch)
 - [verl](https://github.com/verl-project/verl)
+- [Strata](https://github.com/niko1221/strata)：单仓库 track，独立展示 Strata 动态
 - [DeepSeek](https://github.com/deepseek-ai)：组织级动态——新开源项目、已有仓库的 PR / Release，以及新论文
 
 ## 预览
@@ -30,7 +31,7 @@
 
 ![本周趋势观察](docs/preview-weekly.png)
 
-> 预览为 2026-12-24 的实际关键动态日报和归档（首页按每页 5 期分页）。日报默认只展示今日必看、值得扫一眼和 DeepSeek 动态；完整动态与在途 PR 在“全部关键动态”页，自然周主题在“本周趋势观察”页并支持分页归档。
+> 预览为 2026-12-24 的实际关键动态日报和归档（首页按每页 5 期分页）。日报默认只展示今日必看、值得扫一眼和 track 动态（当前 DeepSeek / Strata）；完整动态与在途 PR 在“全部关键动态”页，自然周主题在“本周趋势观察”页并支持分页归档。
 
 ## 为什么单独一个仓库
 
@@ -71,7 +72,7 @@
 9. 生成：
    - “今日 3 条关键动态”（Major 优先，只展示已落地）；
    - “值得扫一眼”5 条一句话；
-   - “DeepSeek 动态”；
+   - “DeepSeek / Strata 动态”等 track 区块；
    - “全部关键动态”独立页（包含在途 PR 和完整证据）；
    - “本周趋势观察”周报（按自然周归档，支持分页；当前周随日报更新）。
 10. 发布为静态站点，并保留每个条目的 GitHub / arXiv 原始链接。
@@ -98,7 +99,7 @@ python -m infra_radar publish --out site
 报告会写到：
 
 ```text
-reports/YYYY/MM/DD/brief.html        # 今日关键动态（3 + 5 + DeepSeek）
+reports/YYYY/MM/DD/brief.html        # 今日关键动态（3 + 5 + tracks）
 reports/YYYY/MM/DD/all.html          # 全部关键动态与完整证据（含在途 PR）
 reports/YYYY/MM/DD/brief.md
 reports/YYYY/MM/DD/brief.json
@@ -120,7 +121,7 @@ reports/YYYY/MM/DD/meta.json
 
 本项目的 GitHub Actions **不能可靠地使用默认的 `GITHUB_TOKEN`** 来读取 vLLM、PyTorch 等其他仓库：默认 token 只对当前工作流所在仓库生效。工作流已经优先读取 `INFRA_RADAR_GH_TOKEN`；不配置时会退回匿名 API，容易触发限流。
 
-未配置 token 时，GitHub 匿名 API 的上限大约是 60 次/小时、Search 10 次/分钟；带上 token 后足够覆盖 9 个仓库 + DeepSeek 组织。
+未配置 token 时，GitHub 匿名 API 的上限大约是 60 次/小时、Search 10 次/分钟；带上 token 后足够覆盖 10 个仓库 + DeepSeek 组织。
 
 ## 常用命令
 
@@ -180,6 +181,15 @@ sources:
 ```
 
 `priority` 是 0-1 的相对权重，进入规则分。加项目只要加一段即可；已预留 TensorRT-LLM、DeepSpeed、FlashAttention、Triton、Ray 的注释示例。
+
+单仓库也可以拥有独立 track：在 repo 条目里补 `track`，日报会多一个对应的动态区块。当前 Strata 就是这样：
+
+```yaml
+- full_name: "Niko1221/Strata"
+  label: "Strata"
+  priority: 0.90
+  track: "Strata"
+```
 
 ### 组织级追踪（DeepSeek）
 
@@ -277,7 +287,7 @@ LLM 现在按“关键动态”级别处理，最多 18 条：
 
 - 规则分靠前的已落地动态 12 条；
 - 规则分靠前的在途动态 3 条；
-- 每个 org track（当前是 DeepSeek）额外保底 3 条；
+- 每个 track（DeepSeek / Strata）额外保底 3 条；
 - 每批 4 条，单次最多 8 次调用。
 
 LLM 输出的是整个动态的中文摘要、为什么值得看和 1-5 重要性；同一动态内的多个 PR 作为证据一起输入。结果按“模型 + prompt 版本 + 成员内容哈希”缓存在 `data/cache/llm`。
@@ -286,7 +296,7 @@ LLM 输出的是整个动态的中文摘要、为什么值得看和 1-5 重要�
 
 - **今日必看**：3 条已落地的 Major 关键动态；不够 3 条时用已落地动态补齐。
 - **值得扫一眼**：接下来 5 条已落地动态，支持快速浏览。
-- **DeepSeek 动态**：DeepSeek 组织的新开源项目、新论文、Release 和重点 PR，最多 3 条。
+- **DeepSeek / Strata 动态**：DeepSeek 是组织级 track（新项目 / 论文 / Release / PR），Strata 是单仓库 track；每个 track 最多 3 条。
 - **全部关键动态**：独立页面，包含所有动态（已落地 + 在途 PR）和每条动态的 PR / Release / 论文证据，可按项目 / 状态 / 标题筛选。
 - **本周趋势观察**：站点 `/weekly/index.html`，按自然周（周一至周日，按日报日期）聚合 `updates.json`。第 1 页是当前周，`/weekly/page/2/index.html` 是上一周，之后每周新增一页；当前周会随日报更新，历史周报保留。
 

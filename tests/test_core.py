@@ -258,6 +258,20 @@ class TimeAndFeatureTests(unittest.TestCase):
             "2026-12-21",
         )
 
+    def test_production_config_includes_strata_track(self):
+        cfg = Config.load(str(Path(__file__).resolve().parent.parent / "config.yaml"))
+        repo = next(
+            (
+                item
+                for item in cfg.repos
+                if str(item.get("full_name") or "").lower() == "niko1221/strata"
+            ),
+            None,
+        )
+        self.assertIsNotNone(repo)
+        self.assertEqual(repo.get("track"), "Strata")
+        self.assertEqual(repo.get("label"), "Strata")
+
     def test_detect_feature(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = make_config(tmp)
@@ -364,6 +378,49 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(by_id["release:vllm-project/vllm@v0.34.0"].event, "released")
             self.assertEqual(fetched["repo_stats"]["vllm-project/vllm"]["prs_in_window"], 2)
             self.assertEqual(fetched["repo_stats"]["vllm-project/vllm"]["releases_in_window"], 1)
+
+    def test_repo_track_collects_prs_and_releases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = make_config(tmp)
+            cfg.set(
+                "sources.github.repos",
+                [
+                    {
+                        "full_name": "Niko1221/Strata",
+                        "label": "Strata",
+                        "priority": 0.90,
+                        "track": "Strata",
+                    }
+                ],
+            )
+            open_pr = make_raw_pr(
+                12057,
+                "[Engine] Add opt-in FP16 streaming MoE kernels",
+                labels=["feature"],
+                created_at="2026-12-27T01:00:00Z",
+                repo="Niko1221/Strata",
+            )
+            release = FakeRelease(
+                {
+                    "name": "Strata 0.2.44",
+                    "tag_name": "v0.2.44",
+                    "html_url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.44",
+                    "draft": False,
+                    "prerelease": False,
+                    "published_at": "2026-12-27T03:00:00Z",
+                    "created_at": "2026-12-27T03:00:00Z",
+                    "body": "Release notes.",
+                    "author": {"login": "niko1221"},
+                }
+            )
+            client = FakeClient([open_pr], [], [release])
+            fetched = fetch_candidates(cfg, "2026-12-28", client=client)
+            by_id = {change.id: change for change in fetched["changes"]}
+            self.assertEqual(by_id["pr:Niko1221/Strata#12057"].track, "Strata")
+            self.assertEqual(by_id["release:Niko1221/Strata@v0.2.44"].track, "Strata")
+            stats = fetched["repo_stats"]["Strata"]
+            self.assertEqual(stats["prs_in_window"], 1)
+            self.assertEqual(stats["releases_in_window"], 1)
 
     def test_apply_feature_filter(self):
         with tempfile.TemporaryDirectory() as tmp:

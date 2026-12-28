@@ -28,6 +28,7 @@ DEFAULT_REPOS = [
     {"full_name": "ai-dynamo/nixl", "label": "NIXL", "priority": 0.85},
     {"full_name": "pytorch/pytorch", "label": "PyTorch", "priority": 0.95},
     {"full_name": "verl-project/verl", "label": "verl", "priority": 0.88},
+    {"full_name": "Niko1221/Strata", "label": "Strata", "priority": 0.90, "track": "Strata"},
 ]
 
 

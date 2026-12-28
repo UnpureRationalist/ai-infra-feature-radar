@@ -46,7 +46,8 @@ sources:
     detail_top_n: 30
     cache_enabled: true
 
-    # 初始 9 个项目；后续直接往这里加。
+    # 初始 10 个项目；后续直接往这里加。
+    # 给某个 repo 补 track 字段后，它会像 DeepSeek 一样拥有单独的动态区块。
     repos:
       - full_name: "vllm-project/vllm"
         label: "vLLM"
@@ -75,6 +76,10 @@ sources:
       - full_name: "verl-project/verl"
         label: "verl"
         priority: 0.88
+      - full_name: "Niko1221/Strata"
+        label: "Strata"
+        priority: 0.90
+        track: "Strata"
       # 可选扩展：
       # - full_name: "NVIDIA/TensorRT-LLM"
       #   label: "TensorRT-LLM"
