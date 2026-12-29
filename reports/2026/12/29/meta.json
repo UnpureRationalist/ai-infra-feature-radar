@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-29",
+  "window_label": "2026-12-28 00:00 – 2026-12-29 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-29 17:09",
+  "candidates": 891,
+  "feature_candidates": 202,
+  "update_count": 197,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 41,
+  "in_progress_count": 156,
+  "major_count": 15,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 5,
+  "llm_prompt_tokens": 6074,
+  "llm_completion_tokens": 1963,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "vLLM",
+      "kind": "新功能",
+      "title": "[XPU] Enable DeepSeek-V4 modeling with DeepKLOX and SP ShardQ",
+      "url": "https://github.com/vllm-project/vllm/pull/75210"
+    },
+    {
+      "rank": 6,
+      "repo": "verl",
+      "kind": "新功能",
+      "title": "[veomni, vllm, hardware] feat: support DeepSeek-V4.1 VeOmni to vLLM-Ascend weight sync and R3 alignment",
+      "url": "https://github.com/verl-project/verl/pull/9513"
+    },
+    {
+      "rank": 10,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] spec: support DSpark MLA, KDA verify trimming, and draft SWA window",
+      "url": "https://github.com/sgl-project/sglang/pull/61873"
+    }
+  ]
+}
