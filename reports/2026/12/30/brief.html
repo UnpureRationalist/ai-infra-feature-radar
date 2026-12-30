@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-30 · 今日关键动态 · Infra Feature Radar</title>
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --blue:#1d4ed8; --green:#047857; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.68;font-size:15.5px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent);border-bottom-color:rgba(180,83,9,.35)}
+  .page{max-width:960px;margin:0 auto;padding:44px 22px 80px}
+  .topbar{margin:0 0 18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+  .hero{padding:14px 0 26px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:8px}
+  h1{font-size:42px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:780}
+  .tagline{color:var(--muted);margin:10px 0 0;font-size:14px}
+  .window-line{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .stats{display:flex;gap:22px;flex-wrap:wrap}
+  .stat b{display:block;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .stat b.hl{color:var(--accent)}
+  h2.section{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:38px 0 14px;font-weight:750;display:flex;align-items:center;gap:12px}
+  h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:22px 24px 20px 68px;margin-bottom:14px;position:relative}
+  .card .rank{position:absolute;left:-1px;top:-1px;width:44px;height:44px;border-radius:16px 0 16px 0;
+    background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:760;font-size:17px;font-variant-numeric:tabular-nums}
+  .card h3{margin:0 0 7px;font-size:20px;line-height:1.42;font-weight:720;letter-spacing:-.005em}
+  .card h3 a{color:var(--ink);border-bottom:none}
+  .card h3 a:hover{color:var(--accent)}
+  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
+  .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;
+    font-weight:650;letter-spacing:.02em}
+  .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
+  .kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe7;color:var(--ink-2)}
+  .kind.release,.kind.new_repo{background:#e7f6ee;color:#047857}
+  .kind.paper{background:#eef2ff;color:#3730a3}
+  .kind.model_support{background:#eef2ff;color:#3730a3}
+  .kind.feature{background:#fff1df;color:#b45309}
+  .kind.performance{background:#e6f5f3;color:#0f5f58}
+  .status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650}
+  .status.landed{background:#e7f6ee;color:#047857}
+  .status.in_progress{background:#fff1df;color:#b45309}
+  .why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:9px 13px;margin:0 0 12px;font-size:14.5px;color:#5b3a12}
+  .summary{margin:0;color:var(--ink-2);font-size:14.8px}
+  details.evidence{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  details.evidence summary{cursor:pointer;font-weight:650}
+  details.evidence ul{margin:8px 0 0;padding-left:18px}
+  details.evidence li{margin:4px 0}
+  details.evidence .ev-kind{display:inline-block;margin-left:6px;font-size:10.5px;color:var(--muted)}
+  .scan{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .scan-item{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+  .scan-item:last-child{border-bottom:none}
+  .scan-rank{font-size:12px;color:var(--muted);width:22px;flex:none;font-variant-numeric:tabular-nums}
+  .scan-main{flex:1;min-width:0}
+  .scan-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .scan-title a{color:var(--ink);border-bottom:none}
+  .scan-title a:hover{color:var(--accent)}
+  .scan-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .track-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 20px 16px;margin-bottom:14px}
+  .track-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .track-counts{font-size:12px;color:var(--muted)}
+  .track-counts b{color:var(--ink-2)}
+  .track-item{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .track-item:last-child{border-bottom:none}
+  .track-title{font-size:14px;font-weight:650;line-height:1.45}
+  .track-title a{color:var(--ink);border-bottom:none}
+  .track-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .track-note{font-size:13px;color:var(--ink-2);margin-top:3px}
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  .all-link{display:inline-block;margin-top:18px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;font-weight:650;font-size:13.5px}
+  .all-link:hover{border-color:var(--accent)}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer p{margin:6px 0}
+  @media (max-width:680px){
+    .page{padding:28px 15px 62px}
+    h1{font-size:32px}
+    .card{padding:20px 16px 18px 56px}
+    .card .rank{width:38px;height:38px;font-size:14px;border-radius:14px 0 14px 0}
+    .hero-row{align-items:flex-start}
+    .stats{gap:15px}
+  }
+  @media print{body{background:#fff}.card,.scan,.track-card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="backhome" href="../../../../">← 返回首页</a></div>
+
+  <header class="hero">
+    <div class="kicker">Infra Feature Radar</div>
+    <div class="hero-row">
+      <h1>2026-12-30</h1>
+      <div class="stats">
+        <div class="stat"><b class="hl">3</b><span>今日必看</span></div>
+        <div class="stat"><b>236</b><span>关键动态</span></div>
+        <div class="stat"><b>50</b><span>已落地</span></div>
+        <div class="stat"><b>186</b><span>在途</span></div>
+      </div>
+    </div>
+    <p class="tagline">每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。</p>
+    <p class="window-line">追踪窗口：2026-12-29 00:00 – 2026-12-30 00:00（Asia/Shanghai） · 生成于 2026-12-30 17:00 · 模型：deepseek-chat</p>
+  </header>
+
+  <h2 class="section">今日 3 条关键动态</h2>
+  <article class="card">
+    <div class="rank">1</div>
+    <h3><a href="https://github.com/sgl-project/sglang/pull/55526" target="_blank" rel="noopener">[Perf] [NVIDIA] qsa: Add an SM90 tile-union sparse prefill kernel for Qwen4-35B-A3B</a></h3>
+    <div class="meta">
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">SGLang 为 Qwen4-35B-A3B 的稀疏注意力层新增 SM90 tile-union 稀疏 prefill kernel，替代原先每行独立 gather 的 Triton 实现。</p><div class="why" style="margin-top:12px">该 kernel 针对稀疏注意力 prefill 的 L2 gather 瓶颈，对长上下文稀疏注意力推理性能有直接价值。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/55526" target="_blank" rel="noopener">[Perf] [NVIDIA] qsa: Add an SM90 tile-union sparse prefill kernel for Qwen4-35B-A3B</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">2</div>
+    <h3><a href="https://github.com/sgl-project/sglang/pull/40538" target="_blank" rel="noopener">[Feat] [NVIDIA] moe: FlashInfer CUTLASS MoE for W4AFP8 on SM90</a></h3>
+    <div class="meta">
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">SGLang 在 SM90 上接入 FlashInfer CUTLASS MoE，支持 W4AFP8 量化权重与 FP8 激活，用于 GLM-5.2-W4AFP8 等模型的 routed experts。</p><div class="why" style="margin-top:12px">为 W4AFP8 MoE 推理提供新的高性能后端，并可在 2k–64k token 范围内替代原生 CUTLASS W4A8 kernel。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/40538" target="_blank" rel="noopener">[Feat] [NVIDIA] moe: FlashInfer CUTLASS MoE for W4AFP8 on SM90</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">3</div>
+    <h3><a href="https://github.com/sgl-project/sglang/pull/57844" target="_blank" rel="noopener">[Perf] [SM90] ergo: optimize 1.1T MXFP4 inference (Humming W4A16 MoE + SM90 fused norm)</a></h3>
+    <div class="meta">
+      <span class="repo-badge">SGLang</span>
+      <span class="kind performance">性能优化</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">SGLang 针对 Amazon Ergo 1.1T MXFP4 模型优化 SM90 推理，引入 Humming W4A16 MoE 与 SM90 fused norm，并配合 marlin MoE 后端和 EP8 配置。</p><div class="why" style="margin-top:12px">展示了超大 MoE 模型在 Hopper 上的量化推理优化路径，对 1T 级模型部署和吞吐优化有参考价值。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/57844" target="_blank" rel="noopener">[Perf] [SM90] ergo: optimize 1.1T MXFP4 inference (Humming W4A16 MoE + SM90 fused norm)</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <h2 class="section">值得扫一眼</h2>
+  <div class="scan">
+    <div class="scan-item">
+      <div class="scan-rank">1</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/62369" target="_blank" rel="noopener">[Perf] [CPU] moe: Optimize INT4/MXFP4/FP8 quantized MoE prefill scheduling, Stage 2 pre-unpack, and epilogue</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — Optimize fused_experts_cpu for runtime-unpacked quantized MoE dtypes (INT4_W4A8, MXFP4_W4A8_INT8, and FP8_W8A16) on Intel Xeon (AMX-INT8 / AMX-BF16 BRGEMM + AVX-512), targeting prefill bottlenecks on 26'Q4 MoE models (ge…</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">2</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/58154" target="_blank" rel="noopener">[Perf] [NVIDIA] attention: Faster FP4 LiteTopK prefill indexer with two groups per SM and banked candidate emission</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — SGLang 重写 SM100 上的 FP4 BF16 LiteTopK prefill indexer 与 bf16 候选 top-k 内核，采用每 SM 两组持久化 CTA 与 banked 候选发射，并校准 DeepSeek-V4.1 的服务调度门控。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">3</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/61344" target="_blank" rel="noopener">[Perf] [NVIDIA] gemm: Add Blackwell SM10x small-M W8A8 UE8M0 block-FP8 GEMV and expand dense W8A16 support</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — SGLang 为 Blackwell SM10x 新增小 M（1..16）场景的 W8A8 UE8M0 block-FP8 GEMV 内核，并扩展稠密 W8A16 支持，缓解小批量 decode 下 block-FP8 线性层的性能瓶颈。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">4</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/61874" target="_blank" rel="noopener">[Feat] hicache: expose hybrid Mooncake TP layouts and reuse DSA index pages</a></div>
+        <div class="scan-meta">SGLang · 新功能 — SGLang 的 HiCache 新增混合 Mooncake TP 布局暴露能力，并复用 DSA 索引页，使混合缓存可在张量并行 rank 间共享 KV 与索引页，同时保留各 rank 的循环状态。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">5</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/60361" target="_blank" rel="noopener">[Feat] [NPU] megamoe: Fuse shared experts and optimize GLM-5.3-Flash prefill with FlashKDA</a></div>
+        <div class="scan-meta">SGLang · 新功能 — SGLang 在 Ascend 950 NPU 上为 GLM-5.3-Flash prefill 引入 MegaMoE 共享专家融合和 FlashKDA 集成，相关改动为可选开启并保留现有 GPU 行为。</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">DeepSeek 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">DeepSeek</span>
+      <span class="track-counts">
+        关键动态 <b>4</b> ·
+        已落地 <b>2</b> ·
+        在途 <b>2</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
+    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2" target="_blank" rel="noopener">v0.4.0-rc.2</a></div>
+      <span class="track-meta">deepseek-harness · Release · 已落地</span>
+<div class="track-note">中文 | English
+
+问题修复
+write、apply_patch 等工具新建文件操作改为使用 0644 权限代替原有造成读取限制的 0600 权限。 @tianyicui
+修复已结束、手动停止的轮次在特定结果下可能不显示分叉按钮的问题。 @liukx0205
+
+Bug Fixes
+New files created via write, apply_patch, and similar tools now use 0644 in…</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1" target="_blank" rel="noopener">v0.4.1-alpha.1</a></div>
+      <span class="track-meta">deepseek-harness · Release · 已落地</span>
+<div class="track-note">DeepSeek 发布 v0.4.1-alpha.1，升级自动权限审查模式，将五种会话模式简化为智能体模式，并改进 Markdown 排版、错误提示本地化、子智能体模型选择与 Computer Use 开关等体验。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/DeepGEMM/pull/607" target="_blank" rel="noopener">perf(sm90): add per-tile ETAP operand swap for short grouped FP8 tails</a></div>
+      <span class="track-meta">DeepGEMM · 新功能 · 在途</span>
+<div class="track-note">DeepSeek 为 SM90 1D2D M-grouped 连续 FP8 GEMM 新增按 tile 的 ETAP 风格操作数交换快速路径，针对 1..64 有效行的短尾 tile 使用 B @ A^T 计算，覆盖 MGroupedContiguous 与 MGroupedContiguousWithPsumLayout。</div>    </div>
+  </section>
+  <h2 class="section">Strata 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">Strata</span>
+      <span class="track-counts">
+        关键动态 <b>12</b> ·
+        已落地 <b>1</b> ·
+        在途 <b>11</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
+    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.45" target="_blank" rel="noopener">Strata 0.2.45</a></div>
+      <span class="track-meta">Strata · Release · 已落地</span>
+<div class="track-note">Strata 发布 0.2.45（引擎 0.1.97），包含对 Tencent Hy4.1-Flash 的四厂商速度与可靠性重写、重新设计的桌面应用、Strata Harness 0.4.0、内置四阶段基准测试与离线分享卡片、下载与镜像故障转移加固以及 Windows WinGet 支持。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/12188" target="_blank" rel="noopener">[Engine] Allow a screenshot size limit for Glimmer CPU vision</a></div>
+      <span class="track-meta">Strata · 新功能 · 在途</span>
+<div class="track-note">Problem and result
+
+Limiting Glimmer's CPU vision threads still leaves the reader with a full-size screenshot. On the serving path a 1200×700 PNG reached the reader at 1200×700.…</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/12145" target="_blank" rel="noopener">[Engine] serve: add --engine-launcher to wrap the engine command</a></div>
+      <span class="track-meta">Strata · 新功能 · 在途</span>
+<div class="track-note">Problem and result
+
+The engine cannot be profiled from launch today. Wrapping the server
+(rocprofv3 --kernel-trace -- serve/server.py ...) profiles only the Python
+process — observed: the resulting trace is empty of engi…</div>    </div>
+  </section>
+
+  <a class="all-link" href="all.html">查看全部 236 条关键动态（含在途 PR） →</a>
+
+  <footer>
+    <p><b>Infra Feature Radar</b>：把相关 PR 聚合成关键动态；日报只保留今日必看和值得扫一眼，完整证据和全部在途动态在独立页面。</p>
+    <p>本次 LLM 用量：5 次调用 · 输入 6530 tokens · 输出 2059 tokens · 缓存命中 0 次。</p>
+    <p>规则筛选 + 关键动态级 LLM 精评；未配置 DEEPSEEK_API_KEY 时自动降级为规则排序和描述摘录。</p>
+    <p><a href="https://github.com/UnpureRationalist/ai-infra-feature-radar" target="_blank" rel="noopener">https://github.com/UnpureRationalist/ai-infra-feature-radar</a></p>
+  </footer>
+</div>
+<script src="../../../../backtotop.js" defer></script>
+</body>
+</html>

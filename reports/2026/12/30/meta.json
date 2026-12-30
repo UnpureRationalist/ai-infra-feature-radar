@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-30",
+  "window_label": "2026-12-29 00:00 – 2026-12-30 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-30 17:00",
+  "candidates": 1130,
+  "feature_candidates": 241,
+  "update_count": 236,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 50,
+  "in_progress_count": 186,
+  "major_count": 22,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 5,
+  "llm_prompt_tokens": 6530,
+  "llm_completion_tokens": 2059,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] [NVIDIA] qsa: Add an SM90 tile-union sparse prefill kernel for Qwen4-35B-A3B",
+      "url": "https://github.com/sgl-project/sglang/pull/55526"
+    },
+    {
+      "rank": 2,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] [NVIDIA] moe: FlashInfer CUTLASS MoE for W4AFP8 on SM90",
+      "url": "https://github.com/sgl-project/sglang/pull/40538"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "kind": "性能优化",
+      "title": "[Perf] [SM90] ergo: optimize 1.1T MXFP4 inference (Humming W4A16 MoE + SM90 fused norm)",
+      "url": "https://github.com/sgl-project/sglang/pull/57844"
+    }
+  ]
+}
