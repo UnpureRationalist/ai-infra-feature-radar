@@ -1,0 +1,43 @@
+{
+  "day": "2026-12-31",
+  "window_label": "2026-12-30 00:00 – 2026-12-31 00:00（Asia/Shanghai）",
+  "generated_at": "2026-12-31 16:59",
+  "candidates": 1074,
+  "feature_candidates": 271,
+  "update_count": 264,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 65,
+  "in_progress_count": 199,
+  "major_count": 35,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 5,
+  "llm_prompt_tokens": 6576,
+  "llm_completion_tokens": 2055,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "vLLM",
+      "kind": "模型/功能支持",
+      "title": "[XPU] Enable DeepSeek-V4.1 Flash modeling with DeepKLOX and SP ShardQ",
+      "url": "https://github.com/vllm-project/vllm/pull/75211"
+    },
+    {
+      "rank": 2,
+      "repo": "Mooncake",
+      "kind": "新功能",
+      "title": "[Store] Add durable weight upsert lifecycle and native RPCs",
+      "url": "https://github.com/kvcache-ai/Mooncake/pull/6523"
+    },
+    {
+      "rank": 3,
+      "repo": "Megatron-LM",
+      "kind": "新功能",
+      "title": "Add tensor-parallel Muon Hyperball optimizers",
+      "url": "https://github.com/NVIDIA/Megatron-LM/pull/6422"
+    }
+  ]
+}

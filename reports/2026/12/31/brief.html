@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-31 · 今日关键动态 · Infra Feature Radar</title>
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --blue:#1d4ed8; --green:#047857; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.68;font-size:15.5px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent);border-bottom-color:rgba(180,83,9,.35)}
+  .page{max-width:960px;margin:0 auto;padding:44px 22px 80px}
+  .topbar{margin:0 0 18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+  .hero{padding:14px 0 26px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:8px}
+  h1{font-size:42px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:780}
+  .tagline{color:var(--muted);margin:10px 0 0;font-size:14px}
+  .window-line{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .stats{display:flex;gap:22px;flex-wrap:wrap}
+  .stat b{display:block;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .stat b.hl{color:var(--accent)}
+  h2.section{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:38px 0 14px;font-weight:750;display:flex;align-items:center;gap:12px}
+  h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:22px 24px 20px 68px;margin-bottom:14px;position:relative}
+  .card .rank{position:absolute;left:-1px;top:-1px;width:44px;height:44px;border-radius:16px 0 16px 0;
+    background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:760;font-size:17px;font-variant-numeric:tabular-nums}
+  .card h3{margin:0 0 7px;font-size:20px;line-height:1.42;font-weight:720;letter-spacing:-.005em}
+  .card h3 a{color:var(--ink);border-bottom:none}
+  .card h3 a:hover{color:var(--accent)}
+  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
+  .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;
+    font-weight:650;letter-spacing:.02em}
+  .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
+  .kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe7;color:var(--ink-2)}
+  .kind.release,.kind.new_repo{background:#e7f6ee;color:#047857}
+  .kind.paper{background:#eef2ff;color:#3730a3}
+  .kind.model_support{background:#eef2ff;color:#3730a3}
+  .kind.feature{background:#fff1df;color:#b45309}
+  .kind.performance{background:#e6f5f3;color:#0f5f58}
+  .status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650}
+  .status.landed{background:#e7f6ee;color:#047857}
+  .status.in_progress{background:#fff1df;color:#b45309}
+  .why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:9px 13px;margin:0 0 12px;font-size:14.5px;color:#5b3a12}
+  .summary{margin:0;color:var(--ink-2);font-size:14.8px}
+  details.evidence{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  details.evidence summary{cursor:pointer;font-weight:650}
+  details.evidence ul{margin:8px 0 0;padding-left:18px}
+  details.evidence li{margin:4px 0}
+  details.evidence .ev-kind{display:inline-block;margin-left:6px;font-size:10.5px;color:var(--muted)}
+  .scan{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .scan-item{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+  .scan-item:last-child{border-bottom:none}
+  .scan-rank{font-size:12px;color:var(--muted);width:22px;flex:none;font-variant-numeric:tabular-nums}
+  .scan-main{flex:1;min-width:0}
+  .scan-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .scan-title a{color:var(--ink);border-bottom:none}
+  .scan-title a:hover{color:var(--accent)}
+  .scan-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .track-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 20px 16px;margin-bottom:14px}
+  .track-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .track-counts{font-size:12px;color:var(--muted)}
+  .track-counts b{color:var(--ink-2)}
+  .track-item{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .track-item:last-child{border-bottom:none}
+  .track-title{font-size:14px;font-weight:650;line-height:1.45}
+  .track-title a{color:var(--ink);border-bottom:none}
+  .track-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .track-note{font-size:13px;color:var(--ink-2);margin-top:3px}
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  .all-link{display:inline-block;margin-top:18px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;font-weight:650;font-size:13.5px}
+  .all-link:hover{border-color:var(--accent)}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer p{margin:6px 0}
+  @media (max-width:680px){
+    .page{padding:28px 15px 62px}
+    h1{font-size:32px}
+    .card{padding:20px 16px 18px 56px}
+    .card .rank{width:38px;height:38px;font-size:14px;border-radius:14px 0 14px 0}
+    .hero-row{align-items:flex-start}
+    .stats{gap:15px}
+  }
+  @media print{body{background:#fff}.card,.scan,.track-card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="backhome" href="../../../../">← 返回首页</a></div>
+
+  <header class="hero">
+    <div class="kicker">Infra Feature Radar</div>
+    <div class="hero-row">
+      <h1>2026-12-31</h1>
+      <div class="stats">
+        <div class="stat"><b class="hl">3</b><span>今日必看</span></div>
+        <div class="stat"><b>264</b><span>关键动态</span></div>
+        <div class="stat"><b>65</b><span>已落地</span></div>
+        <div class="stat"><b>199</b><span>在途</span></div>
+      </div>
+    </div>
+    <p class="tagline">每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。</p>
+    <p class="window-line">追踪窗口：2026-12-30 00:00 – 2026-12-31 00:00（Asia/Shanghai） · 生成于 2026-12-31 16:59 · 模型：deepseek-chat</p>
+  </header>
+
+  <h2 class="section">今日 3 条关键动态</h2>
+  <article class="card">
+    <div class="rank">1</div>
+    <h3><a href="https://github.com/vllm-project/vllm/pull/75211" target="_blank" rel="noopener">[XPU] Enable DeepSeek-V4.1 Flash modeling with DeepKLOX and SP ShardQ</a></h3>
+    <div class="meta">
+      <span class="repo-badge">vLLM</span>
+      <span class="kind model_support">模型/功能支持</span>
+<span class="status landed">重要</span><span class="context-chip">2 条证据</span>    </div>
+<p class="summary">vLLM 为 DeepSeek-V4.1 Flash 增加 Intel XPU 建模支持（DeepKLOX 内核、SP 融合 ShardQ、Engram 与 DSpark 投机解码），并在 SM90 TP8 上启用 NVLink 多播 mHC 融合与 LamportAllGather 解码优化。</p><div class="why" style="margin-top:12px">这扩展了 DeepSeek-V4.1 在 Intel GPU 与 Hopper 多卡上的可运行性和解码性能，对多硬件后端部署与 TP8 推理优化有直接参考价值。</div>    <details class="evidence">
+      <summary>查看证据：2 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/75211" target="_blank" rel="noopener">[XPU] Enable DeepSeek-V4.1 Flash modeling with DeepKLOX and SP ShardQ</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/79035" target="_blank" rel="noopener">[Perf][DeepSeek-V4.1][SM90] Enable NVLink multicast mHC fusion and LamportAllGather on TP8</a><span class="ev-kind">新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">2</div>
+    <h3><a href="https://github.com/kvcache-ai/Mooncake/pull/6523" target="_blank" rel="noopener">[Store] Add durable weight upsert lifecycle and native RPCs</a></h3>
+    <div class="meta">
+      <span class="repo-badge">Mooncake</span>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">Mooncake Store 新增持久化权重 upsert 生命周期与原生 RPC，通过 lineage 跟踪权重代际，支持 PUT_FIRST/DELETE_FIRST 等替换策略。</p><div class="why" style="margin-top:12px">权重热更新与代际管理是分布式推理/训练存储的关键能力，该改动让 Store 能安全地在线替换模型权重。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/kvcache-ai/Mooncake/pull/6523" target="_blank" rel="noopener">[Store] Add durable weight upsert lifecycle and native RPCs</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">3</div>
+    <h3><a href="https://github.com/NVIDIA/Megatron-LM/pull/6422" target="_blank" rel="noopener">Add tensor-parallel Muon Hyperball optimizers</a></h3>
+    <div class="meta">
+      <span class="repo-badge">Megatron-LM</span>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">Megatron-LM 新增张量并行 Muon Hyperball 优化器（muon_h）及切线约束变体 muon_ht，支持跨 dense/expert TP 计算逻辑 Frobenius 范数与内积。</p><div class="why" style="margin-top:12px">为大规模训练提供可扩展的 Muon 系列优化器实现，影响训练侧优化器并行策略与收敛行为。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/Megatron-LM/pull/6422" target="_blank" rel="noopener">Add tensor-parallel Muon Hyperball optimizers</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <h2 class="section">值得扫一眼</h2>
+  <div class="scan">
+    <div class="scan-item">
+      <div class="scan-rank">1</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/61882" target="_blank" rel="noopener">[Feat] kernels: Add GLM LoopLM dual-bank sparse MLA, DSA indexer, MXFP8 GEMM, and MoE kernels</a></div>
+        <div class="scan-meta">SGLang · 新功能 — SGLang 新增 GLM LoopLM 双 bank 稀疏 MLA、DSA indexer、MXFP8 GEMM 与 MoE 内核，面向 Blackwell 的 JIT 内核与量化路径。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">2</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/NVIDIA/Megatron-LM/pull/9913" target="_blank" rel="noopener">[Dev] Support document-local zigzag context parallelism for packed DSv4 attention</a></div>
+        <div class="scan-meta">Megatron-LM · 新功能 — Megatron-LM 为 packed DSv4 attention 新增文档局部 zigzag 上下文并行支持，使 CP>1 时可采用默认的 zigzag 镜像分区布局。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">3</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/59441" target="_blank" rel="noopener">[Perf] diffusion: Add bit-exact fused Snake/SnakeBeta Triton kernel</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — Multiple audio VAEs in sglang.multimodal_gen (minimax_h3_audio_vae/audio_vae.py, vidu_s3_audio.py, and cosmos3_avae.py) run the Snake1d / SnakeBeta activation in pure eager PyTorch:
+
+In minimax_h3_audio_vae/audio_vae.py,…</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">4</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/62459" target="_blank" rel="noopener">[Feat] diffusion: [sglang-miles] Support encoder_only VAE load mode and partial H3 VAE loading</a></div>
+        <div class="scan-meta">SGLang · 新功能 — When running trainer-side diffusion RL rollout on reference-media tasks (e.g., MiniMax-H3 ref2va, i2v, or i2i), sglang-diffusion still needs the VAE encoder to encode conditioning/reference inputs into latents, while the…</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">5</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/vllm-project/vllm/pull/72723" target="_blank" rel="noopener">[Perf][KV Offload] Add layer-major CPU layout and contiguous-run copy coalescing</a></div>
+        <div class="scan-meta">vLLM · 性能优化 — vLLM 为 KV Offload 增加 layer-major CPU 内存布局和连续区间拷贝合并，减少跨层步长导致的碎片化传输。</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">DeepSeek 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">DeepSeek</span>
+      <span class="track-counts">
+        关键动态 <b>4</b> ·
+        已落地 <b>0</b> ·
+        在途 <b>4</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
+    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/DeepInfer/pull/450" target="_blank" rel="noopener">feat(v41f): query per-op supported AI core counts and guard m < 65536</a></div>
+      <span class="track-meta">DeepInfer · 新功能 · 在途</span>
+<div class="track-note">Allow Ascend V41F fused projections (v41f_wv_o_proj and v41f_qkv_lora) to independently query supported AI core counts from deep_gemm.experimental, and guard can_use_v41f_qkv_lora against m >= 65536.
+
+1.…</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/DeepInfer/pull/449" target="_blank" rel="noopener">feat(sm120): add the W4A8 MegaMoE EP backend</a></div>
+      <span class="track-meta">DeepInfer · 新功能 · 在途</span>
+<div class="track-note">[SM120] Add W4A8 MegaMoE EP as the default backend for supported EP4 and EP8 configurations
+Overview
+
+This PR adds megamoe_ep for expert parallelism across 4 or 8 SM120 GPUs.…</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/DeepGEMM-Ascend/pull/73" target="_blank" rel="noopener">feat(experimental): support 28-AICore v41f_qkv_lora kernel</a></div>
+      <span class="track-meta">DeepGEMM-Ascend · 新功能 · 在途</span>
+<div class="track-note">Add 28-AICore Ascend 950 support for deep_gemm.experimental.v41f_qkv_lora while preserving full 32-AICore compatibility and optimizing 28-core tiling and GM-to-UB pipeline utilization.
+
+v41f_qkv_lora previously asserted…</div>    </div>
+  </section>
+  <h2 class="section">Strata 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">Strata</span>
+      <span class="track-counts">
+        关键动态 <b>14</b> ·
+        已落地 <b>2</b> ·
+        在途 <b>12</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
+    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.47" target="_blank" rel="noopener">Strata 0.2.47</a></div>
+      <span class="track-meta">Strata · Release · 已落地</span>
+<div class="track-note">Strata 0.2.47 发布，新增覆盖 8GB 显卡到 96GB 工作站及统一内存的 Universal ALL-GPU Dynamic Vision，并重构 Windows 杀毒/Defender 架构以消除后台 PowerShell 进程，同时对 Qwen4-35B-A3B 等模型进行速度与长上下文升级。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.46" target="_blank" rel="noopener">Strata 0.2.46</a></div>
+      <span class="track-meta">Strata · Release · 已落地</span>
+<div class="track-note">Strata 0.2.46 是快速稳定化版本，修复了 v0.2.45 之后在 Linux AMD GPU、Apple Silicon Mac、Windows AMD GPU、Qwen4 混合精度包、Muse-Glimmer drafting 以及桌面应用设置与焦点方面的启动和稳定性回归。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/12546" target="_blank" rel="noopener">[Engine] inkling2: enable FP8 ctrl + FP16 router fast cache on GGUF (sm_89+)</a></div>
+      <span class="track-meta">Strata · 新功能 · 在途</span>
+<div class="track-note">Problem and result
+On fmt=gguf Inkling-2-Mini models, Rtx5090Fp8Engine::init() returns early because attention weights are not all FMT_BF16/FMT_Q8ROW (for example, Huihui-Inkling-2-Mini-abliterated-GSQ-RCO-IQ3_S.gguf con…</div>    </div>
+  </section>
+
+  <a class="all-link" href="all.html">查看全部 264 条关键动态（含在途 PR） →</a>
+
+  <footer>
+    <p><b>Infra Feature Radar</b>：把相关 PR 聚合成关键动态；日报只保留今日必看和值得扫一眼，完整证据和全部在途动态在独立页面。</p>
+    <p>本次 LLM 用量：5 次调用 · 输入 6576 tokens · 输出 2055 tokens · 缓存命中 0 次。</p>
+    <p>规则筛选 + 关键动态级 LLM 精评；未配置 DEEPSEEK_API_KEY 时自动降级为规则排序和描述摘录。</p>
+    <p><a href="https://github.com/UnpureRationalist/ai-infra-feature-radar" target="_blank" rel="noopener">https://github.com/UnpureRationalist/ai-infra-feature-radar</a></p>
+  </footer>
+</div>
+<script src="../../../../backtotop.js" defer></script>
+</body>
+</html>
