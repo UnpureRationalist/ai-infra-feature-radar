@@ -1,0 +1,43 @@
+{
+  "day": "2027-01-02",
+  "window_label": "2027-01-01 00:00 – 2027-01-02 00:00（Asia/Shanghai）",
+  "generated_at": "2027-01-02 16:50",
+  "candidates": 652,
+  "feature_candidates": 194,
+  "update_count": 187,
+  "must_count": 3,
+  "scan_count": 5,
+  "landed_count": 34,
+  "in_progress_count": 153,
+  "major_count": 10,
+  "papers_count": 0,
+  "new_repos_count": 0,
+  "llm_model": "deepseek-chat",
+  "llm_calls": 5,
+  "llm_prompt_tokens": 7167,
+  "llm_completion_tokens": 2086,
+  "llm_cache_hits": 0,
+  "top": [
+    {
+      "rank": 1,
+      "repo": "vLLM",
+      "kind": "性能优化",
+      "title": "[Perf][KV Offload] Skip idle write-candidate tracking and preemption scans",
+      "url": "https://github.com/vllm-project/vllm/pull/78508"
+    },
+    {
+      "rank": 2,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] diffusion: Add non-expert LoRA support for MAGI-2",
+      "url": "https://github.com/sgl-project/sglang/pull/63132"
+    },
+    {
+      "rank": 3,
+      "repo": "SGLang",
+      "kind": "新功能",
+      "title": "[Feat] diffusion: Add shared sequence collectives, orthogonal FSDP-over-SP x TP, and generalized CFG->SP folding",
+      "url": "https://github.com/sgl-project/sglang/pull/63241"
+    }
+  ]
+}

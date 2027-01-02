@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027-01-02 · 今日关键动态 · Infra Feature Radar</title>
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../../apple-touch-icon.png">
+<meta name="theme-color" content="#181a1f">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#fff; --ink:#181a1f; --ink-2:#3e424a; --muted:#77736a;
+    --line:#e5e0d5; --accent:#b45309; --accent-soft:#fdf3e3; --teal:#0f766e;
+    --blue:#1d4ed8; --green:#047857; --shadow:0 1px 2px rgba(24,26,31,.04),0 10px 28px rgba(24,26,31,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.68;font-size:15.5px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.22)}
+  a:hover{color:var(--accent);border-bottom-color:rgba(180,83,9,.35)}
+  .page{max-width:960px;margin:0 auto;padding:44px 22px 80px}
+  .topbar{margin:0 0 18px}
+  .backhome{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff}
+  .backhome:hover{color:var(--accent);border-color:var(--accent)}
+  .hero{padding:14px 0 26px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:8px}
+  h1{font-size:42px;line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:780}
+  .tagline{color:var(--muted);margin:10px 0 0;font-size:14px}
+  .window-line{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .stats{display:flex;gap:22px;flex-wrap:wrap}
+  .stat b{display:block;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .stat b.hl{color:var(--accent)}
+  h2.section{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin:38px 0 14px;font-weight:750;display:flex;align-items:center;gap:12px}
+  h2.section::after{content:"";flex:1;height:1px;background:var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:22px 24px 20px 68px;margin-bottom:14px;position:relative}
+  .card .rank{position:absolute;left:-1px;top:-1px;width:44px;height:44px;border-radius:16px 0 16px 0;
+    background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:760;font-size:17px;font-variant-numeric:tabular-nums}
+  .card h3{margin:0 0 7px;font-size:20px;line-height:1.42;font-weight:720;letter-spacing:-.005em}
+  .card h3 a{color:var(--ink);border-bottom:none}
+  .card h3 a:hover{color:var(--accent)}
+  .meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
+  .repo-badge{display:inline-block;padding:2px 9px;border-radius:6px;background:#181a1f;color:#fff;font-size:11.5px;
+    font-weight:650;letter-spacing:.02em}
+  .context-chip{display:inline-block;padding:1px 8px;border-radius:6px;background:#f2efe7;color:#5d5a52;font-size:11.5px}
+  .kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe7;color:var(--ink-2)}
+  .kind.release,.kind.new_repo{background:#e7f6ee;color:#047857}
+  .kind.paper{background:#eef2ff;color:#3730a3}
+  .kind.model_support{background:#eef2ff;color:#3730a3}
+  .kind.feature{background:#fff1df;color:#b45309}
+  .kind.performance{background:#e6f5f3;color:#0f5f58}
+  .status{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:650}
+  .status.landed{background:#e7f6ee;color:#047857}
+  .status.in_progress{background:#fff1df;color:#b45309}
+  .why{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:9px 13px;margin:0 0 12px;font-size:14.5px;color:#5b3a12}
+  .summary{margin:0;color:var(--ink-2);font-size:14.8px}
+  details.evidence{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  details.evidence summary{cursor:pointer;font-weight:650}
+  details.evidence ul{margin:8px 0 0;padding-left:18px}
+  details.evidence li{margin:4px 0}
+  details.evidence .ev-kind{display:inline-block;margin-left:6px;font-size:10.5px;color:var(--muted)}
+  .scan{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .scan-item{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+  .scan-item:last-child{border-bottom:none}
+  .scan-rank{font-size:12px;color:var(--muted);width:22px;flex:none;font-variant-numeric:tabular-nums}
+  .scan-main{flex:1;min-width:0}
+  .scan-title{font-size:14.5px;font-weight:650;line-height:1.45}
+  .scan-title a{color:var(--ink);border-bottom:none}
+  .scan-title a:hover{color:var(--accent)}
+  .scan-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .track-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 20px 16px;margin-bottom:14px}
+  .track-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .track-counts{font-size:12px;color:var(--muted)}
+  .track-counts b{color:var(--ink-2)}
+  .track-item{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .track-item:last-child{border-bottom:none}
+  .track-title{font-size:14px;font-weight:650;line-height:1.45}
+  .track-title a{color:var(--ink);border-bottom:none}
+  .track-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .track-note{font-size:13px;color:var(--ink-2);margin-top:3px}
+  .empty{color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  .all-link{display:inline-block;margin-top:18px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;font-weight:650;font-size:13.5px}
+  .all-link:hover{border-color:var(--accent)}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer p{margin:6px 0}
+  @media (max-width:680px){
+    .page{padding:28px 15px 62px}
+    h1{font-size:32px}
+    .card{padding:20px 16px 18px 56px}
+    .card .rank{width:38px;height:38px;font-size:14px;border-radius:14px 0 14px 0}
+    .hero-row{align-items:flex-start}
+    .stats{gap:15px}
+  }
+  @media print{body{background:#fff}.card,.scan,.track-card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="backhome" href="../../../../">← 返回首页</a></div>
+
+  <header class="hero">
+    <div class="kicker">Infra Feature Radar</div>
+    <div class="hero-row">
+      <h1>2027-01-02</h1>
+      <div class="stats">
+        <div class="stat"><b class="hl">3</b><span>今日必看</span></div>
+        <div class="stat"><b>187</b><span>关键动态</span></div>
+        <div class="stat"><b>34</b><span>已落地</span></div>
+        <div class="stat"><b>153</b><span>在途</span></div>
+      </div>
+    </div>
+    <p class="tagline">每天追踪 AI Infra 开源项目里值得关注的新 feature、已合入 PR、Release、新项目与论文。</p>
+    <p class="window-line">追踪窗口：2027-01-01 00:00 – 2027-01-02 00:00（Asia/Shanghai） · 生成于 2027-01-02 16:50 · 模型：deepseek-chat</p>
+  </header>
+
+  <h2 class="section">今日 3 条关键动态</h2>
+  <article class="card">
+    <div class="rank">1</div>
+    <h3><a href="https://github.com/vllm-project/vllm/pull/78508" target="_blank" rel="noopener">[Perf][KV Offload] Skip idle write-candidate tracking and preemption scans</a></h3>
+    <div class="meta">
+      <span class="repo-badge">vLLM</span>
+      <span class="kind performance">性能优化</span>
+<span class="status landed">重要</span><span class="context-chip">5 条证据</span>    </div>
+<p class="summary">vLLM 围绕 KV Offload 提交了多项性能优化：跳过空闲写候选跟踪与抢占扫描、直接固定 commit pin 并批量统计首次需求指标、向量化 CopyPlanner 的规范拷贝规划、跳过排队请求的陈旧块扫描，以及减少二级存储满时的重复 store 重试。</p><div class="why" style="margin-top:12px">这些改动直接降低调度线程与 GPU worker 线程在 KV 卸载路径上的 CPU 开销，对长上下文、多级存储场景下的解码延迟和吞吐有实际影响。</div>    <details class="evidence">
+      <summary>查看证据：5 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78508" target="_blank" rel="noopener">[Perf][KV Offload] Skip idle write-candidate tracking and preemption scans</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/79362" target="_blank" rel="noopener">[Perf][KV Offload] Transfer commit pins directly and batch first-demand metrics in prepare_load</a><span class="ev-kind">已合入</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/79542" target="_blank" rel="noopener">[Perf][KV Offload] Vectorize CopyPlanner._fill_canonical_ops across homogeneous layers</a><span class="ev-kind">新 PR</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/79417" target="_blank" rel="noopener">[Perf][KV Offload] Skip queued requests in the stale block scan</a><span class="ev-kind">新 PR</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/79511" target="_blank" rel="noopener">[Perf][KV Offload] Reduce store retries while the tier is full</a><span class="ev-kind">新 PR</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">2</div>
+    <h3><a href="https://github.com/sgl-project/sglang/pull/63132" target="_blank" rel="noopener">[Feat] diffusion: Add non-expert LoRA support for MAGI-2</a></h3>
+    <div class="meta">
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">SGLang 为 MAGI-2 Base 与 Preview/Refiner 增加非专家 LoRA 支持，使服务时 LoRA（--lora-path、set_lora、按请求 LoRA）和 RL 后训练 IPC LoRA 更新可用，同时显式拒绝 MoE 专家/路由 LoRA。</p><div class="why" style="margin-top:12px">扩展了扩散模型的多 LoRA 服务与 RL 训练更新能力，对多租户推理和在线后训练负载有直接价值。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/63132" target="_blank" rel="noopener">[Feat] diffusion: Add non-expert LoRA support for MAGI-2</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+  <article class="card">
+    <div class="rank">3</div>
+    <h3><a href="https://github.com/sgl-project/sglang/pull/63241" target="_blank" rel="noopener">[Feat] diffusion: Add shared sequence collectives, orthogonal FSDP-over-SP x TP, and generalized CFG->SP folding</a></h3>
+    <div class="meta">
+      <span class="repo-badge">SGLang</span>
+      <span class="kind feature">新功能</span>
+<span class="status landed">重要</span>    </div>
+<p class="summary">SGLang 在 multimodal_gen 中新增共享序列集合通信原语，支持 FSDP-over-SP 与 TP 的正交组合，并泛化 CFG 到 SP 的折叠，补齐 TP、SP、CFG、DP 与 FSDP2 组合的结构性缺口。</p><div class="why" style="margin-top:12px">使扩散模型推理可更灵活地组合多种并行策略，对大规模多模态生成负载的扩展性和通信效率有重要意义。</div>    <details class="evidence">
+      <summary>查看证据：1 条 PR / Release / 论文</summary>
+      <ul>
+        <li><a href="https://github.com/sgl-project/sglang/pull/63241" target="_blank" rel="noopener">[Feat] diffusion: Add shared sequence collectives, orthogonal FSDP-over-SP x TP, and generalized CFG->SP folding</a><span class="ev-kind">已合入</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <h2 class="section">值得扫一眼</h2>
+  <div class="scan">
+    <div class="scan-item">
+      <div class="scan-rank">1</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/63682" target="_blank" rel="noopener">[Perf] diffusion: Fused 3D QK-Norm+RoPE CUDA kernel, BNSD GQA SDPA, and add+RMSNorm for SenseNova-U1</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — SGLang 为 SenseNova-U1 扩散生成层重新合入融合 3D QK-Norm+RoPE CUDA 内核、零拷贝 BNSD GQA SDPA 以及层内/跨层融合 add+RMSNorm，并注册为 JIT 内核（CUDA SM80+，排除 HIP）。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">2</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/61047" target="_blank" rel="noopener">[Perf] vlm/unlimited-ocr: Keep spatial crop shapes on host and directly assemble page vision features</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — In UnlimitedOCRForCausalLM (and UnlimitedOCRV2ForCausalLM), spatial crop dimensions were copied to GPU (images_spatial_crop) and then read back on the CPU via int(crop_shape[0]), int(crop_shape[1]) (aten::item), introduc…</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">3</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/ai-dynamo/nixl/pull/2959" target="_blank" rel="noopener">skills: add nixl-performance</a></div>
+        <div class="scan-meta">NIXL · 新功能 — NIXL 新增 nixl-performance agent skill，用于基于遥测诊断慢速但仍在运行的 NIXL 传输，并支持周期性健康检查，包含技能文档、评测与报告模板。</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">4</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/vllm-project/vllm/pull/79021" target="_blank" rel="noopener">[Perf][KV Offload] Skip store trigger evaluation until the next chunk boundary</a></div>
+        <div class="scan-meta">vLLM · 性能优化 — During decode, ON_COMPUTE still checks every scheduled request on every step. #77496 made candidate selection return early when no KV group can advance.…</div>
+      </div>
+    </div>
+    <div class="scan-item">
+      <div class="scan-rank">5</div>
+      <div class="scan-main">
+        <div class="scan-title"><a href="https://github.com/sgl-project/sglang/pull/54203" target="_blank" rel="noopener">[Perf] gpt-oss: Default to FA4 attention on SM120 for BF16 KV caches</a></div>
+        <div class="scan-meta">SGLang · 性能优化 — On SM120 cards (RTX 5090, RTX PRO 6000), gpt-oss has no attention default of its own and falls back to Triton. I measured both with one request at a time.…</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">DeepSeek 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">DeepSeek</span>
+      <span class="track-counts">
+        关键动态 <b>2</b> ·
+        已落地 <b>1</b> ·
+        在途 <b>1</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
+    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2" target="_blank" rel="noopener">v0.4.1-alpha.2</a></div>
+      <span class="track-meta">deepseek-harness · Release · 已落地</span>
+<div class="track-note">DeepSeek 发布 v0.4.1-alpha.2，新增网页搜索以文搜图/以图搜图并展示缩略图、会话删除（连带清理子代理/侧边对话/定时任务）以及侧栏 UTF-8 文件编辑保存，同时优化长草稿输入框并修复 MCP 连接、Windows 输入法与 Computer Use 窗口激活等问题。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/deepseek-ai/DeepEP/pull/888" target="_blank" rel="noopener">[HybridEP] Support NVSHMEM 3.9+ internal header layout</a></div>
+      <span class="track-meta">DeepEP · 新功能 · 在途</span>
+<div class="track-note">Fixes #887
+Guard #include with __has_include(...) so builds work on NVSHMEM 3.9+ where that header is no longer present while keeping compatibility with older NVSHMEM releases.
+Use #if __has_include( ) to pick the NVSHME…</div>    </div>
+  </section>
+  <h2 class="section">Strata 动态</h2>
+  <section class="track-card">
+    <div class="track-head">
+      <span class="repo-badge">Strata</span>
+      <span class="track-counts">
+        关键动态 <b>19</b> ·
+        已落地 <b>0</b> ·
+        在途 <b>19</b> ·
+        新项目 <b>0</b> ·
+        论文 <b>0</b>
+      </span>
+    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/12908" target="_blank" rel="noopener">[Engine] Agnes 3.1 Flash on the existing Qwen4 engine: a 48-layer geometry</a></div>
+      <span class="track-meta">Strata · 基础设施 · 在途</span>
+<div class="track-note">Strata 在现有 Qwen4 引擎上新增 Agnes 3.1 Flash 的 48 层几何配置，使其无需新引擎即可运行，并纳入面向 RDNA3 等 GPU 的性能优化包。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/12891" target="_blank" rel="noopener">[Engine] ncx: add linear DFlash2 drafter support for NemoChonk</a></div>
+      <span class="track-meta">Strata · 新功能 · 在途</span>
+<div class="track-note">Strata 的 NCX 引擎新增线性 DFlash2 drafter 支持，通过 opt-in 的 --dflash2 FILE 参数为 NemoChonk DFlash2 检查点提供投机解码路径，此前该路径在 NCX 命令/serve 中不可用。</div>    </div>
+    <div class="track-item">
+      <div class="track-title"><a href="https://github.com/Niko1221/Strata/pull/13052" target="_blank" rel="noopener">[Engine] add an opt-in retry for invalid structured chat output</a></div>
+      <span class="track-meta">Strata · 新功能 · 在途</span>
+<div class="track-note">Problem and result
+
+A caller using response_format can receive structured_output_failed even when a second generation could produce a complete object. The server currently leaves recovery to the caller.…</div>    </div>
+  </section>
+
+  <a class="all-link" href="all.html">查看全部 187 条关键动态（含在途 PR） →</a>
+
+  <footer>
+    <p><b>Infra Feature Radar</b>：把相关 PR 聚合成关键动态；日报只保留今日必看和值得扫一眼，完整证据和全部在途动态在独立页面。</p>
+    <p>本次 LLM 用量：5 次调用 · 输入 7167 tokens · 输出 2086 tokens · 缓存命中 0 次。</p>
+    <p>规则筛选 + 关键动态级 LLM 精评；未配置 DEEPSEEK_API_KEY 时自动降级为规则排序和描述摘录。</p>
+    <p><a href="https://github.com/UnpureRationalist/ai-infra-feature-radar" target="_blank" rel="noopener">https://github.com/UnpureRationalist/ai-infra-feature-radar</a></p>
+  </footer>
+</div>
+<script src="../../../../backtotop.js" defer></script>
+</body>
+</html>
